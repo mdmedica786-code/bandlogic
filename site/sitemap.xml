@@ -55,4 +55,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://bandlogic.online/books/wort-fuer-wort-goethe-a2.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://bandlogic.online/founder/wort-fuer-wort-goethe-a2-cover.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://bandlogic.online/books/speak-with-confidence-multilevel-cefr-speaking.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://bandlogic.online/founder/speak-with-confidence-cover.jpg</image:loc></image:image>
+  </url>
 </urlset>
