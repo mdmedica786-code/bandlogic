@@ -5,24 +5,25 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/bandlogic-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="BandLogic — Decode your IELTS. Quantify your progress. AI-powered IELTS Speaking, Writing, Reading and Listening coach." />
+    <meta name="description" content="Free AI practice for the IELTS and the Goethe-Zertifikat (A2, B1, B2) German exams. Speaking with an AI examiner, writing marked on the official criteria, reading and listening tests, and a list of every mistake you made." />
     <meta name="theme-color" content="#9333ea" />
     <link rel="canonical" href="https://bandlogic.online/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BandLogic" />
-    <meta property="og:title" content="BandLogic — AI IELTS Coach with Band Scores" />
-    <meta property="og:description" content="Free AI coach for IELTS Speaking, Writing, Reading and Listening with examiner-calibrated band scores and detailed feedback." />
+    <meta property="og:title" content="BandLogic: AI Practice for IELTS and Goethe-Zertifikat Exams" />
+    <meta property="og:description" content="Practise IELTS and Goethe-Zertifikat Speaking, Writing, Reading and Listening with instant AI scores and a full list of your mistakes." />
     <meta property="og:url" content="https://bandlogic.online/" />
     <meta property="og:image" content="https://bandlogic.online/pwa-512x512.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="BandLogic — AI IELTS Coach with Band Scores" />
-    <meta name="twitter:description" content="Free AI coach for IELTS Speaking, Writing, Reading and Listening with examiner-calibrated band scores." />
+    <meta name="twitter:title" content="BandLogic: AI Practice for IELTS and Goethe-Zertifikat Exams" />
+    <meta name="twitter:description" content="Practise IELTS and Goethe-Zertifikat exams with instant AI scores and a full list of your mistakes." />
     <meta name="twitter:image" content="https://bandlogic.online/pwa-512x512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <meta name="google-site-verification" content="TcFU0k9BM-HutYKXt6R7TpUVC5Jid4raq7noaQf6p90" />
-    <title>BandLogic — Decode your IELTS</title>
+    <meta name="google-adsense-account" content="ca-pub-1697901001823758" />
+    <title>BandLogic: IELTS &amp; Goethe-Zertifikat Practice Tests with AI Feedback</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,14 +51,41 @@
       "url": "https://bandlogic.online",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web, Android",
-      "description": "AI IELTS coach for Speaking, Writing, Reading and Listening with examiner-calibrated band scores and per-criterion feedback.",
+      "description": "AI practice for the IELTS and the Goethe-Zertifikat A2, B1 and B2 German exams: Speaking with an AI examiner, Writing marked on the official criteria, Reading and Listening tests in the real format, and a complete list of mistakes with corrections.",
+      "inLanguage": ["en", "de"],
+      "about": [{ "@type": "Thing", "name": "IELTS" }, { "@type": "Thing", "name": "Goethe-Zertifikat" }],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "creator": { "@id": "https://bandlogic.online/founder.html#ilyas" }
     }
     </script>
+    <script>
+      // AdSense only on the public website: never inside the Android app (which uses AdMob) or on other hosts.
+      (function () {
+        var host = location.hostname;
+        if ((host === "bandlogic.online" || host === "www.bandlogic.online") && !window.Capacitor) {
+          var s = document.createElement("script");
+          s.async = true;
+          s.crossOrigin = "anonymous";
+          s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1697901001823758";
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a">
+        <h1>BandLogic: IELTS and Goethe-Zertifikat practice with AI feedback</h1>
+        <p>BandLogic is a free-to-start practice app for two exams: the <strong>IELTS</strong> (Academic and General Training) and the <strong>Goethe-Zertifikat</strong> German exam at levels A2, B1 and B2.</p>
+        <ul>
+          <li><strong>Speaking:</strong> answer real-style questions, or take the Goethe pair exam with an AI examiner and AI partner, and get an estimated score per criterion.</li>
+          <li><strong>Writing:</strong> essays and e-mails marked on the official criteria, with every mistake listed and corrected.</li>
+          <li><strong>Reading and Listening:</strong> new practice tests in the real exam format, including how many times each recording is played.</li>
+        </ul>
+        <p>Guides: <a href="/blog/ielts-speaking-test-guide.html">IELTS Speaking test</a> · <a href="/blog/goethe-zertifikat-practice-test.html">Goethe-Zertifikat A2, B1 and B2 format</a> · <a href="/blog/goethe-b1-sprechen-pruefung.html">Goethe B1 Sprechen</a> · <a href="/blog/">All guides</a></p>
+        <p><small>Independent practice tool, not affiliated with the IELTS partners or the Goethe-Institut. AI scores are estimates.</small></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
