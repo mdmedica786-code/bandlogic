@@ -349,8 +349,17 @@ export default function LandingPage({ onSignInClick }) {
         </motion.div>
       </main>
 
-      <footer className="relative z-10 w-full py-8 text-center text-slate-400 text-sm">
-        <p>© {new Date().getFullYear()} BandLogic. All rights reserved.</p>
+      <footer className="relative z-10 w-full py-8 text-center text-slate-500 text-sm">
+        <nav aria-label="Site" className="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-3 font-semibold">
+          <a href="/blog/" className="hover:text-slate-900">Exam guides</a>
+          <a href="/blog/ielts-speaking-test-guide.html" className="hover:text-slate-900">IELTS Speaking</a>
+          <a href="/blog/goethe-zertifikat-practice-test.html" className="hover:text-slate-900">Goethe-Zertifikat</a>
+          <a href="/about.html" className="hover:text-slate-900">About</a>
+          <a href="/contact.html" className="hover:text-slate-900">Contact</a>
+          <a href="/privacy.html" className="hover:text-slate-900">Privacy</a>
+          <a href="/terms.html" className="hover:text-slate-900">Terms</a>
+        </nav>
+        <p className="text-slate-400">© {new Date().getFullYear()} BandLogic. All rights reserved.</p>
       </footer>
     </div>
   );

@@ -14,6 +14,11 @@
 - [The IELTS Speaking test: format, timing and marking](https://bandlogic.online/blog/ielts-speaking-test-guide.html)
 - [Goethe-Zertifikat A2, B1 and B2 practice test: the exam format explained](https://bandlogic.online/blog/goethe-zertifikat-practice-test.html)
 - [Goethe B1 Sprechen: Teil 1, 2 und 3 mit Redemitteln (German)](https://bandlogic.online/blog/goethe-b1-sprechen-pruefung.html)
+- [IELTS Writing Task 2: essay types, structure and marking](https://bandlogic.online/blog/ielts-writing-task-2-guide.html)
+- [IELTS Writing Task 1: charts, maps, processes and letters](https://bandlogic.online/blog/ielts-writing-task-1-guide.html)
+- [IELTS Listening and Reading: format, question types and scores](https://bandlogic.online/blog/ielts-listening-reading-guide.html)
+- [Goethe B1 Schreiben: the three tasks, phrases and a model e-mail](https://bandlogic.online/blog/goethe-b1-schreiben.html)
+- [Goethe A2 Sprechen: Teil 1, 2 und 3 mit Beispielen (German)](https://bandlogic.online/blog/goethe-a2-sprechen.html)
 - [IELTS Speaking Part 2: a 4-step method for the cue card](https://bandlogic.online/blog/ielts-speaking-part-2-cue-cards.html)
 - [How AI scores IELTS Speaking](https://bandlogic.online/blog/how-ai-scores-ielts-speaking.html)
 - [Band 7+ vocabulary: collocations](https://bandlogic.online/blog/band-7-collocations.html)
@@ -23,4 +28,6 @@
 - [Speak with Confidence: CEFR speaking book](https://bandlogic.online/books/speak-with-confidence-multilevel-cefr-speaking.html)
 
 ## About
+- About BandLogic: https://bandlogic.online/about.html
+- Contact: https://bandlogic.online/contact.html
 - Built by Ilyas Muhammad: https://bandlogic.online/founder.html
