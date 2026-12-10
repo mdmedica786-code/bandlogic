@@ -1,0 +1,26 @@
+# BandLogic
+
+> BandLogic (https://bandlogic.online) is a free-to-start web and Android app for practising two exams: the IELTS (Academic and General Training) and the Goethe-Zertifikat German exam at levels A2, B1 and B2. It gives AI-estimated scores per official criterion and a complete, numbered list of the learner's mistakes with corrections. It is an independent tool, not affiliated with the IELTS partners or the Goethe-Institut; AI scores are estimates, not official results.
+
+## What it does
+- IELTS Speaking: record answers to Part 1, 2 and 3 questions or a full mock test; get bands for Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy and Pronunciation, a transcript and every mistake corrected.
+- IELTS Writing: Task 1 and Task 2 marked on the four writing criteria with an improved model version.
+- IELTS Reading and Listening: generated practice tests.
+- Goethe-Zertifikat Lesen and Hören: new practice parts in the real A2, B1 and B2 format, including how many times each recording is played.
+- Goethe-Zertifikat Schreiben: marked on Erfüllung, Kohärenz, Wortschatz and Strukturen, with all errors listed.
+- Goethe-Zertifikat Sprechen: the pair exam simulated with an AI examiner and an AI partner, including the preparation time.
+
+## Guides
+- [The IELTS Speaking test: format, timing and marking](https://bandlogic.online/blog/ielts-speaking-test-guide.html)
+- [Goethe-Zertifikat A2, B1 and B2 practice test: the exam format explained](https://bandlogic.online/blog/goethe-zertifikat-practice-test.html)
+- [Goethe B1 Sprechen: Teil 1, 2 und 3 mit Redemitteln (German)](https://bandlogic.online/blog/goethe-b1-sprechen-pruefung.html)
+- [IELTS Speaking Part 2: a 4-step method for the cue card](https://bandlogic.online/blog/ielts-speaking-part-2-cue-cards.html)
+- [How AI scores IELTS Speaking](https://bandlogic.online/blog/how-ai-scores-ielts-speaking.html)
+- [Band 7+ vocabulary: collocations](https://bandlogic.online/blog/band-7-collocations.html)
+
+## Free books
+- [Wort für Wort: Goethe A2 vocabulary book](https://bandlogic.online/books/wort-fuer-wort-goethe-a2.html)
+- [Speak with Confidence: CEFR speaking book](https://bandlogic.online/books/speak-with-confidence-multilevel-cefr-speaking.html)
+
+## About
+- Built by Ilyas Muhammad: https://bandlogic.online/founder.html

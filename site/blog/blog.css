@@ -57,3 +57,14 @@ code{background:var(--soft);padding:.1em .4em;border-radius:6px;font-size:.92em}
   h1{font-size:28px}
   .nav a:not(.cta-btn){display:none}
 }
+
+/* Tables, FAQ and notes for exam guides */
+.table-wrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);color:var(--ink);font-weight:700}
+tr:last-child td{border-bottom:0}
+.note{font-size:15px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.faq h3{margin-top:1.2em}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:16px}
+.toc ol{margin:.3em 0 0}
