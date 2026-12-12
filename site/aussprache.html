@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>German Word Pronunciation: Hear It in Real Videos | BandLogic</title>
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.className = "embed";</script>
 <meta name="description" content="Type a German word or phrase and hear native speakers say it in real YouTube videos. Free, no login: IPA, syllables, slow speed and English meanings.">
 <link rel="canonical" href="https://bandlogic.online/aussprache.html">
 <link rel="icon" href="/favicon.svg">
@@ -59,6 +60,16 @@ h2{font-size:15px;margin:0 0 6px}
 #saved li{margin:6px 0;overflow-wrap:anywhere}
 #saved ol{padding-left:20px;margin:6px 0;max-height:300px;overflow:auto}
 #log{white-space:pre-wrap;font-size:13px;color:var(--dim);margin:8px 0 0;overflow-wrap:anywhere}
+#cap .full{font-size:17px;margin:2px 0 8px}
+/* compact player inside an Anki card */
+.embed body{background:var(--card)}
+.embed main{padding:8px}
+.embed main>h1,.embed main>p,.embed main>section,.embed form,.embed .uml,.embed aside,.embed #saved,.embed .help,.embed #msg a{display:none!important}
+.embed #layout{display:block;margin:0}
+.embed #layout[hidden]{display:none}
+.embed #msg{margin:0 0 6px!important;font-size:14px}
+.embed #frame{max-height:none;border-radius:8px}
+.embed #cap .cur{font-size:22px}
 a{color:var(--acc)}
 kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </style>
@@ -114,7 +125,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
       <select id="after" aria-label="After the word"><option value="play">keep playing</option><option value="loop">repeat it</option><option value="next">go to next clip</option></select>
     </div>
     <p class="dim" id="title"></p>
-    <p class="dim">Click a word to hear from there, double-click to search it. Keys: <kbd>←</kbd> <kbd>→</kbd> clip, <kbd>R</kbd> replay, <kbd>Space</kbd> pause, <kbd>S</kbd> save, <kbd>E</kbd> English. The English is word by word from a dictionary, so it can miss the exact sense. Dictionary: <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noopener">BEOLINGUS, TU Chemnitz</a> (GPL).</p>
+    <p class="dim help">Click a word to hear from there, double-click to search it. Keys: <kbd>←</kbd> <kbd>→</kbd> clip, <kbd>R</kbd> replay, <kbd>Space</kbd> pause, <kbd>S</kbd> save, <kbd>E</kbd> English. The English under each word comes from a dictionary, the sentence below it from a translation program (Helsinki-NLP OPUS-MT). Both can be wrong. Dictionary: <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noopener">BEOLINGUS, TU Chemnitz</a> (GPL).</p>
   </div>
   <aside>
     <section id="ipaBox" hidden><h2>Pronunciation</h2><div class="ipa" id="ipa"></div><div class="dim" id="syl" lang="de"></div>
@@ -201,7 +212,8 @@ async function staticClip(vid, pos) {
   const gloss = s => { const w = s.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/u); return (w && en[m.id.get(w[0].replaceAll("’", "'").toLowerCase())]) || ""; };
   const disp = d.w.split("\t"), words = []; let ms = 0;
   for (let i = 0; i < disp.length && i <= pos + 300; i++) { ms += d.t[i]; if (i >= pos - 80) words.push([i, ms, disp[i], gloss(disp[i])]); }
-  return {yt, title, channel, region, multi_audio: dub, words};
+  const e = d.e.split("\t");
+  return {yt, title, channel, region, multi_audio: dub, words, sents: d.s.map((p, i) => [p, e[i]])};
 }
 async function staticIpa(word) {
   const m = await meta(), key = word.toLowerCase(), i = m.id.get(key);
@@ -363,6 +375,11 @@ async function go(i) {
 }
 let showEn = true; try { showEn = localStorage.getItem("aus_en") !== "0"; } catch {}
 const sentOf = k => sents.findIndex(s => k >= s[0] && k <= s[s.length - 1]);
+// the English belongs to whole sentences; a long sentence is shown in several pieces that share it
+function fullEnglish(piece) {
+  const a = cur.words[piece[0]][0], b = cur.words[piece[piece.length - 1]][0];
+  return (cur.sents || []).filter(([p], i, all) => p <= b && (i + 1 === all.length || all[i + 1][0] > a)).map(x => x[1]).filter(Boolean).join(" ");
+}
 let last = [0, 0];
 function draw(si, now) {
   last = [si, now];
@@ -377,8 +394,10 @@ function draw(si, now) {
         if (en) { const r = document.createElement("ruby"), t = document.createElement("rt"); t.textContent = en; t.lang = "en"; t.dataset.k = k; r.append(sp, t); p.append(r); } else p.append(sp);
         p.append(/\s$/.test(cur.words[k][2]) ? " " : "");
       }
-      return p;
-    }));
+      if (j !== si || !showEn) return [p];
+      const t = document.createElement("p"); t.className = "full"; t.lang = "en"; t.textContent = fullEnglish(sents[j]);
+      return t.textContent ? [p, t] : [p];
+    }).flat());
   }
   for (const sp of $("cap").querySelectorAll("span")) sp.classList.toggle("now", +sp.dataset.k === now);
 }
@@ -465,6 +484,9 @@ $("openCh").onclick = () => { $("channels").hidden = !$("channels").hidden; $("o
 $("chAdd").onclick = async () => { try { await api("/api/add", {url: $("chUrl").value, limit: +$("chN").value || 30, region: $("chR").value}); $("chUrl").value = ""; status(); } catch (e) { $("log").textContent = e.message; } };
 $("chUpd").onclick = async () => { try { await api("/api/update", {}); status(); } catch (e) { $("log").textContent = e.message; } };
 
+// tell the Anki card how tall the player is, so it needs no scrollbar of its own
+if (document.documentElement.className === "embed" && parent !== window)
+  new ResizeObserver(() => parent.postMessage({ausspracheHeight: Math.ceil(document.querySelector("main").getBoundingClientRect().height) + 4}, "*")).observe(document.querySelector("main"));
 drawSaved();
 const fromHash = () => { let q = location.hash.slice(1); try { q = decodeURIComponent(q); } catch {} if (q && q !== query) search(q); };
 addEventListener("hashchange", fromHash); fromHash();
