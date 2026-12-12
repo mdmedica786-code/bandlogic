@@ -6,22 +6,34 @@
 - IELTS Speaking: record answers to Part 1, 2 and 3 questions or a full mock test; get bands for Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy and Pronunciation, a transcript and every mistake corrected.
 - IELTS Writing: Task 1 and Task 2 marked on the four writing criteria with an improved model version.
 - IELTS Reading and Listening: generated practice tests.
-- Goethe-Zertifikat Lesen and Hören: new practice parts in the real A2, B1 and B2 format, including how many times each recording is played.
+- Goethe-Zertifikat Lesen and Hören: new practice parts modelled on the A2, B1 and B2 exams, including how many times each recording is played.
 - Goethe-Zertifikat Schreiben: marked on Erfüllung, Kohärenz, Wortschatz and Strukturen, with all errors listed.
 - Goethe-Zertifikat Sprechen: the pair exam simulated with an AI examiner and an AI partner, including the preparation time.
 
-## Guides
-- [The IELTS Speaking test: format, timing and marking](https://bandlogic.online/blog/ielts-speaking-test-guide.html)
-- [Goethe-Zertifikat A2, B1 and B2 practice test: the exam format explained](https://bandlogic.online/blog/goethe-zertifikat-practice-test.html)
-- [Goethe B1 Sprechen: Teil 1, 2 und 3 mit Redemitteln (German)](https://bandlogic.online/blog/goethe-b1-sprechen-pruefung.html)
-- [IELTS Writing Task 2: essay types, structure and marking](https://bandlogic.online/blog/ielts-writing-task-2-guide.html)
-- [IELTS Writing Task 1: charts, maps, processes and letters](https://bandlogic.online/blog/ielts-writing-task-1-guide.html)
-- [IELTS Listening and Reading: format, question types and scores](https://bandlogic.online/blog/ielts-listening-reading-guide.html)
-- [Goethe B1 Schreiben: the three tasks, phrases and a model e-mail](https://bandlogic.online/blog/goethe-b1-schreiben.html)
-- [Goethe A2 Sprechen: Teil 1, 2 und 3 mit Beispielen (German)](https://bandlogic.online/blog/goethe-a2-sprechen.html)
-- [IELTS Speaking Part 2: a 4-step method for the cue card](https://bandlogic.online/blog/ielts-speaking-part-2-cue-cards.html)
-- [How AI scores IELTS Speaking](https://bandlogic.online/blog/how-ai-scores-ielts-speaking.html)
-- [Band 7+ vocabulary: collocations](https://bandlogic.online/blog/band-7-collocations.html)
+## IELTS guides
+- [The IELTS test explained: format, timing and band scores](https://bandlogic.online/blog/ielts-exam-guide.html): The four papers, Academic vs General Training, how the overall band is rounded and an 8-week plan.
+- [The IELTS Speaking test: format, marking and how to practise](https://bandlogic.online/blog/ielts-speaking-test-guide.html): The three parts, the four criteria, what Band 6, 7 and 8 sound like, and a 4-week routine.
+- [IELTS Speaking Part 1: 40 practice questions and sample answers](https://bandlogic.online/blog/ielts-speaking-part-1-questions.html): Ten common topics, a simple answer pattern and the habits that lower your band.
+- [IELTS Speaking Part 2: a 4-step method for the cue card](https://bandlogic.online/blog/ielts-speaking-part-2-cue-cards.html): Turn the one-minute preparation into a structured two-minute answer, with a worked example.
+- [IELTS Speaking Part 3: question types, structures and samples](https://bandlogic.online/blog/ielts-speaking-part-3-questions.html): Six question types, useful phrases, 30 practice questions and sample answers.
+- [IELTS Writing Task 2: essay types, structure and marking](https://bandlogic.online/blog/ielts-writing-task-2-guide.html): Five question types, one structure that works for all of them and a model paragraph.
+- [IELTS Writing Task 1: charts, maps, processes and letters](https://bandlogic.online/blog/ielts-writing-task-1-guide.html): How to write the overview, language for trends, maps and processes.
+- [IELTS General Training letters: three model letters](https://bandlogic.online/blog/ielts-general-writing-letters.html): Formal, semi-formal and informal models with phrases and a checklist.
+- [IELTS Listening and Reading: question types and scores](https://bandlogic.online/blog/ielts-listening-reading-guide.html): Every question type, approximate score conversion and strategies that save marks.
+- [IELTS True, False, Not Given: method and practice with answers](https://bandlogic.online/blog/true-false-not-given-ielts.html): A three-step method, trap words and an original passage with eight explained answers.
+- [Band 7+ vocabulary: why collocations beat word lists](https://bandlogic.online/blog/band-7-collocations.html): What collocations are, why examiners reward them and how to remember them.
+- [How AI scores IELTS Speaking (and where it gets it wrong)](https://bandlogic.online/blog/how-ai-scores-ielts-speaking.html): From transcript to band score, and the honest limits of AI scoring.
+
+## Goethe-Zertifikat guides
+- [Goethe-Zertifikat A2, B1 and B2: the exam formats compared](https://bandlogic.online/blog/goethe-zertifikat-practice-test.html): Lesen, Hören, Schreiben and Sprechen in clear tables: item types, listening rules, times and pass marks.
+- [The Goethe C1 exam: the format since 2024](https://bandlogic.online/blog/goethe-c1-exam.html): All parts of the current C1, what changed from the old exam and how to spot outdated material.
+- [The Goethe B2 exam: every Teil, timing and pass mark](https://bandlogic.online/blog/goethe-b2-exam.html): Five reading parts, four listening parts, two texts and a discussion, with points and timing.
+- [Goethe B2 Schreiben: model texts, structure and phrases](https://bandlogic.online/blog/goethe-b2-schreiben.html): A model forum post, a model message, phrases and the mistakes that cost points.
+- [Goethe B2 Sprechen: Vortrag und Diskussion](https://bandlogic.online/blog/goethe-b2-sprechen.html): Aufbau des Vortrags, Redemittel für die Diskussion und Themen zum Üben. (in German)
+- [Goethe B1 Lesen and Hören: a strategy for every Teil](https://bandlogic.online/blog/goethe-b1-lesen-hoeren.html): Suggested minutes, typical traps and how to reach 18 of 30.
+- [Goethe B1 Schreiben: the three tasks, phrases and a model e-mail](https://bandlogic.online/blog/goethe-b1-schreiben.html): Informal e-mail, forum post and formal e-mail: how they are marked and what costs points.
+- [Goethe B1 Sprechen: Teil 1, 2 und 3 mit Redemitteln](https://bandlogic.online/blog/goethe-b1-sprechen-pruefung.html): Ablauf der Paarprüfung, Bewertung, Redemittel und die häufigsten Fehler. (in German)
+- [Goethe A2 Sprechen: Teil 1, 2 und 3 mit Beispielen](https://bandlogic.online/blog/goethe-a2-sprechen.html): Fragen zur Person, über das eigene Leben sprechen und einen Termin planen – mit Redemitteln. (in German)
 
 ## Free books
 - [Wort für Wort: Goethe A2 vocabulary book](https://bandlogic.online/books/wort-fuer-wort-goethe-a2.html)
