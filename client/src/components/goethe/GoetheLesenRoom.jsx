@@ -315,6 +315,7 @@ export function LesenExam({ level, onLevelChange, mock = null }) {
                           result={teilResult?.breakdown?.find((r) => r.number === q.number)}
                           isLearn={isLearn}
                           sentences={test.sentences}
+                          optionBank={test.optionBank}
                           flagged={Boolean(exam.flags[activeTeil]?.[q.number])}
                           onToggleFlag={() => exam.toggleFlag(activeTeil, q.number)}
                         />

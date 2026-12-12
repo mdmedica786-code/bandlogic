@@ -87,7 +87,11 @@ function normalizeQuestions(part, rawQuestions, ctx = {}) {
     throw invalid(`Teil ${part.teil}: ${rawQuestions?.length || 0} statt ${part.count} Aufgaben`);
   }
 
-  return rawQuestions.slice(0, part.count).map((q, idx) => {
+  const items = rawQuestions.slice(0, part.count);
+  // Headings may come in any order; mixing them avoids an a, b, c … answer row.
+  if (part.shuffleItems) shuffle(items);
+
+  const questions = items.map((q, idx) => {
     const number = part.from + idx;
     let itemType = part.qType;
     if (part.qType === "paar_rf_mcq") itemType = idx % 2 === 0 ? "richtig_falsch" : "mcq3";
@@ -151,7 +155,8 @@ function normalizeQuestions(part, rawQuestions, ctx = {}) {
     if (answer === null || answer === undefined) {
       throw invalid(`Aufgabe ${number}: ungültige Optionen oder Lösung`);
     }
-    if (!String(q.prompt || "").trim() && !["lueckentext_woerter", "lueckentext_saetze"].includes(itemType)) {
+    const prompt = part.fixedPrompts?.[idx] || String(q.prompt || "").trim();
+    if (!prompt && !["lueckentext_woerter", "lueckentext_saetze"].includes(itemType)) {
       throw invalid(`Aufgabe ${number}: Aufgabentext fehlt`);
     }
 
@@ -163,16 +168,60 @@ function normalizeQuestions(part, rawQuestions, ctx = {}) {
       id: `q${number}`,
       number,
       type: itemType,
-      prompt: String(q.prompt || `Lücke ${number}`).trim(),
+      prompt: prompt || `Lücke ${number}`,
       options,
       answer,
       ...(answerLetter ? { answerLetter } : {}),
       ...(acceptedAnswers ? { acceptedAnswers } : {}),
       ...(segment ? { segment } : {}),
-      ...(q.textRef ? { textRef: String(q.textRef) } : {}),
+      // For matching items the text reference IS the answer, so never pass it on.
+      ...(q.textRef && itemType !== "zuordnung" ? { textRef: String(q.textRef) } : {}),
       explanation: q.explanation || "",
     };
   });
+
+  if (part.uniqueAnswers && new Set(questions.map((q) => q.answer)).size < questions.length) {
+    throw invalid(`Teil ${part.teil}: eine Lösung wurde mehrfach verwendet`);
+  }
+  return questions;
+}
+
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+/** Labelled answer list (a, b, c …) of a zuordnung part with its own options. */
+function normalizeOptionBank(rawBank, labels, part) {
+  const bank = (Array.isArray(rawBank) ? rawBank : [])
+    .filter((o) => String(o?.text || "").trim())
+    .slice(0, labels.length)
+    .map((o, i) => ({ label: labels[i], text: String(o.text).trim() }));
+  if (bank.length < labels.length) throw invalid(`Teil ${part.teil}: Lösungsliste unvollständig`);
+  return bank;
+}
+
+/**
+ * Sorts the headings alphabetically, like the official paper, so the correct
+ * ones are not simply the first in the list. Answers move with their heading.
+ */
+function sortOptionBank(bank, questions) {
+  const sorted = [...bank].sort((a, b) => a.text.localeCompare(b.text, "de"));
+  const newLabel = Object.fromEntries(sorted.map((o, i) => [o.label, bank[i].label]));
+  return {
+    optionBank: sorted.map((o, i) => ({ label: bank[i].label, text: o.text })),
+    questions: questions.map((q) => ({
+      ...q,
+      answer: newLabel[q.answer],
+      explanation: String(q.explanation).replace(
+        /(Überschrift|Option|Lösung|Antwort)(\s+["„]?)([a-z])(?![\p{L}])/gu,
+        (all, word, gap, label) => (newLabel[label] ? `${word}${gap}${newLabel[label]}` : all)
+      ),
+    })),
+  };
 }
 
 /**
@@ -210,7 +259,8 @@ function validateReading(parsed, part) {
     }
     texts = texts.slice(0, part.textCount).map((t, i) => ({
       label: part.textLabels ? part.textLabels[i] : String(t.label || `Text ${i + 1}`),
-      title: t.title || "",
+      // Titles of matching texts could give the answer away.
+      title: part.hideTextTitles ? "" : t.title || "",
       text: String(t.text).trim(),
     }));
     text = texts.map((t) => `${t.label}${t.title ? ` – ${t.title}` : ""}\n${t.text}`).join("\n\n");
@@ -241,12 +291,17 @@ function validateReading(parsed, part) {
     ctx.sentenceLabels = sentences.map((s) => s.label);
   }
 
-  const questions = normalizeQuestions(part, parsed.questions, ctx);
+  let questions = normalizeQuestions(part, parsed.questions, ctx);
+  let optionBank;
+  if (part.qType === "zuordnung" && part.optionCount) {
+    ({ optionBank, questions } = sortOptionBank(normalizeOptionBank(parsed.optionBank, ctx.labels, part), questions));
+  }
   return {
     title: parsed.title,
     passage: { title: passage.title || part.title, source: passage.source || "", text, texts },
     wordBank,
     sentences,
+    optionBank,
     questions,
   };
 }
@@ -279,6 +334,7 @@ Erstelle jetzt Lesen Teil ${part.teil} für das Goethe-Zertifikat ${lvl} exakt n
     passage: result.passage,
     ...(result.wordBank ? { wordBank: result.wordBank } : {}),
     ...(result.sentences ? { sentences: result.sentences } : {}),
+    ...(result.optionBank ? { optionBank: result.optionBank } : {}),
     questions: result.questions,
   };
 }
@@ -394,15 +450,16 @@ function validateListening(parsed, part) {
   }));
   const castSpeakers = assignVoices(speakers);
 
-  const ctx = { speakerNames: castSpeakers.map((s) => s.name) };
+  // Only people who actually speak can be the answer to "Wer sagt das?".
+  const talking = new Set(segments.flatMap((seg) => seg.utterances.map((u) => u.speaker)));
+  const ctx = { speakerNames: castSpeakers.map((s) => s.name).filter((name) => talking.has(name)) };
+  if (part.speakerCount && ctx.speakerNames.length !== part.speakerCount) {
+    throw invalid(`Teil ${part.teil}: ${ctx.speakerNames.length} statt ${part.speakerCount} Sprecher`);
+  }
   let optionBank;
   if (part.qType === "zuordnung") {
     ctx.labels = zuordnungLabels(part);
-    optionBank = (parsed.optionBank || [])
-      .filter((o) => String(o?.text || "").trim())
-      .slice(0, ctx.labels.length)
-      .map((o, i) => ({ label: ctx.labels[i], text: String(o.text).trim() }));
-    if (optionBank.length < ctx.labels.length) throw invalid(`Teil ${part.teil}: Lösungsliste unvollständig`);
+    optionBank = normalizeOptionBank(parsed.optionBank, ctx.labels, part);
   }
 
   const questions = normalizeQuestions(part, parsed.questions, ctx);

@@ -41,11 +41,12 @@ function quote(list) {
 
 /** Labels for the answer options of a zuordnung item. */
 function zuordnungLabels(part) {
-  if (part.textLabels) {
-    return part.noMatchOption ? [...part.textLabels, part.noMatchOption] : part.textLabels;
-  }
+  // An option bank (headings, pictures …) wins: then the text labels are the items.
   if (part.optionCount) {
     return "abcdefghijklmnopqrstuvwxyz".slice(0, part.optionCount).split("");
+  }
+  if (part.textLabels) {
+    return part.noMatchOption ? [...part.textLabels, part.noMatchOption] : part.textLabels;
   }
   return [];
 }
@@ -103,8 +104,8 @@ function buildItemRules(part) {
         ? `\n- Lege zusätzlich "optionBank" an: GENAU ${part.optionCount} Einträge { "label": "a", "text": "…" } (a bis ${labels[labels.length - 1]}). Nur ${count} davon werden gebraucht, die übrigen sind plausible Distraktoren.`
         : "";
       return `${header}
-- "prompt" beschreibt die Situation / Person / Aussage. "options" ist IMMER exakt [${quote(labels)}].
-- "answer" ist genau eines dieser Labels.${noMatch}${bank}`;
+- ${part.promptSpec || `"prompt" beschreibt die Situation / Person / Aussage.`} "options" ist IMMER exakt [${quote(labels)}].
+- "answer" ist genau eines dieser Labels.${part.uniqueAnswers ? " Jedes Label ist HÖCHSTENS EINMAL die Lösung; verteile die Lösungen gemischt (nicht a, b, c … der Reihe nach)." : ""}${noMatch}${bank}`;
     }
     case "lueckentext_woerter":
       return `${header}
@@ -122,7 +123,7 @@ function buildItemRules(part) {
       return `${header}
 - "prompt" ist eine Aussage, die inhaltlich (nicht wörtlich) im Gespräch vorkommt, in der Reihenfolge des Gesprächs.
 - "options" ist IMMER die Liste der Namen aller Sprecher (exakt wie in "speakers"), "answer" ist einer dieser Namen.
-- Jeder Sprecher ist mindestens zweimal die Lösung.`;
+- Jeder Sprecher ist mindestens ${part.minPerSpeaker === 1 ? "einmal" : "zweimal"} die Lösung. Jede Aussage passt zu GENAU EINER Person.`;
     case "kurzantwort":
       return `${header}
 - "prompt" ist eine W-Frage, die mit 1–4 Stichworten beantwortet werden kann (Zahl, Name, Ursache, Beispiel …), in der Reihenfolge des Vortrags.
@@ -144,7 +145,7 @@ function questionSchema(part) {
   const extra = [];
   if (part.qType === "kurzantwort") extra.push(`"acceptedAnswers": ["…", "…"]`);
   if (part.qType === "paar_rf_mcq") extra.push(`"segment": 1`, `"itemType": "richtig_falsch|mcq3"`);
-  if (part.textKind === "multi") extra.push(`"textRef": "Label des Textes, auf den sich die Aufgabe bezieht"`);
+  if (part.textKind === "multi" && part.qType !== "zuordnung") extra.push(`"textRef": "Label des Textes, auf den sich die Aufgabe bezieht"`);
   if (part.scriptKind === "segments" && part.qType !== "paar_rf_mcq") extra.push(`"segment": 1`);
   return `{
       "number": ${part.from},
@@ -161,7 +162,7 @@ function readingTextRules(part) {
   switch (part.textKind) {
     case "multi":
       return part.textLabels
-        ? `Erstelle GENAU ${part.textCount} Texte in "passage.texts", mit den Labels ${quote(part.textLabels)} in dieser Reihenfolge. "passage.text" bleibt leer.`
+        ? `Erstelle GENAU ${part.textCount} Texte in "passage.texts", mit den Labels ${quote(part.textLabels)} in dieser Reihenfolge. "passage.text" bleibt leer.${part.hideTextTitles ? ' "title" jedes Textes bleibt leer (""), damit die Lösung nicht verraten wird.' : ""}`
         : `Erstelle GENAU ${part.textCount} Texte in "passage.texts". Label jedes Textes ist der Verfassername mit Ort (z. B. "Jana, Graz"). "passage.text" bleibt leer. Aufgabe ${part.from} bezieht sich auf den ersten Text, Aufgabe ${part.from + 1} auf den zweiten usw.`;
     case "gap_words":
     case "gap_sentences":
@@ -179,6 +180,7 @@ function buildReadingGeneratorPrompt(level, teil) {
   const extraFields = [];
   if (part.qType === "lueckentext_woerter") extraFields.push(`"wordBank": ["…"]`);
   if (part.qType === "lueckentext_saetze") extraFields.push(`"sentences": [{ "label": "a", "text": "…" }]`);
+  if (part.qType === "zuordnung" && part.optionCount) extraFields.push(`"optionBank": [{ "label": "a", "text": "…" }]`);
 
   return `Du bist offizieller Testautor des Goethe-Instituts für das Goethe-Zertifikat ${lvl}, Modul Lesen.
 Erstelle GENAU den folgenden Prüfungsteil — Struktur, Textsorte und Aufgabenzahl sind verbindlich.

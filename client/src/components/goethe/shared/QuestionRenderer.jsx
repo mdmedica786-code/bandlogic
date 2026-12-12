@@ -223,14 +223,15 @@ export default function QuestionRenderer({
 }
 
 /**
- * "Wer sagt was?" (B1 Hören Teil 4): statements as rows, speakers as columns.
+ * "Wer sagt was?" (B1 Hören Teil 4, B2 Hören Teil 3): statements as rows, speakers as columns.
+ * On phones each statement sits above its speakers so every name stays visible.
  */
 export function WerSagtWasMatrix({ questions, answers, onChange, disabled = false, results = null }) {
   const speakers = questions[0]?.options || [];
   return (
     <div className="overflow-x-auto rounded-2xl border border-slate-300 bg-white">
-      <table className="w-full text-sm">
-        <thead>
+      <table className="block sm:table w-full text-sm">
+        <thead className="hidden sm:table-header-group">
           <tr className="bg-slate-100 text-slate-700">
             <th className="text-left p-3 font-bold">Aussage</th>
             {speakers.map((s) => (
@@ -240,16 +241,16 @@ export function WerSagtWasMatrix({ questions, answers, onChange, disabled = fals
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="block sm:table-row-group">
           {questions.map((q) => {
             const result = results?.find((r) => r.number === q.number);
             return (
               <tr
                 key={q.number}
                 id={`goethe-q-${q.number}`}
-                className={`border-t border-slate-200 scroll-mt-24 ${result ? (result.isCorrect ? 'bg-emerald-50' : 'bg-rose-50') : ''}`}
+                className={`flex flex-wrap sm:table-row border-t border-slate-200 scroll-mt-24 ${result ? (result.isCorrect ? 'bg-emerald-50' : 'bg-rose-50') : ''}`}
               >
-                <td className="p-3 align-top">
+                <td className="w-full sm:w-auto p-3 pb-1 sm:pb-3 align-top">
                   <span className="font-extrabold tabular-nums mr-2">{q.number}</span>
                   <span className="text-slate-800">{q.prompt}</span>
                   {result && !result.isCorrect && (
@@ -257,16 +258,19 @@ export function WerSagtWasMatrix({ questions, answers, onChange, disabled = fals
                   )}
                 </td>
                 {speakers.map((s) => (
-                  <td key={s} className="p-3 text-center">
-                    <input
-                      type="radio"
-                      name={`wsw-${q.number}`}
-                      checked={answers[q.number] === s}
-                      disabled={disabled}
-                      onChange={() => onChange(q.number, s)}
-                      aria-label={`Aussage ${q.number}: ${s}`}
-                      className="w-5 h-5 accent-slate-900"
-                    />
+                  <td key={s} className="flex-1 min-w-0 p-2 sm:p-3 text-center">
+                    <label className="flex flex-col items-center gap-1.5 cursor-pointer">
+                      <input
+                        type="radio"
+                        name={`wsw-${q.number}`}
+                        checked={answers[q.number] === s}
+                        disabled={disabled}
+                        onChange={() => onChange(q.number, s)}
+                        aria-label={`Aussage ${q.number}: ${s}`}
+                        className="w-5 h-5 accent-slate-900"
+                      />
+                      <span className="sm:hidden max-w-full text-xs font-semibold text-slate-700 break-words">{s}</span>
+                    </label>
                   </td>
                 ))}
               </tr>

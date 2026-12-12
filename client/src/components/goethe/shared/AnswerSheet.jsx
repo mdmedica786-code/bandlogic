@@ -1,6 +1,11 @@
 const SHORT = { Richtig: 'R', Falsch: 'F', Ja: 'J', Nein: 'N', 'Nicht im Text': 'N' };
 const LETTERS = ['a', 'b', 'c', 'd'];
 
+/** Short speaker label; without the title, so two guests called "Frau …" stay distinct. */
+function speakerShort(name) {
+  return name.replace(/^((Herr|Frau|Dr\.|Prof\.)\s+)+/, '').split(/\s+/)[0].slice(0, 8);
+}
+
 /** Bubble labels and the filled bubble for one item on the optical answer sheet. */
 function bubblesFor(q, value) {
   switch (q.type) {
@@ -15,7 +20,7 @@ function bubblesFor(q, value) {
     case 'stimmt':
       return { bubbles: q.options.map((o) => SHORT[o] || o[0]), filled: value ? SHORT[value] || value[0] : null };
     case 'wer_sagt_was':
-      return { bubbles: q.options.map((o) => o.split(/\s+/)[0].slice(0, 6)), filled: value ? value.split(/\s+/)[0].slice(0, 6) : null };
+      return { bubbles: q.options.map(speakerShort), filled: value ? speakerShort(value) : null };
     case 'zuordnung':
     case 'lueckentext_saetze':
       return { bubbles: q.options, filled: value || null };

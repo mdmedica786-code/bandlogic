@@ -127,20 +127,20 @@ export const GOETHE_INSTRUCTIONS_EN = {
     tip: 'Statements paraphrase the opinions. Mark the key argument of each person before matching.',
   },
   'B2.lesen.2': {
-    en: 'Read the text and tasks {from} to {to}. Choose the correct answer a, b or c for each task.',
-    tip: 'Answers often depend on qualifiers (meist, kaum, nicht nur … sondern auch). Read the whole sentence.',
-  },
-  'B2.lesen.3': {
-    en: 'Read the text. Which sentences a to h fit into gaps {from} to {to}? Two sentences do not fit.',
+    en: 'You read a magazine article. Which sentences a to h fit into gaps {from} to {to}? Two sentences do not fit.',
     tip: 'Check references: pronouns (dies, dabei, deshalb) in the missing sentence must point to the sentence before the gap.',
   },
+  'B2.lesen.3': {
+    en: 'You read a newspaper article. Choose the correct answer a, b or c for tasks {from} to {to}.',
+    tip: 'Answers often depend on qualifiers (meist, kaum, nicht nur … sondern auch). Read the whole sentence.',
+  },
   'B2.lesen.4': {
-    en: 'Read the letters to the editor about a newspaper article and tasks {from} to {to}. Choose the correct answer a, b or c for each task.',
-    tip: 'Identify each writer\'s attitude to the article (agree, disagree, partly) before answering.',
+    en: 'You read opinions on one topic in a magazine. Which opinion fits which heading ({from} to {to})? One opinion does not fit.',
+    tip: 'Sum up each opinion in one short sentence first, then look for the heading that says the same thing in other words.',
   },
   'B2.lesen.5': {
-    en: 'Read the text and tasks {from} to {to}. Choose the correct answer a, b or c for each task.',
-    tip: 'Formal regulations use the passive and modal verbs — note exactly who is obliged to do what.',
+    en: 'You read a set of regulations. Which headings a to g from the table of contents fit the paragraphs (tasks {from} to {to})? Four headings are not needed.',
+    tip: 'Ask what the whole paragraph is about. One matching word is not enough: wrong headings often pick up a single detail.',
   },
   'B2.hoeren.1': {
     en: 'You will hear five texts. You will hear each text once. There are two tasks for each text. Choose the correct answer for each task.',
@@ -151,11 +151,11 @@ export const GOETHE_INSTRUCTIONS_EN = {
     tip: 'The expert often contrasts views ("Man könnte meinen …, aber …"). The answer is the expert\'s own view.',
   },
   'B2.hoeren.3': {
-    en: 'You will hear a conversation. You will hear it once. Decide: are the statements true (Richtig) or false (Falsch)?',
-    tip: 'Track who holds which opinion; statements name the person they are about.',
+    en: 'You will hear a radio conversation with several people. You will hear it once. For each task, choose: who says this?',
+    tip: 'Learn the names and voices in the first few sentences. The presenter can also be the answer.',
   },
   'B2.hoeren.4': {
-    en: 'You will hear a talk. You will hear it twice. Decide: are the statements true (Richtig) or false (Falsch)?',
+    en: 'You will hear a short talk. You will hear it twice. Choose the correct answer a, b or c for each task.',
     tip: 'Talks are structured (Einleitung, Hauptteil, Fazit). Use the signposting to follow along.',
   },
   'B2.schreiben.1': {

@@ -7,6 +7,7 @@ function documentStyle(part) {
   if (['gap_words', 'gap_sentences', 'gap_options'].includes(part.textKind)) return 'gap';
   if (part.textKind === 'multi') {
     if (part.qType === 'zuordnung' && /anzeige/.test(t)) return 'ads';
+    if (/ordnung|regeln/.test(t)) return 'rules';
     if (/kommentar|meinung/.test(t)) return 'comments';
     if (/leserbrief/.test(t)) return 'letters';
     return 'articles';
@@ -137,8 +138,33 @@ export default function ReadingDocument({ part, test, answers, onAnswer, disable
         <h3 className="flex items-center gap-2 font-extrabold text-slate-900 text-lg mb-3 border-b-2 border-slate-800 pb-2">
           <ScrollText className="w-5 h-5" /> {passage.title}
         </h3>
+        {test.optionBank?.length > 0 && (
+          <div className="mb-5 rounded-lg border border-slate-300 bg-white p-4">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Inhaltsverzeichnis</p>
+            <ul className="space-y-1">
+              {test.optionBank.map((o) => {
+                const used = Object.values(answers).includes(o.label);
+                return (
+                  <li key={o.label} className={`text-sm flex gap-2 ${used ? 'text-slate-400' : 'text-slate-800'}`}>
+                    <span className="font-extrabold w-5">{o.label}</span>
+                    <span>{o.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
         <div className="text-[15px] text-slate-800 leading-relaxed space-y-3">
-          <HighlightableText id="rules" text={passage.text} {...hl} />
+          {texts ? (
+            texts.map((t) => (
+              <section key={t.label}>
+                <h4 className="font-extrabold text-slate-900 text-center mb-1">{t.label}</h4>
+                <HighlightableText id={`rules-${t.label}`} text={t.text} {...hl} />
+              </section>
+            ))
+          ) : (
+            <HighlightableText id="rules" text={passage.text} {...hl} />
+          )}
         </div>
       </div>
     );

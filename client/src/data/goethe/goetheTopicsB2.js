@@ -68,7 +68,7 @@ export const GOETHE_TOPICS_B2 = [
     code: 'B2-03',
     title: 'Bildungssystem',
     subtitle: 'Schule, Studium, Chancengleichheit, lebenslanges Lernen',
-    examSituations: 'Lesen Teil 5 Studienordnung; Hören Teil 3 Gespräch unter Studierenden',
+    examSituations: 'Lesen Teil 5 Studienordnung; Hören Teil 3 Radiogespräch über das Studium',
     nouns: [
       { word: 'das Bildungssystem', plural: '-e', meaning: 'education system' },
       { word: 'die Chancengleichheit', plural: '(Sg.)', meaning: 'equal opportunities' },
@@ -126,7 +126,7 @@ export const GOETHE_TOPICS_B2 = [
     code: 'B2-05',
     title: 'Konsum & Konsumgesellschaft',
     subtitle: 'Onlinehandel, Werbung, Fast Fashion, Verbraucherrechte',
-    examSituations: 'Lesen Teil 4 Leserbriefe zu Onlinehandel; Schreiben Aufgabe 2 Reklamation',
+    examSituations: 'Lesen Teil 4 Meinungsäußerungen zum Onlinehandel; Schreiben Aufgabe 2 Reklamation',
     nouns: [
       { word: 'der Verbraucher', plural: '-', meaning: 'consumer' },
       { word: 'der Onlinehandel', plural: '(Sg.)', meaning: 'online retail' },
@@ -184,7 +184,7 @@ export const GOETHE_TOPICS_B2 = [
     code: 'B2-07',
     title: 'Medien & Soziale Netzwerke',
     subtitle: 'Fake News, Datenschutz, Influencer, Mediennutzung von Jugendlichen',
-    examSituations: 'Lesen Teil 2 Sachtext zu Fake News; Sprechen Teil 2 Diskussion Social-Media-Verbot',
+    examSituations: 'Lesen Teil 3 Zeitungsartikel zu Fake News; Sprechen Teil 2 Diskussion Social-Media-Verbot',
     nouns: [
       { word: 'die Falschmeldung', plural: '-en', meaning: 'fake news item' },
       { word: 'der Datenschutz', plural: '(Sg.)', meaning: 'data protection' },
@@ -213,7 +213,7 @@ export const GOETHE_TOPICS_B2 = [
     code: 'B2-08',
     title: 'Wohnformen der Zukunft',
     subtitle: 'Mehrgenerationenhaus, Wohnungsnot, Smart Home, Stadtentwicklung',
-    examSituations: 'Lesen Teil 3 Lückentext zu Wohnprojekten; Schreiben Aufgabe 2 E-Mail an die Hausverwaltung',
+    examSituations: 'Lesen Teil 2 Lückentext zu Wohnprojekten; Schreiben Aufgabe 2 E-Mail an die Hausverwaltung',
     nouns: [
       { word: 'die Wohnungsnot', plural: '(Sg.)', meaning: 'housing shortage' },
       { word: 'das Mehrgenerationenhaus', plural: '¨-er', meaning: 'multi-generation house' },
@@ -242,7 +242,7 @@ export const GOETHE_TOPICS_B2 = [
     code: 'B2-09',
     title: 'Teamarbeit & Unternehmenskultur',
     subtitle: 'Kommunikation im Team, Konflikte, Führung, Gleichberechtigung',
-    examSituations: 'Hören Teil 3 Besprechung unter Kollegen; Lesen Teil 5 Betriebsordnung',
+    examSituations: 'Hören Teil 3 Radiogespräch über Teamarbeit; Lesen Teil 5 Betriebsordnung',
     nouns: [
       { word: 'die Unternehmenskultur', plural: '-en', meaning: 'corporate culture' },
       { word: 'die Führungskraft', plural: '¨-e', meaning: 'manager' },

@@ -116,7 +116,7 @@ export const GOETHE_LEVEL_SPECS = {
       maxRaw: 30,
       partsCount: 5,
       passRaw: 18,
-      partsDesc: 'Teil 1: 4 Meinungsbeiträge zuordnen · Teil 2: Lückentext mit Satzeinschüben (a–h) · Teil 3: Sachtext (a/b/c) · Teil 4: Leserbriefe · Teil 5: Studien- oder Arbeitsordnung',
+      partsDesc: 'Teil 1: 4 Meinungsbeiträge zuordnen · Teil 2: Lückentext mit Satzeinschüben (a–h) · Teil 3: Sachtext (a/b/c) · Teil 4: Meinungsäußerungen und Überschriften zuordnen · Teil 5: Überschriften zu Paragrafen einer Ordnung',
     },
     hoeren: {
       timeMinutes: 40,
@@ -124,7 +124,7 @@ export const GOETHE_LEVEL_SPECS = {
       maxRaw: 30,
       partsCount: 4,
       passRaw: 18,
-      partsDesc: 'Teil 1: 5 kurze Gespräche/Mitteilungen · Teil 2: Radio-Interview (1×, a/b/c) · Teil 3: Gesprächsrunde mit 3 Personen (1×) · Teil 4: Vortrag/Vorlesung (2×, a/b/c)',
+      partsDesc: 'Teil 1: 5 kurze Gespräche/Mitteilungen · Teil 2: Radio-Interview (2×, a/b/c) · Teil 3: Radiogespräch mit 3 Personen (1×, Wer sagt das?) · Teil 4: Vortrag/Vorlesung (2×, a/b/c)',
     },
     schreiben: {
       timeMinutes: 75,
