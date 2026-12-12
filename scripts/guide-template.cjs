@@ -8,8 +8,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const stripTags = (s) => String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
 const LABELS = {
-  en: { guides: "Guides", cta: "Practise free", read: "min read", by: "By", updated: "Updated", faq: "Frequently asked questions", contents: "On this page", footer: ["App", "Guides", "About", "Contact", "Privacy", "Terms"] },
-  de: { guides: "Ratgeber", cta: "Kostenlos üben", read: "Min. Lesezeit", by: "Von", updated: "Aktualisiert am", faq: "Häufige Fragen", contents: "Inhalt", footer: ["App", "Ratgeber", "Über uns", "Kontakt", "Datenschutz", "AGB"] },
+  en: { guides: "Guides", cta: "Practise free", read: "min read", by: "By", updated: "Updated", faq: "Frequently asked questions", contents: "On this page", facts: "Quick facts", sources: "Sources", home: "Home", footer: ["App", "Guides", "About", "Contact", "Privacy", "Terms"] },
+  de: { guides: "Ratgeber", cta: "Kostenlos üben", read: "Min. Lesezeit", by: "Von", updated: "Aktualisiert am", faq: "Häufige Fragen", contents: "Inhalt", facts: "Das Wichtigste in Kürze", sources: "Quellen", home: "Startseite", footer: ["App", "Ratgeber", "Über uns", "Kontakt", "Datenschutz", "AGB"] },
 };
 
 function render(p) {
@@ -22,7 +22,7 @@ function render(p) {
       description: p.description,
       image: `${SITE}/bandlogic-logo.png`,
       datePublished: p.date,
-      dateModified: p.date,
+      dateModified: p.modified || p.date,
       inLanguage: p.lang,
       about: p.about || [],
       author: { "@type": "Person", "@id": `${SITE}/founder.html#ilyas`, name: "Ilyas Muhammad", url: `${SITE}/founder.html` },
@@ -30,6 +30,14 @@ function render(p) {
       mainEntityOfPage: url,
     },
   ];
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: L.home, item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: L.guides, item: `${SITE}/blog/` },
+      { "@type": "ListItem", position: 3, name: stripTags(p.h1), item: url },
+    ],
+  });
   if (p.faq && p.faq.length) {
     graph.push({
       "@type": "FAQPage",
@@ -39,6 +47,21 @@ function render(p) {
   }
   const toc = (p.toc || []).map(([id, label]) => `          <li><a href="#${id}">${label}</a></li>`).join("\n");
   const faqHtml = (p.faq || []).map(([q, a]) => `        <h3>${q}</h3>\n        <p>${a}</p>`).join("\n");
+  const factsHtml = (p.facts || []).length
+    ? `
+      <section class="facts" aria-label="${L.facts}">
+        <h2>${L.facts}</h2>
+        <dl>
+${p.facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
+        </dl>
+      </section>
+`
+    : "";
+  const sourcesHtml = (p.sources || []).length
+    ? `
+      <p class="sources"><strong>${L.sources}:</strong> ${p.sources.map(([label, href]) => `<a href="${href}" rel="noopener">${label}</a>`).join(" · ")}</p>
+`
+    : "";
   const footerLinks = ["/", "/blog/", "/about.html", "/contact.html", "/privacy.html", "/terms.html"]
     .map((href, i) => `<a href="${href}">${L.footer[i]}</a>`)
     .join(" · ");
@@ -83,7 +106,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)
       <p class="meta">${p.kicker} · ${p.minutes} ${L.read} · ${L.by} <a href="/founder.html">Ilyas Muhammad</a> · ${L.updated} ${p.dateLabel}</p>
 
       <p class="lead">${p.lead}</p>
-${toc ? `
+${factsHtml}${toc ? `
       <nav class="toc" aria-label="${L.contents}">
         <strong>${L.contents}</strong>
         <ol>
@@ -104,9 +127,10 @@ ${faqHtml ? `
 ${faqHtml}
       </section>
 ` : ""}
+${sourcesHtml}
       <p class="note">${p.disclaimer}</p>
 
-      <p>${p.related}</p>
+      ${p.related}
     </article>
   </main>
 

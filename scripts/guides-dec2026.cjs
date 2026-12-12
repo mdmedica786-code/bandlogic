@@ -1,10 +1,5 @@
 // Builds the December 2026 exam guides into client/public/blog/.
-// Run: node scripts/guides-dec2026.cjs
-const fs = require("fs");
-const path = require("path");
-const { render } = require("./guide-template.cjs");
-
-const OUT = path.join(__dirname, "..", "client", "public", "blog");
+// Run: node scripts/build-guides.cjs
 const DATE = "2026-12-11";
 const IELTS_NOTE = "BandLogic is an independent practice tool. It is not affiliated with or endorsed by the British Council, IDP or Cambridge University Press &amp; Assessment. \"IELTS\" is a registered trademark of its owners. AI scores are estimates, not official results.";
 const GOETHE_NOTE_EN = "BandLogic is an independent practice tool and is not affiliated with or endorsed by the Goethe-Institut. Formats can change; always check the current exam rules on the Goethe-Institut website before your exam. AI scores are estimates, not official results.";
@@ -384,7 +379,7 @@ const pages = [
       <p><strong>Tipp:</strong> Antworten Sie mit einem ganzen Satz und noch einer kleinen Information („… und Sie?“ / „… und du?“).</p>
 
       <h2 id="teil2">Teil 2: Über das eigene Leben sprechen</h2>
-      <p>Sie bekommen eine Karte mit einer Frage, zum Beispiel <em>„Was machen Sie am Wochenende?“</em>, und vier Stichpunkte. Sie erzählen etwa eine bis zwei Minuten zu allen Punkten. Danach stellt die prüfende Person oft eine kurze Frage.</p>
+      <p>Sie bekommen eine Karte mit einer Frage, zum Beispiel <em>„Was machen Sie am Wochenende?“</em>, und vier Stichpunkte. Sie erzählen etwas zu allen Punkten. Danach stellt Ihnen eine prüfende Person noch ein oder zwei Fragen. Für diesen Teil sind pro Person ungefähr drei Minuten geplant, Teil 3 dauert etwa fünf Minuten.</p>
       <blockquote><strong>Beispiel:</strong> „Am Wochenende schlafe ich zuerst lange. Am Samstag kaufe ich meistens auf dem Markt ein, weil das Obst dort frisch und billig ist. Am Nachmittag treffe ich Freunde, wir gehen zusammen ins Café. Am Sonntag lerne ich Deutsch und rufe meine Familie an. Am liebsten mag ich den Sonntagabend, denn dann koche ich etwas Leckeres.“</blockquote>
       <ul>
         <li>Zuerst … · Dann … · Danach … · Am Ende …</li>
@@ -425,9 +420,4 @@ const pages = [
   },
 ];
 
-for (const p of pages) {
-  const file = path.join(OUT, `${p.slug}.html`);
-  fs.writeFileSync(file, render(p));
-  console.log("wrote", path.relative(process.cwd(), file));
-}
 module.exports = { pages };
