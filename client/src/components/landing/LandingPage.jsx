@@ -354,6 +354,7 @@ export default function LandingPage({ onSignInClick }) {
           <a href="/blog/" className="hover:text-slate-900">Exam guides</a>
           <a href="/blog/ielts-speaking-test-guide.html" className="hover:text-slate-900">IELTS Speaking</a>
           <a href="/blog/goethe-zertifikat-practice-test.html" className="hover:text-slate-900">Goethe-Zertifikat</a>
+          <a href="/aussprache.html" className="hover:text-slate-900">German pronunciation</a>
           <a href="/about.html" className="hover:text-slate-900">About</a>
           <a href="/contact.html" className="hover:text-slate-900">Contact</a>
           <a href="/privacy.html" className="hover:text-slate-900">Privacy</a>

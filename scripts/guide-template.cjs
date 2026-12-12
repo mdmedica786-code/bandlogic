@@ -119,7 +119,7 @@ ${p.body}
       <div class="appcta">
         <h3>${p.cta.title}</h3>
         <p>${p.cta.text}</p>
-        <a href="/">${p.cta.button}</a>
+        <a href="${p.cta.href || "/"}">${p.cta.button}</a>
       </div>
 ${faqHtml ? `
       <section class="faq" id="faq">

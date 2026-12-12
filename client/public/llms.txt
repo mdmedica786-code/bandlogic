@@ -9,6 +9,7 @@
 - Goethe-Zertifikat Lesen and Hören: new practice parts modelled on the A2, B1 and B2 exams, including how many times each recording is played.
 - Goethe-Zertifikat Schreiben: marked on Erfüllung, Kohärenz, Wortschatz and Strukturen, with all errors listed.
 - Goethe-Zertifikat Sprechen: the pair exam simulated with an AI examiner and an AI partner, including the preparation time.
+- [German pronunciation search](https://bandlogic.online/aussprache.html): type a German word or phrase and hear it in YouTube videos with speakers from Germany, Austria and Switzerland, with IPA, slow speed and English meanings. Free, no login.
 
 ## IELTS guides
 - [The IELTS test explained: format, timing and band scores](https://bandlogic.online/blog/ielts-exam-guide.html): The four papers, Academic vs General Training, how the overall band is rounded and an 8-week plan.
@@ -25,6 +26,7 @@
 - [How AI scores IELTS Speaking (and where it gets it wrong)](https://bandlogic.online/blog/how-ai-scores-ielts-speaking.html): From transcript to band score, and the honest limits of AI scoring.
 
 ## Goethe-Zertifikat guides
+- [German pronunciation guide: 70 words with IPA and video clips](https://bandlogic.online/blog/german-pronunciation-guide.html): How to say ch, r, ü, ö, z, w, v, sp and st, with example words you can hear in real videos.
 - [Goethe-Zertifikat A2, B1 and B2: the exam formats compared](https://bandlogic.online/blog/goethe-zertifikat-practice-test.html): Lesen, Hören, Schreiben and Sprechen in clear tables: item types, listening rules, times and pass marks.
 - [The Goethe C1 exam: the format since 2024](https://bandlogic.online/blog/goethe-c1-exam.html): All parts of the current C1, what changed from the old exam and how to spot outdated material.
 - [The Goethe B2 exam: every Teil, timing and pass mark](https://bandlogic.online/blog/goethe-b2-exam.html): Five reading parts, four listening parts, two texts and a discussion, with points and timing.
