@@ -36,6 +36,8 @@ select,.panel input{background:var(--card);border:1px solid var(--line);border-r
 #cap .side{color:var(--dim);font-size:16px}
 #cap .cur{font-size:26px;line-height:1.4}
 #cap span{cursor:pointer;border-radius:4px}
+#cap .cur ruby{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;margin-bottom:6px}
+#cap .cur rt{display:block;white-space:nowrap;font-size:14px;line-height:1.3;color:var(--dim);padding:0 3px;cursor:pointer;user-select:none}
 #cap span:hover{text-decoration:underline}
 #cap .hit{background:var(--hit);color:var(--hitink);padding:0 3px}
 #cap .now{color:var(--now)}
@@ -94,6 +96,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
       <button id="back5">−5 s</button>
       <button id="pp" title="Space">Pause</button>
       <button id="save" title="S">☆ Save</button>
+      <button id="en" title="E" aria-pressed="true">English</button>
     </div>
     <div class="row controls">
       <span class="dim">Speed</span><span class="row" id="speeds"></span>
@@ -101,7 +104,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
       <select id="after" aria-label="After the word"><option value="play">keep playing</option><option value="loop">repeat it</option><option value="next">go to next clip</option></select>
     </div>
     <p class="dim" id="title"></p>
-    <p class="dim">Click a word to hear from there, double-click to search it. Keys: <kbd>←</kbd> <kbd>→</kbd> clip, <kbd>R</kbd> replay, <kbd>Space</kbd> pause, <kbd>S</kbd> save.</p>
+    <p class="dim">Click a word to hear from there, double-click to search it. Keys: <kbd>←</kbd> <kbd>→</kbd> clip, <kbd>R</kbd> replay, <kbd>Space</kbd> pause, <kbd>S</kbd> save, <kbd>E</kbd> English. The English is word by word from a dictionary, so it can miss the exact sense. Dictionary: <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noopener">BEOLINGUS, TU Chemnitz</a> (GPL).</p>
   </div>
   <aside>
     <section id="ipaBox" hidden><h2>Pronunciation</h2><div class="ipa" id="ipa"></div><div class="dim" id="syl" lang="de"></div>
@@ -177,8 +180,10 @@ async function staticSearch(q, region) {
 }
 async function staticClip(vid, pos) {
   const m = await meta(), [yt, title, channel, region, dub] = m.videos[vid], d = await getJson(`v/${yt}.json?v=${m.v}`);
+  const en = await getJson(`en.json?v=${m.v}`).catch(() => []);  // the page still works without the meanings
+  const gloss = s => { const w = s.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/u); return (w && en[m.id.get(w[0].replaceAll("’", "'").toLowerCase())]) || ""; };
   const disp = d.w.split("\t"), words = []; let ms = 0;
-  for (let i = 0; i < disp.length && i <= pos + 300; i++) { ms += d.t[i]; if (i >= pos - 80) words.push([i, ms, disp[i]]); }
+  for (let i = 0; i < disp.length && i <= pos + 300; i++) { ms += d.t[i]; if (i >= pos - 80) words.push([i, ms, disp[i], gloss(disp[i])]); }
   return {yt, title, channel, region, multi_audio: dub, words};
 }
 async function staticIpa(word) {
@@ -339,8 +344,11 @@ async function go(i) {
   if (s.length) sents.push(s);
   shown = ""; draw(sentOf(pos0), pos0); start();
 }
+let showEn = true; try { showEn = localStorage.getItem("aus_en") !== "0"; } catch {}
 const sentOf = k => sents.findIndex(s => k >= s[0] && k <= s[s.length - 1]);
+let last = [0, 0];
 function draw(si, now) {
+  last = [si, now];
   if (shown !== cur.yt + pos0 + "/" + si) {
     shown = cur.yt + pos0 + "/" + si;
     $("cap").replaceChildren(...[si - 1, si, si + 1].map(j => {
@@ -348,7 +356,9 @@ function draw(si, now) {
       for (const k of sents[j] || []) {
         const sp = document.createElement("span"); sp.textContent = cur.words[k][2].trim(); sp.dataset.k = k;
         if (k >= pos0 && k < pos0 + nWords) sp.classList.add("hit");
-        p.append(sp, /\s$/.test(cur.words[k][2]) ? " " : "");
+        const en = j === si && showEn && cur.words[k][3];
+        if (en) { const r = document.createElement("ruby"), t = document.createElement("rt"); t.textContent = en; t.lang = "en"; t.dataset.k = k; r.append(sp, t); p.append(r); } else p.append(sp);
+        p.append(/\s$/.test(cur.words[k][2]) ? " " : "");
       }
       return p;
     }));
@@ -356,7 +366,7 @@ function draw(si, now) {
   for (const sp of $("cap").querySelectorAll("span")) sp.classList.toggle("now", +sp.dataset.k === now);
 }
 $("cap").onclick = e => { const k = e.target.dataset.k; if (k && ready) { armed = false; player.seekTo(Math.max(0, cur.words[k][1] / 1000 - .15), true); player.playVideo(); } };
-$("cap").ondblclick = e => { if (e.target.dataset.k) search(e.target.textContent.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")); };
+$("cap").ondblclick = e => { const k = e.target.dataset.k; if (k) search(cur.words[k][2].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")); };
 
 setInterval(() => {
   if (!ready || !cur || player.getPlayerState() !== 1 || Date.now() < settleAt) return;
@@ -386,7 +396,7 @@ for (const b of document.querySelectorAll(".uml button")) b.onclick = () => { co
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === " " && e.target.tagName === "BUTTON") return;
-  const f = {ArrowLeft: () => go(at - 1), ArrowRight: () => go(at + 1), r: start, s: save, " ": toggle}[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  const f = {ArrowLeft: () => go(at - 1), ArrowRight: () => go(at + 1), r: start, s: save, e: toggleEn, " ": toggle}[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (f) { e.preventDefault(); f(); }
 });
 
@@ -398,6 +408,9 @@ async function save() {
   try { await api("/api/save", {q: query, yt: cur.yt, ms: w[pos0][1], sentence: text, ipa: ipaText}); $("save").textContent = "★ Saved"; drawSaved(); } catch (e) { offline(e); }
 }
 $("save").onclick = save;
+const drawEn = () => $("en").setAttribute("aria-pressed", showEn);
+const toggleEn = () => { showEn = !showEn; try { localStorage.setItem("aus_en", showEn ? "1" : "0"); } catch {} drawEn(); if (cur) { const [a, b] = last; shown = ""; draw(a, b); } };
+$("en").onclick = toggleEn; drawEn();
 async function drawSaved() {
   let rows; try { rows = await api("/api/saved"); } catch { return; }
   $("saved").hidden = !rows.length;
