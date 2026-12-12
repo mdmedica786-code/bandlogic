@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /aussprache/
 
 Sitemap: https://bandlogic.online/sitemap.xml
