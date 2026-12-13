@@ -6,3 +6,4 @@ Disallow: /pronounce-data/
 Sitemap: https://bandlogic.online/sitemap.xml
 Sitemap: https://bandlogic.online/sitemap-pronounce-de.xml
 Sitemap: https://bandlogic.online/sitemap-pronounce-en.xml
+Sitemap: https://bandlogic.online/sitemap-pronounce-es.xml
