@@ -76,7 +76,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </head>
 <body>
 <main>
-<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/app">Android app</a></p>
+<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/spanish">Spanish</a> · <a href="/pronounce/app">Android app</a></p>
 <h1 style="font-size:24px;line-height:1.3;margin:4px 0 4px">How to pronounce “strong” in English</h1>
 <p class="dim" style="margin:0 0 12px"></p>
 <form id="f" class="row">
@@ -146,7 +146,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 <p>IPA: <b>[stɹɒŋ]</b></p>
 <p>Native speakers say “strong” 230 times in 120 videos here (122 from American, 76 from British, 31 from Australian, 1 from Films & TV (mixed accents)). Press <b>Next</b> above to hear another speaker, or pick one accent in the menu.</p>
 <h3>Example sentences</h3><ol><li><span lang="en">And that&#x27;s another really <b>strong</b> way to think about AI.</span> <span class="dim">· The Royal Institution, British</span></li><li><span lang="en">And that&#x27;s because there&#x27;s a real lack of <b>strong</b> winds.</span> <span class="dim">· ABC News (Australia), Australian</span></li><li><span lang="en">For example, very <b>strong</b> coffee could be described as bitter.</span> <span class="dim">· BBC Learning English, British</span></li><li><span lang="en">I said, yeah, let&#x27;s do 8. So it&#x27;s really <b>strong</b>.</span> <span class="dim">· SmarterEveryDay, American</span></li><li><span lang="en">I totally was like, whatever, we, you know, <b>strong</b> woman.</span> <span class="dim">· Vox, American</span></li><li><span lang="en">So the church needs to wake up and be <b>strong</b>.</span> <span class="dim">· BBC News, British</span></li></ol>
-<p>More words: <a href="/pronounce/english/please" lang="en">please</a> · <a href="/pronounce/english/mostly" lang="en">mostly</a> · <a href="/pronounce/english/particular" lang="en">particular</a> · <a href="/pronounce/english/business" lang="en">business</a> · <a href="/pronounce/english/galaxies" lang="en">galaxies</a> · <a href="https://bandlogic.online/pronounce/english">search any word</a></p>
+<p>More words: <a href="/pronounce/english/please" lang="en">please</a> · <a href="/pronounce/english/mostly" lang="en">mostly</a> · <a href="/pronounce/english/particular" lang="en">particular</a> · <a href="/pronounce/english/business" lang="en">business</a> · <a href="/pronounce/english/distance" lang="en">distance</a> · <a href="https://bandlogic.online/pronounce/english">search any word</a></p>
 </section><section class="panel" style="margin-top:24px">
 <h2>How do you pronounce a English word?</h2>
 <p>Type the word and press <b>Say it!</b> A YouTube video starts just before a speaker says it, and the caption highlights the word. Press <b>Next</b> to hear the same word from someone else, or slow it down to 0.5×. For single words you also see the IPA from Wiktionary.</p>
@@ -231,7 +231,7 @@ async function staticClip(vid, pos) {
   return {yt, title, channel, region, multi_audio: dub, words, sents: d.s.map((p, i) => [p, e[i]])};
 }
 async function staticIpa(word) {
-  if (window.PRON && PRON.lang !== "de") return wikiIpa(word, PRON.lang);
+  if (window.PRON && PRON.lang !== "de") return PRON.lang === "en" ? wikiIpa(word, "en") : {};  // Spanish: no plain-text IPA in Wiktionary
   const m = await meta(), key = word.toLowerCase(), i = m.id.get(key);
   for (const t of new Set([i === undefined ? word : m.words[i], word, key, key[0].toUpperCase() + key.slice(1)])) {
     const r = await fetch("https://de.wiktionary.org/w/api.php?" + new URLSearchParams({action: "parse", page: t, prop: "wikitext", format: "json", formatversion: 2, redirects: 1, origin: "*"}));

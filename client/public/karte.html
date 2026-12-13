@@ -61,7 +61,7 @@ let played = false, rate = +store("aus_rate") || 1, english = store("aus_en") !=
 
 async function entry(k) {
   let h = 2166136261; for (const b of new TextEncoder().encode(k)) h = Math.imul(h ^ b, 16777619) >>> 0;
-  const r = await fetch(`aussprache/k/${h % BUCKETS}.json?v=7a96b3b7e7`);
+  const r = await fetch(`aussprache/k/${h % BUCKETS}.json?v=b10b0359da`);
   if (!r.ok) throw new Error(r.status);
   return (await r.json())[k];
 }

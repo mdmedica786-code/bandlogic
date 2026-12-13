@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How to Pronounce “although” in English (Real Video Examples) | BandLogic</title>
 <script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.className = "embed";</script>
-<meta name="description" content="Hear “although” said by native English speakers in 87 real videos. Slow it down, change the accent and see example sentences.">
+<meta name="description" content="Hear “although” said by native English speakers in 87 real videos, IPA [ɔːlˈðəʊ]. Slow it down, change the accent and see example sentences.">
 <link rel="canonical" href="https://bandlogic.online/pronounce/english/although">
 <link rel="icon" href="/favicon.svg">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="How to Pronounce “although” in English (Real Video Examples) | BandLogic">
-<meta property="og:description" content="Hear “although” said by native English speakers in 87 real videos. Slow it down, change the accent and see example sentences.">
+<meta property="og:description" content="Hear “although” said by native English speakers in 87 real videos, IPA [ɔːlˈðəʊ]. Slow it down, change the accent and see example sentences.">
 <meta property="og:url" content="https://bandlogic.online/pronounce/english/although">
 <meta property="og:image" content="https://bandlogic.online/bandlogic-logo.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BandLogic English pronunciation search", "url": "https://bandlogic.online/pronounce/english", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": ["en", "en"], "description": "Type an English word or phrase and hear native speakers say it in real YouTube videos. Choose American, British or Australian accents. Free, no login: IPA and slow speed.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -76,7 +76,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </head>
 <body>
 <main>
-<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/app">Android app</a></p>
+<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/spanish">Spanish</a> · <a href="/pronounce/app">Android app</a></p>
 <h1 style="font-size:24px;line-height:1.3;margin:4px 0 4px">How to pronounce “although” in English</h1>
 <p class="dim" style="margin:0 0 12px"></p>
 <form id="f" class="row">
@@ -143,7 +143,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </div>
 <section class="panel" style="margin-top:24px">
 <h2>How to pronounce “<span lang="en">although</span>” in English</h2>
-<p></p>
+<p>IPA: <b>[ɔːlˈðəʊ]</b></p>
 <p>Native speakers say “although” 197 times in 87 videos here (101 from American, 74 from British, 22 from Australian). Press <b>Next</b> above to hear another speaker, or pick one accent in the menu.</p>
 <h3>Example sentences</h3><ol><li><span lang="en"><b>Although</b>, the Kiwis know there are glaciers in New Zealand.</span> <span class="dim">· CrashCourse, American</span></li><li><span lang="en"><b>Although</b>, there are some materials that do show fast sodium.</span> <span class="dim">· The Royal Institution, British</span></li><li><span lang="en">The laser worked great, <b>although</b> thanks to Bob&#x27;s Protective Eyewear.</span> <span class="dim">· Mark Rober, American</span></li><li><span lang="en">Tom, like sort of Christmas, <b>although</b> I prefer real Christmas.</span> <span class="dim">· ABC News (Australia), Australian</span></li><li><span lang="en"><b>Although</b> it was never meant to be a club track actually.</span> <span class="dim">· BBC News, British</span></li><li><span lang="en">You also hear stories, <b>although</b> pinning them down exactly is difficult.</span> <span class="dim">· Tom Scott, British</span></li></ol>
 <p>More words: <a href="/pronounce/english/friend" lang="en">friend</a> · <a href="/pronounce/english/health" lang="en">health</a> · <a href="/pronounce/english/rather" lang="en">rather</a> · <a href="/pronounce/english/hydrogen" lang="en">hydrogen</a> · <a href="/pronounce/english/putting" lang="en">putting</a> · <a href="https://bandlogic.online/pronounce/english">search any word</a></p>
@@ -231,7 +231,7 @@ async function staticClip(vid, pos) {
   return {yt, title, channel, region, multi_audio: dub, words, sents: d.s.map((p, i) => [p, e[i]])};
 }
 async function staticIpa(word) {
-  if (window.PRON && PRON.lang !== "de") return wikiIpa(word, PRON.lang);
+  if (window.PRON && PRON.lang !== "de") return PRON.lang === "en" ? wikiIpa(word, "en") : {};  // Spanish: no plain-text IPA in Wiktionary
   const m = await meta(), key = word.toLowerCase(), i = m.id.get(key);
   for (const t of new Set([i === undefined ? word : m.words[i], word, key, key[0].toUpperCase() + key.slice(1)])) {
     const r = await fetch("https://de.wiktionary.org/w/api.php?" + new URLSearchParams({action: "parse", page: t, prop: "wikitext", format: "json", formatversion: 2, redirects: 1, origin: "*"}));
