@@ -1,6 +1,6 @@
 // German pronunciation guide (13 December 2026). Built by scripts/build-guides.cjs.
 // IPA checked against de.wiktionary.org; every linked word has clips in client/public/aussprache/.
-const TOOL = "/aussprache.html";
+const TOOL = "/pronounce/german";
 const say = (w) => `<a href="${TOOL}#${encodeURIComponent(w)}" lang="de">${w}</a>`;
 const words = (rows) => `
       <div class="table-wrap">
@@ -24,7 +24,7 @@ module.exports = [
     kicker: "German · Pronunciation",
     minutes: 9,
     about: ["German phonology", "German language"],
-    lead: "German spelling is regular: once you know about a dozen rules, you can read most words aloud correctly. This guide gives you the rules, with example words. <strong>Tap any word to hear native speakers say it</strong> in our free <a href=\"/aussprache.html\">German pronunciation search</a>.",
+    lead: "German spelling is regular: once you know about a dozen rules, you can read most words aloud correctly. This guide gives you the rules, with example words. <strong>Tap any word to hear native speakers say it</strong> in our free <a href=\"/pronounce/german\">German pronunciation search</a>.",
     facts: [
       ["ch", "Soft [ç] in <em>ich</em>, rough [x] in <em>Buch</em>"],
       ["w, v, z", "w = English v · v is usually f · z = ts"],
@@ -112,7 +112,7 @@ module.exports = [
       ["How do you pronounce Eichhörnchen?", "Say [ˈaɪ̯çˌhœʁnçən] in three pieces: Eich, hörn, chen. Both ch sounds are soft, as in “ich”, and the stress is on Eich."],
       ["How is the German w pronounced?", "Like English v. Wasser starts like “vase”. The German v usually sounds like f, as in Vater and vier."],
       ["What is the difference between schon and schön?", "Schon [ʃoːn] has a long o and means “already”. Schön [ʃøːn] has ö, made with rounded lips, and means “beautiful”."],
-      ["Where can I hear a German word in a real video?", "Use the free <a href=\"/aussprache.html\">BandLogic German pronunciation search</a>. Type the word and it plays YouTube clips in which a speaker says it. You don't need an account."],
+      ["Where can I hear a German word in a real video?", "Use the free <a href=\"/pronounce/german\">BandLogic German pronunciation search</a>. Type the word and it plays YouTube clips in which a speaker says it. You don't need an account."],
       ["Is German pronunciation hard?", "The spelling helps you, because the same letters nearly always sound the same. Most learners need extra practice for only a few sounds: ch, r, ö and ü."],
     ],
     sources: [["Wiktionary (IPA)", "https://de.wiktionary.org/"], ["Goethe-Institut: B2 Modellsatz (PDF)", "https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf"]],
