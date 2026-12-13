@@ -1,0 +1,38 @@
+name: Build Pronounce APK
+
+# The Android app for the pronunciation search (pronounce-app/): a WebView on bandlogic.online/pronounce.
+# The APK is attached to the GitHub release "pronounce-app", so this link always gives the newest one:
+# https://github.com/mdmedica786-code/bandlogic/releases/download/pronounce-app/BandLogic-Pronounce.apk
+on:
+  push:
+    branches: [main]
+    paths: ['pronounce-app/**', '.github/workflows/pronounce-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "pronounce-app\nclient/public/pwa-512x512.png", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.7" }
+      - name: App icon from the website logo
+        run: |
+          mkdir -p pronounce-app/app/src/main/res/mipmap-xxxhdpi
+          cp client/public/pwa-512x512.png pronounce-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+      - name: Build
+        working-directory: pronounce-app
+        # shortcut: debug signing (a new key on each runner), so an update may need uninstalling the old app first; use a release key in a repo secret before the Play Store
+        run: gradle assembleDebug --no-daemon && cp app/build/outputs/apk/debug/app-debug.apk ../BandLogic-Pronounce.apk
+      - name: Publish to the "pronounce-app" release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view pronounce-app >/dev/null 2>&1 || gh release create pronounce-app --title "Pronounce Android app" --notes "Android app for bandlogic.online/pronounce. Download BandLogic-Pronounce.apk and open it on your phone."
+          gh release upload pronounce-app BandLogic-Pronounce.apk --clobber
