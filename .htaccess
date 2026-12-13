@@ -2,10 +2,25 @@
 # (built by .github/workflows/deploy-web.yml) and keep source folders private.
 DirectoryIndex index.html
 Options -Indexes
+ErrorDocument 404 /site/404.html
+
+# Security headers. The Anki card player (karte.html, aussprache.html?embed=1) is shown inside Anki, so it may be framed.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  <FilesMatch "^(karte|aussprache)\.html$">
+    Header always unset X-Frame-Options
+  </FilesMatch>
+</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # www -> the address without www
+  RewriteCond %{HTTP_HOST} ^www\.bandlogic\.online$ [NC]
+  RewriteRule ^(.*)$ https://bandlogic.online/$1 [R=301,L]
 
   # Already inside the build folder: stop rewriting
   RewriteRule ^site/ - [L]
@@ -27,6 +42,11 @@ Options -Indexes
   # Folder without trailing slash (e.g. /blog): redirect to /blog/
   RewriteCond %{DOCUMENT_ROOT}/site/$1/index.html -f
   RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+
+  # Missing pages that are not app routes: a real 404 (pronunciation, guides, any .html address)
+  RewriteRule ^pronounce/ - [R=404,L]
+  RewriteRule ^blog/. - [R=404,L]
+  RewriteRule \.html$ - [R=404,L]
 
   # Everything else (including source folders): the React app
   RewriteRule ^ site/index.html [L]
