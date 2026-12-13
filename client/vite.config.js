@@ -8,6 +8,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
+        // Only files with a hash in their name never change. With assetsDir '' the plugin assumes that of every file,
+        // so index.html got no revision and returning visitors kept the old site.
+        dontCacheBustURLsMatching: /-[\w-]{8}\.(js|css)$/,
         // Static pages (blog, founder, privacy, tools) must load from the server, not the app shell
         navigateFallbackDenylist: [/^\/(blog|pronounce)(\/|$)/, /\.html$/],
         // Not precached: the desktop-only 3D scene, and the pronunciation pages (600+ files, 26 MB)
