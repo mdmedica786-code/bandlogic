@@ -9,6 +9,7 @@
 - Goethe-Zertifikat Lesen and Hören: new practice parts modelled on the A2, B1 and B2 exams, including how many times each recording is played.
 - Goethe-Zertifikat Schreiben: marked on Erfüllung, Kohärenz, Wortschatz and Strukturen, with all errors listed.
 - Goethe-Zertifikat Sprechen: the pair exam simulated with an AI examiner and an AI partner, including the preparation time.
+- HearItNative, BandLogic's free pronunciation search (German, English, Spanish):
 - [German pronunciation search](https://bandlogic.online/pronounce/german): type a German word or phrase and hear native speakers say it in real YouTube videos; filter by accent (Germany, Austria, Switzerland, or film and series clips for everyday phrases). Shows IPA, syllables, word-by-word and whole-sentence English, slow speed. Free, no login, no daily limit. Word pages such as https://bandlogic.online/pronounce/german/broetchen list IPA, meaning and example sentences.
 - [English pronunciation search](https://bandlogic.online/pronounce/english): the same for English, with American, British and Australian accent filters and film/TV clips. Word pages such as https://bandlogic.online/pronounce/english/colonel.
 - [Spanish pronunciation search](https://bandlogic.online/pronounce/spanish): the same for Spanish, with accent filters for Spain, Mexico, Argentina and Colombia.
