@@ -1,20 +1,23 @@
-import { BrandWordmark } from '../common/BrandLogo';
+import { BrandLogo, BrandWordmark } from '../common/BrandLogo';
 import {
   Loader2, ArrowRight, BookOpen, Mic, PenTool, Headphones,
   ChevronDown, Library, GraduationCap, CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { lazy, Suspense, useMemo, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { lazy, Suspense, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import LanguagePicker from '../common/LanguagePicker';
 import { useTranslation } from 'react-i18next';
 
 // three.js is ~600 KB — lazy-load so the hero text paints instantly and the
-// 3D scene fades in when ready. If the chunk fails (old device, no WebGL),
+// 3D scene fades in when ready. If the chunk fails (offline, old device),
 // the CSS gradient fallback below simply stays.
-const Scene3D = lazy(() => import('./Scene3D'));
+const NO_SCENE = { default: () => null };
+const Scene3D = lazy(() => import('./Scene3D').then((m) => m || NO_SCENE, () => NO_SCENE));
 
-function supportsWebGL() {
+// Only where there is room beside the hero text, and never for reduced motion.
+function canShowScene() {
+  if (!window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) return false;
   try {
     const c = document.createElement('canvas');
     return !!(c.getContext('webgl2') || c.getContext('webgl'));
@@ -98,8 +101,7 @@ export default function LandingPage({ onSignInClick }) {
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [openSkill, setOpenSkill] = useState(null);
 
-  const prefersReducedMotion = useReducedMotion();
-  const webgl = useMemo(supportsWebGL, []);
+  const [showScene] = useState(canShowScene);
 
   const handleGuestLogin = async () => {
     try {
@@ -120,15 +122,15 @@ export default function LandingPage({ onSignInClick }) {
         <div className="absolute -top-32 -right-24 w-[36rem] h-[36rem] rounded-full bg-gradient-to-br from-violet-400/25 to-purple-600/15 blur-3xl" />
         <div className="absolute top-1/2 -left-32 w-[30rem] h-[30rem] rounded-full bg-gradient-to-br from-sky-400/20 to-blue-600/10 blur-3xl" />
         <div className="absolute -bottom-24 right-1/4 w-[26rem] h-[26rem] rounded-full bg-gradient-to-br from-emerald-400/15 to-teal-600/10 blur-3xl" />
-        {webgl && (
+        {showScene && (
           <Suspense fallback={null}>
             <motion.div
-              className="absolute inset-0"
+              className="absolute inset-0 hidden lg:block"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1.2 }}
             >
-              <Scene3D still={!!prefersReducedMotion} />
+              <Scene3D />
             </motion.div>
           </Suspense>
         )}
@@ -138,12 +140,13 @@ export default function LandingPage({ onSignInClick }) {
       {/* Floating frosted navigation */}
       <div className="sticky top-0 z-40 px-4 pt-3">
         <nav className="glass-panel backdrop-blur-xl bg-white/60 rounded-2xl w-full px-4 sm:px-6 py-3 flex justify-between items-center max-w-7xl mx-auto">
-          <BrandWordmark height={32} />
+          <BrandLogo size={36} className="sm:hidden" />
+          <BrandWordmark height={32} className="hidden sm:block" />
           <div className="flex items-center gap-4">
             <LanguagePicker />
             <button
               onClick={onSignInClick}
-              className="text-sm font-bold text-white px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-violet-500 shadow-glow-sm hover:shadow-glow ring-1 ring-white/20 ring-inset transition-all active:scale-[0.97]"
+              className="whitespace-nowrap text-sm font-bold text-white px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-violet-500 shadow-glow-sm hover:shadow-glow ring-1 ring-white/20 ring-inset transition-all active:scale-[0.97]"
             >
               {t('landing.signIn')}
             </button>
@@ -159,12 +162,6 @@ export default function LandingPage({ onSignInClick }) {
           initial="hidden"
           animate="show"
         >
-          <motion.div variants={rise} custom={0}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/60 shadow-sm mb-6">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-semibold text-slate-600">Examiner-calibrated AI · All four IELTS skills</span>
-          </motion.div>
-
           <motion.h1 variants={rise} custom={1}
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight">
             {t('landing.title')}
@@ -204,7 +201,8 @@ export default function LandingPage({ onSignInClick }) {
         </motion.div>
 
         {/* ===== Feature grid (scroll reveal) ===== */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+        <h2 className="mt-16 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">All four skills</h2>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
           {SKILLS.map((f, i) => (
             <motion.div
               key={f.title}
@@ -350,7 +348,7 @@ export default function LandingPage({ onSignInClick }) {
       </main>
 
       <footer className="relative z-10 w-full py-8 text-center text-slate-500 text-sm">
-        <nav aria-label="Site" className="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-3 font-semibold">
+        <nav aria-label="Site" className="flex flex-wrap justify-center gap-x-5 mb-3 font-semibold [&>a]:py-3 sm:[&>a]:py-1">
           <a href="/blog/" className="hover:text-slate-900">Exam guides</a>
           <a href="/blog/ielts-speaking-test-guide.html" className="hover:text-slate-900">IELTS Speaking</a>
           <a href="/blog/goethe-zertifikat-practice-test.html" className="hover:text-slate-900">Goethe-Zertifikat</a>

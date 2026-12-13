@@ -10,6 +10,8 @@ export default defineConfig({
       workbox: {
         // Static pages (blog, founder, privacy, tools) must load from the server, not the app shell
         navigateFallbackDenylist: [/^\/blog(\/|$)/, /\.html$/],
+        // Desktop-only decoration: precaching would make phones download it too
+        globIgnores: ['**/Scene3D-*.js'],
       },
       includeAssets: ['favicon.svg', 'bandlogic-logo.png'],
       manifest: {

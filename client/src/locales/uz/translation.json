@@ -1,9 +1,9 @@
 {
   "landing": {
-    "title": "IELTS kodini buzing.",
-    "subtitle": "Taxmin qilishni to'xtating. O'lchashni boshlang. Barcha to'rtta modul bo'yicha ingliz tili darajangizni aniq baholaydigan yagona AI murabbiyi.",
+    "title": "IELTS yoki Goethe A2–\u2060B2 ga tayyorlaning.",
+    "subtitle": "Gapiring yoki yozing: taxminiy ball va xatolaringiz tuzatmasini oling.",
     "tryAsGuest": "Mehmon sifatida urinib ko'ring",
-    "signIn": "Kirish / Ro'yxatdan o'tish"
+    "signIn": "Kirish"
   },
   "sidebar": {
     "speaking": "Gapirish (Speaking)",

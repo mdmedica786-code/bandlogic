@@ -19,7 +19,7 @@ module.exports = [
     dateLabel: "13 December 2026",
     slug: "german-pronunciation-guide",
     title: "German Pronunciation Guide: 70 Words with IPA and Video | BandLogic",
-    description: "How to pronounce German words: ch, r, ü, ö, z, w, v, sp, st and word endings, with 70 example words, IPA and a free search that plays each word in real YouTube videos.",
+    description: "How to pronounce German ch, r, ü, ö, z, w, v, sp, st and word endings: 70 example words with IPA and a free search of real YouTube videos.",
     h1: "German pronunciation guide: 70 words you can hear in real videos",
     kicker: "German · Pronunciation",
     minutes: 9,

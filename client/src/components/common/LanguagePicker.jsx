@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
 
 export default function LanguagePicker() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const changeLanguage = (e) => {
     i18n.changeLanguage(e.target.value);
@@ -11,7 +11,8 @@ export default function LanguagePicker() {
   return (
     <div className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-700 transition-colors">
       <Globe className="w-4 h-4" />
-      <select 
+      <select
+        aria-label={t('common.language')}
         value={i18n.resolvedLanguage || 'en'} 
         onChange={changeLanguage}
         className="bg-transparent border-none outline-none cursor-pointer font-medium appearance-none pr-4"

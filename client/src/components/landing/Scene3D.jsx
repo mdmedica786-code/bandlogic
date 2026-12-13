@@ -12,7 +12,7 @@
  * - This module is heavy (three.js ≈ 600 KB min). ALWAYS import it with
  *   React.lazy — LandingPage.jsx does this — so it never blocks first paint.
  */
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, ContactShadows, MeshDistortMaterial } from '@react-three/drei';
 import { useRef } from 'react';
 
@@ -32,50 +32,49 @@ function ParallaxRig({ intensity = 0.9 }) {
   return null;
 }
 
-function Geometry({ still = false }) {
+function Geometry() {
   const torus = useRef();
+  // Keeps the shapes beside the centred hero text when the window is wide and short
+  const spread = useThree(({ size }) => Math.max(1, size.width / size.height / 1.78));
   useFrame((_, delta) => {
-    if (torus.current && !still) torus.current.rotation.y += delta * 0.12;
+    if (torus.current) torus.current.rotation.y += delta * 0.12;
   });
-
-  const float = (props) =>
-    still ? { speed: 0, rotationIntensity: 0, floatIntensity: 0, ...props } : props;
 
   return (
     <group>
       {/* Hero piece: torus knot, right of the headline */}
-      <Float {...float({ speed: 1.2, rotationIntensity: 0.5, floatIntensity: 0.9 })}>
-        <mesh ref={torus} position={[3.4, 0.6, -1.5]} castShadow>
+      <Float speed={1.2} rotationIntensity={0.5} floatIntensity={0.9}>
+        <mesh ref={torus} position={[5.9 * spread, 0.6, -1.5]} castShadow>
           <torusKnotGeometry args={[1.15, 0.34, 220, 36]} />
           <meshStandardMaterial color={BRAND} metalness={0.35} roughness={0.18} />
         </mesh>
       </Float>
 
       {/* Faceted icosahedron, left */}
-      <Float {...float({ speed: 1.6, rotationIntensity: 0.8, floatIntensity: 1.1 })}>
-        <mesh position={[-3.6, 1.2, -2.5]} castShadow>
+      <Float speed={1.6} rotationIntensity={0.8} floatIntensity={1.1}>
+        <mesh position={[-6.2 * spread, 1.2, -2.5]} castShadow>
           <icosahedronGeometry args={[1.05, 0]} />
           <meshStandardMaterial color={SKY} flatShading metalness={0.15} roughness={0.35} />
         </mesh>
       </Float>
 
-      {/* Soft organic blob, low center-left */}
-      <Float {...float({ speed: 1.1, rotationIntensity: 0.3, floatIntensity: 0.8 })}>
-        <mesh position={[-1.9, -1.7, -1]} castShadow>
+      {/* Soft organic blob, low left */}
+      <Float speed={1.1} rotationIntensity={0.3} floatIntensity={0.8}>
+        <mesh position={[-5.4 * spread, -1.7, -1]} castShadow>
           <sphereGeometry args={[0.85, 48, 48]} />
-          <MeshDistortMaterial color={EMERALD} distort={still ? 0 : 0.28} speed={1.4} roughness={0.25} />
+          <MeshDistortMaterial color={EMERALD} distort={0.28} speed={1.4} roughness={0.25} />
         </mesh>
       </Float>
 
       {/* Small accent spheres */}
-      <Float {...float({ speed: 2.0, rotationIntensity: 0.2, floatIntensity: 1.4 })}>
-        <mesh position={[2.2, -1.9, -0.5]} castShadow>
+      <Float speed={2.0} rotationIntensity={0.2} floatIntensity={1.4}>
+        <mesh position={[5 * spread, -1.9, -0.5]} castShadow>
           <sphereGeometry args={[0.38, 32, 32]} />
           <meshStandardMaterial color={AMBER} metalness={0.5} roughness={0.2} />
         </mesh>
       </Float>
-      <Float {...float({ speed: 1.8, rotationIntensity: 0.2, floatIntensity: 1.2 })}>
-        <mesh position={[0.4, 2.4, -3]} castShadow>
+      <Float speed={1.8} rotationIntensity={0.2} floatIntensity={1.2}>
+        <mesh position={[-5.6 * spread, 3.2, -3]} castShadow>
           <sphereGeometry args={[0.3, 32, 32]} />
           <meshStandardMaterial color={BRAND} metalness={0.4} roughness={0.3} />
         </mesh>
@@ -84,10 +83,7 @@ function Geometry({ still = false }) {
   );
 }
 
-/**
- * @param {boolean} still  render a static (reduced-motion) scene
- */
-export default function Scene3D({ still = false }) {
+export default function Scene3D() {
   return (
     <Canvas
       dpr={[1, 1.75]}
@@ -102,12 +98,12 @@ export default function Scene3D({ still = false }) {
       <directionalLight position={[-6, 3, 2]} intensity={0.5} color="#e0e7ff" />
       <pointLight position={[0, -4, 3]} intensity={0.35} color={BRAND} />
 
-      <Geometry still={still} />
+      <Geometry />
 
       {/* Soft grounded shadow plane — the "premium studio" cue */}
       <ContactShadows position={[0, -3.1, 0]} opacity={0.32} scale={16} blur={2.6} far={4} />
 
-      {!still && <ParallaxRig />}
+      <ParallaxRig />
     </Canvas>
   );
 }
