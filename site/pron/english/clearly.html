@@ -76,7 +76,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </head>
 <body>
 <main>
-<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/app">Android app</a></p>
+<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/spanish">Spanish</a> · <a href="/pronounce/app">Android app</a></p>
 <h1 style="font-size:24px;line-height:1.3;margin:4px 0 4px">How to pronounce “clearly” in English</h1>
 <p class="dim" style="margin:0 0 12px"></p>
 <form id="f" class="row">
@@ -146,7 +146,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 <p>IPA: <b>[ˈklɪɚli]</b></p>
 <p>Native speakers say “clearly” 187 times in 107 videos here (95 from American, 56 from British, 36 from Australian). Press <b>Next</b> above to hear another speaker, or pick one accent in the menu.</p>
 <h3>Example sentences</h3><ol><li><span lang="en">It <b>clearly</b> does the task it&#x27;s been asked to do.</span> <span class="dim">· BBC News, British</span></li><li><span lang="en">But as you&#x27;ll all know, they very <b>clearly</b> could.</span> <span class="dim">· History Matters, British</span></li><li><span lang="en"><b>Clearly</b> I need to swap for the metal bat.</span> <span class="dim">· Mark Rober, American</span></li><li><span lang="en"><b>Clearly</b>, interest rates are impacting the economy, but is it enough?</span> <span class="dim">· ABC News In-depth, Australian</span></li><li><span lang="en">It&#x27;s <b>clearly</b> smoldering for a while before it goes.</span> <span class="dim">· SmarterEveryDay, American</span></li><li><span lang="en">More than that, I can see graffiti very <b>clearly</b>.</span> <span class="dim">· Tom Scott, British</span></li></ol>
-<p>More words: <a href="/pronounce/english/climate" lang="en">climate</a> · <a href="/pronounce/english/morning" lang="en">morning</a> · <a href="/pronounce/english/natural" lang="en">natural</a> · <a href="/pronounce/english/companies" lang="en">companies</a> · <a href="/pronounce/english/colonel" lang="en">colonel</a> · <a href="https://bandlogic.online/pronounce/english">search any word</a></p>
+<p>More words: <a href="/pronounce/english/climate" lang="en">climate</a> · <a href="/pronounce/english/morning" lang="en">morning</a> · <a href="/pronounce/english/natural" lang="en">natural</a> · <a href="/pronounce/english/companies" lang="en">companies</a> · <a href="/pronounce/english/decided" lang="en">decided</a> · <a href="https://bandlogic.online/pronounce/english">search any word</a></p>
 </section><section class="panel" style="margin-top:24px">
 <h2>How do you pronounce a English word?</h2>
 <p>Type the word and press <b>Say it!</b> A YouTube video starts just before a speaker says it, and the caption highlights the word. Press <b>Next</b> to hear the same word from someone else, or slow it down to 0.5×. For single words you also see the IPA from Wiktionary.</p>
@@ -231,7 +231,7 @@ async function staticClip(vid, pos) {
   return {yt, title, channel, region, multi_audio: dub, words, sents: d.s.map((p, i) => [p, e[i]])};
 }
 async function staticIpa(word) {
-  if (window.PRON && PRON.lang !== "de") return wikiIpa(word, PRON.lang);
+  if (window.PRON && PRON.lang !== "de") return PRON.lang === "en" ? wikiIpa(word, "en") : {};  // Spanish: no plain-text IPA in Wiktionary
   const m = await meta(), key = word.toLowerCase(), i = m.id.get(key);
   for (const t of new Set([i === undefined ? word : m.words[i], word, key, key[0].toUpperCase() + key.slice(1)])) {
     const r = await fetch("https://de.wiktionary.org/w/api.php?" + new URLSearchParams({action: "parse", page: t, prop: "wikitext", format: "json", formatversion: 2, redirects: 1, origin: "*"}));

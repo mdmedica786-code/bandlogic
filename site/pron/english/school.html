@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How to Pronounce “school” in English (Real Video Examples) | BandLogic</title>
 <script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.className = "embed";</script>
-<meta name="description" content="Hear “school” said by native English speakers in 103 real videos. Slow it down, change the accent and see example sentences.">
+<meta name="description" content="Hear “school” said by native English speakers in 103 real videos, IPA [skuːl]. Slow it down, change the accent and see example sentences.">
 <link rel="canonical" href="https://bandlogic.online/pronounce/english/school">
 <link rel="icon" href="/favicon.svg">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="How to Pronounce “school” in English (Real Video Examples) | BandLogic">
-<meta property="og:description" content="Hear “school” said by native English speakers in 103 real videos. Slow it down, change the accent and see example sentences.">
+<meta property="og:description" content="Hear “school” said by native English speakers in 103 real videos, IPA [skuːl]. Slow it down, change the accent and see example sentences.">
 <meta property="og:url" content="https://bandlogic.online/pronounce/english/school">
 <meta property="og:image" content="https://bandlogic.online/bandlogic-logo.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BandLogic English pronunciation search", "url": "https://bandlogic.online/pronounce/english", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": ["en", "en"], "description": "Type an English word or phrase and hear native speakers say it in real YouTube videos. Choose American, British or Australian accents. Free, no login: IPA and slow speed.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -76,7 +76,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </head>
 <body>
 <main>
-<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/app">Android app</a></p>
+<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/spanish">Spanish</a> · <a href="/pronounce/app">Android app</a></p>
 <h1 style="font-size:24px;line-height:1.3;margin:4px 0 4px">How to pronounce “school” in English</h1>
 <p class="dim" style="margin:0 0 12px"></p>
 <form id="f" class="row">
@@ -143,7 +143,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </div>
 <section class="panel" style="margin-top:24px">
 <h2>How to pronounce “<span lang="en">school</span>” in English</h2>
-<p></p>
+<p>IPA: <b>[skuːl]</b></p>
 <p>Native speakers say “school” 234 times in 103 videos here (126 from American, 64 from British, 35 from Australian, 9 from Films & TV (mixed accents)). Press <b>Next</b> above to hear another speaker, or pick one accent in the menu.</p>
 <h3>Example sentences</h3><ol><li><span lang="en">Here we have an example of a <b>school</b> Hoffman voltameter.</span> <span class="dim">· The Royal Institution, British</span></li><li><span lang="en">One of my teachers in <b>school</b> had us do this.</span> <span class="dim">· CGP Grey, American</span></li><li><span lang="en">This cannot be how I start my high <b>school</b> career!</span> <span class="dim">· Netflix, Films & TV (mixed accents)</span></li><li><span lang="en">When I was a kid in Sunday <b>school</b> class, Ms.</span> <span class="dim">· SmarterEveryDay, American</span></li><li><span lang="en">- By some kids fresh out of high <b>school</b>.</span> <span class="dim">· Mark Rober, American</span></li><li><span lang="en">Cuz ever since their <b>school</b> started getting clean water deliveries, Hey.</span> <span class="dim">· Mark Rober, American</span></li></ol>
 <p>More words: <a href="/pronounce/english/community" lang="en">community</a> · <a href="/pronounce/english/normal" lang="en">normal</a> · <a href="/pronounce/english/social" lang="en">social</a> · <a href="/pronounce/english/galaxy" lang="en">galaxy</a> · <a href="/pronounce/english/military" lang="en">military</a> · <a href="https://bandlogic.online/pronounce/english">search any word</a></p>
@@ -231,7 +231,7 @@ async function staticClip(vid, pos) {
   return {yt, title, channel, region, multi_audio: dub, words, sents: d.s.map((p, i) => [p, e[i]])};
 }
 async function staticIpa(word) {
-  if (window.PRON && PRON.lang !== "de") return wikiIpa(word, PRON.lang);
+  if (window.PRON && PRON.lang !== "de") return PRON.lang === "en" ? wikiIpa(word, "en") : {};  // Spanish: no plain-text IPA in Wiktionary
   const m = await meta(), key = word.toLowerCase(), i = m.id.get(key);
   for (const t of new Set([i === undefined ? word : m.words[i], word, key, key[0].toUpperCase() + key.slice(1)])) {
     const r = await fetch("https://de.wiktionary.org/w/api.php?" + new URLSearchParams({action: "parse", page: t, prop: "wikitext", format: "json", formatversion: 2, redirects: 1, origin: "*"}));

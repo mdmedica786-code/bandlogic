@@ -76,7 +76,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 </head>
 <body>
 <main>
-<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/app">Android app</a></p>
+<p class="dim" style="margin:0"><a href="/">BandLogic</a> · Pronunciation: <a href="/pronounce/german">German</a> · <a href="/pronounce/english">English</a> · <a href="/pronounce/spanish">Spanish</a> · <a href="/pronounce/app">Android app</a></p>
 <h1 style="font-size:24px;line-height:1.3;margin:4px 0 4px">How to pronounce “Zeit” in German</h1>
 <p class="dim" style="margin:0 0 12px"></p>
 <form id="f" class="row">
@@ -145,7 +145,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
 <h2>How to pronounce “<span lang="de">Zeit</span>” in German</h2>
 <p>IPA: <b>[t͡saɪ̯t]</b> · Meaning: time</p>
 <p>Native speakers say “Zeit” 2466 times in 665 videos here (955 from Germany (standard), 355 from Austria, 313 from Rhineland & Ruhr, 253 from Southwest (Swabia, Baden), 163 from Switzerland, 154 from East (Saxony, Thuringia), 126 from North (Hamburg, Lower Saxony), 80 from Bavaria, 38 from Films & series (German dubs), 18 from Berlin, 11 from Hesse). Press <b>Next</b> above to hear another speaker, or pick one accent in the menu.</p>
-<h3>Example sentences</h3><ol><li><span lang="de">Aber ich fürchte, es ist nur eine Frage der <b>Zeit</b>.</span><br><span class="dim">But I&#x27;m afraid it&#x27;s just a matter of time.</span> <span class="dim">· NZZ Format, Switzerland</span></li><li><span lang="de">Aber ich fürchte; es ist nur eine Frage der <b>Zeit</b>.</span><br><span class="dim">But I&#x27;m afraid it&#x27;s just a matter of time.</span> <span class="dim">· NZZ Format, Switzerland</span></li><li><span lang="de">Also ich würde nicht jetzt die ganze <b>Zeit</b> Nachrichten rausschicken.</span><br><span class="dim">So I wouldn&#x27;t be sending messages all the time.</span> <span class="dim">· Easy German, Germany (standard)</span></li><li><span lang="de">Arm, weil es zu jeder <b>Zeit</b> 100% ready sein muss.</span><br><span class="dim">Arm, because it must be 100% ready at any time.</span> <span class="dim">· Quarks, Germany (standard)</span></li><li><span lang="de">Aus Moskau zugeschaltet ist der Moskau-Korrespondent der <b>Zeit</b>, Michael Thumann.</span><br><span class="dim">The Moscow correspondent of the time, Michael Thumann, is connected from Moscow.</span> <span class="dim">· DER STANDARD, Austria</span></li><li><span lang="de">Dabei dachten wir doch eigentlich immer, wir hätten noch <b>Zeit</b>.</span><br><span class="dim">We always thought we had time.</span> <span class="dim">· Quarks, Germany (standard)</span></li></ol>
+<h3>Example sentences</h3><ol><li><span lang="de">Aber ich fürchte, es ist nur eine Frage der <b>Zeit</b>.</span><br><span class="dim">But I&#x27;m afraid it&#x27;s just a matter of time.</span> <span class="dim">· NZZ Format, Switzerland</span></li><li><span lang="de">Aber ich fürchte; es ist nur eine Frage der <b>Zeit</b>.</span><br><span class="dim">But I&#x27;m afraid it&#x27;s just a matter of time.</span> <span class="dim">· NZZ Format, Switzerland</span></li><li><span lang="de">Aber ich verbringe auch total gerne <b>Zeit</b> mit den beiden.</span><br><span class="dim">But I really like spending time with them.</span> <span class="dim">· Bayerischer Rundfunk, Bavaria</span></li><li><span lang="de">Also ich würde nicht jetzt die ganze <b>Zeit</b> Nachrichten rausschicken.</span><br><span class="dim">So I wouldn&#x27;t be sending messages all the time.</span> <span class="dim">· Easy German, Germany (standard)</span></li><li><span lang="de">Arm, weil es zu jeder <b>Zeit</b> 100% ready sein muss.</span><br><span class="dim">Arm, because it must be 100% ready at any time.</span> <span class="dim">· Quarks, Germany (standard)</span></li><li><span lang="de">Aus Moskau zugeschaltet ist der Moskau-Korrespondent der <b>Zeit</b>, Michael Thumann.</span><br><span class="dim">The Moscow correspondent of the time, Michael Thumann, is connected from Moscow.</span> <span class="dim">· DER STANDARD, Austria</span></li></ol>
 <p>More words: <a href="/pronounce/german/zeitung" lang="de">Zeitung</a> · <a href="/pronounce/german/zeitpunkt" lang="de">Zeitpunkt</a> · <a href="https://bandlogic.online/pronounce/german">search any word</a></p>
 </section><section class="panel" style="margin-top:24px">
 <h2>How do you pronounce a German word?</h2>
@@ -231,7 +231,7 @@ async function staticClip(vid, pos) {
   return {yt, title, channel, region, multi_audio: dub, words, sents: d.s.map((p, i) => [p, e[i]])};
 }
 async function staticIpa(word) {
-  if (window.PRON && PRON.lang !== "de") return wikiIpa(word, PRON.lang);
+  if (window.PRON && PRON.lang !== "de") return PRON.lang === "en" ? wikiIpa(word, "en") : {};  // Spanish: no plain-text IPA in Wiktionary
   const m = await meta(), key = word.toLowerCase(), i = m.id.get(key);
   for (const t of new Set([i === undefined ? word : m.words[i], word, key, key[0].toUpperCase() + key.slice(1)])) {
     const r = await fetch("https://de.wiktionary.org/w/api.php?" + new URLSearchParams({action: "parse", page: t, prop: "wikitext", format: "json", formatversion: 2, redirects: 1, origin: "*"}));
