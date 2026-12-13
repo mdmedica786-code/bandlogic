@@ -24,7 +24,7 @@ BOOKS = [
         "langs": ["de", "en"],
         "lang_names": "German and English",
         "subject": "German as a foreign language · Goethe-Zertifikat A2 exam preparation",
-        "meta": "Free Goethe-Zertifikat A2 self-study book by Ilyas Muhammad (Muhammad Ilyas): 1,035 pages of glossed German texts, vocabulary, grammar and two mock exams. Free PDF, DOI 10.5281/zenodo.24618668.",
+        "meta": "Free Goethe A2 self-study book by Ilyas Muhammad: 1,035 pages of glossed German texts, vocabulary, grammar and two mock exams. Free PDF.",
         "lead": "A free self-study book for the Goethe-Zertifikat A2 German exam. It takes learners through the exam word for word: German texts glossed in English, with the vocabulary, grammar and practice you need for A2.",
         "points": [
             "1,035 pages, German with English glosses",
@@ -47,7 +47,7 @@ BOOKS = [
         "langs": ["en", "uz"],
         "lang_names": "English, with notes in Uzbek",
         "subject": "English speaking · Uzbekistan Multilevel CEFR exam preparation",
-        "meta": "Free Multilevel CEFR speaking book by Ilyas Muhammad (Muhammad Ilyas): B2, C1 and C2 model answers for all four parts, 37 full tests. Free PDF, DOI 10.5281/zenodo.24618696.",
+        "meta": "Free Multilevel CEFR speaking book by Ilyas Muhammad: B2, C1 and C2 model answers for all four parts, 37 full tests. Free PDF.",
         "lead": "A free speaking book for the Uzbekistan Multilevel CEFR English exam. It gives B2, C1 and C2 model answers for all four parts of the speaking test, so learners can hear what a higher-level answer sounds like and borrow its words.",
         "points": [
             "37 full speaking tests, all four parts",

@@ -8,7 +8,6 @@ import {
   BookOpen,
   MessageSquareText,
   Check,
-  Calendar,
   Calculator,
   ArrowRight,
   Clock,
@@ -18,7 +17,7 @@ import { calculateGoetheReadingListeningScore, GOETHE_LEVEL_SPECS } from '../../
 
 export default function GoetheSectionPicker() {
   const { setSection, setCurrentView, setCurrentEvaluation, goetheLevel, setGoetheLevel } = useApp();
-  const [activeTab, setActiveTab] = useState('pruefung'); // 'pruefung' | 'leitfaden' | 'rechner'
+  const [activeTab, setActiveTab] = useState('pruefung'); // 'pruefung' | 'rechner'
 
   const currentLevel = goetheLevel || 'B1';
   const spec = GOETHE_LEVEL_SPECS[currentLevel] || GOETHE_LEVEL_SPECS.B1;
@@ -51,7 +50,6 @@ export default function GoetheSectionPicker() {
       icon: BookOpenText,
       accent: 'from-emerald-500 to-teal-700',
       border: 'hover:border-emerald-400 focus-visible:ring-emerald-400',
-      partsDesc: spec.lesen.partsDesc,
     },
     {
       id: 'hoeren',
@@ -62,7 +60,6 @@ export default function GoetheSectionPicker() {
       icon: Headphones,
       accent: 'from-amber-500 to-orange-700',
       border: 'hover:border-amber-400 focus-visible:ring-amber-400',
-      partsDesc: spec.hoeren.partsDesc,
     },
     {
       id: 'schreiben',
@@ -73,7 +70,6 @@ export default function GoetheSectionPicker() {
       icon: PenLine,
       accent: 'from-sky-500 to-blue-700',
       border: 'hover:border-sky-400 focus-visible:ring-sky-400',
-      partsDesc: spec.schreiben.partsDesc,
     },
     {
       id: 'sprechen',
@@ -84,20 +80,17 @@ export default function GoetheSectionPicker() {
       icon: Mic,
       accent: 'from-rose-500 to-red-700',
       border: 'hover:border-rose-400 focus-visible:ring-rose-400',
-      partsDesc: spec.sprechen.partsDesc,
     },
   ];
 
   const tabs = [
     { key: 'pruefung', label: 'Üben' },
-    { key: 'leitfaden', label: 'Prüfungsformat' },
     { key: 'rechner', label: 'Notenrechner', Icon: Calculator },
   ];
 
   const resources = [
     { id: 'themen', title: 'Wortschatz nach Themen', desc: '15 Themen mit wichtigen Wörtern', Icon: BookOpen, tint: 'bg-purple-50 text-purple-700' },
     { id: 'redemittel', title: 'Redemittel', desc: 'Fertige Sätze für Sprechen und Schreiben', Icon: MessageSquareText, tint: 'bg-emerald-50 text-emerald-700' },
-    { id: 'plan', title: 'Lernplan', desc: 'Schritt für Schritt zur Prüfung', Icon: Calendar, tint: 'bg-rose-50 text-rose-700' },
   ];
 
   return (
@@ -108,9 +101,6 @@ export default function GoetheSectionPicker() {
           <span className="mr-2" aria-hidden="true">🇩🇪</span>
           Goethe-Zertifikat {currentLevel}
         </h1>
-        <p className="text-sm md:text-base text-slate-600 max-w-xl mx-auto mt-2">
-          Üben Sie alle vier Prüfungsteile im echten Prüfungsformat – mit neuen Aufgaben bei jedem Start.
-        </p>
 
         {/* Step 1: level */}
         <div className="mt-5">
@@ -137,7 +127,6 @@ export default function GoetheSectionPicker() {
               );
             })}
           </div>
-          <p className="text-xs text-slate-500 mt-2">{spec.subLabel} · {spec.targetAudience}</p>
         </div>
 
         {/* Tabs */}
@@ -195,12 +184,6 @@ export default function GoetheSectionPicker() {
                       ))}
                     </div>
 
-                    <ul className="mt-3 space-y-1">
-                      {m.partsDesc.split(' · ').map((line) => (
-                        <li key={line} className="text-xs text-slate-600 leading-snug">{line}</li>
-                      ))}
-                    </ul>
-
                     <p className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 mt-4 pt-3 border-t border-slate-100 w-full">
                       <Check className="w-3.5 h-3.5 text-emerald-600" /> {m.pass}
                     </p>
@@ -220,9 +203,7 @@ export default function GoetheSectionPicker() {
             >
               <span>
                 <span className="block text-lg md:text-xl font-extrabold">Modellprüfung {currentLevel}</span>
-                <span className="block text-sm text-slate-300 mt-1">
-                  Lesen, Hören, Schreiben und Sprechen unter Prüfungsbedingungen – am Ende ein Ergebnisbericht für alle vier Module.
-                </span>
+                <span className="block text-sm text-slate-300 mt-1">Alle vier Module mit Ergebnisbericht</span>
               </span>
               <span className="inline-flex items-center gap-2 self-start md:self-center whitespace-nowrap px-5 py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-slate-900 text-sm font-extrabold transition-colors">
                 <ShieldCheck className="w-4 h-4" /> Modellprüfung starten
@@ -233,7 +214,7 @@ export default function GoetheSectionPicker() {
           {/* Learning resources */}
           <div>
             <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Lernhilfen</p>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               {resources.map(({ id, title, desc, Icon, tint }) => (
                 <button
                   key={id}
@@ -255,39 +236,7 @@ export default function GoetheSectionPicker() {
         </div>
       )}
 
-      {/* TAB 2: Guide / Exam Regulations */}
-      {activeTab === 'leitfaden' && (
-        <div className="w-full bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-6">
-          <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-            <ShieldCheck className="w-6 h-6 text-brand-600" />
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                Offizielle Goethe-Prüfungsordnung für Niveau {currentLevel}
-              </h2>
-              <p className="text-xs text-slate-500">
-                Gemeinsamer Europäischer Referenzrahmen (GER)
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 text-xs">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
-              <span className="font-bold text-slate-900 text-sm">Prüfungsdauer</span>
-              <p className="text-slate-600">
-                Lesen: {spec.lesen.timeMinutes} Min · Hören: {spec.hoeren.timeMinutes} Min · Schreiben: {spec.schreiben.timeMinutes} Min · Sprechen: ca. {spec.sprechen.timeMinutes} Min.
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
-              <span className="font-bold text-slate-900 text-sm">Bestehensgrenze</span>
-              <p className="text-slate-600">
-                In jedem Modul müssen mindestens 60 Punkte (60%) erreicht werden.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: Score Calculator */}
+      {/* TAB 2: Score Calculator */}
       {activeTab === 'rechner' && (
         <div className="w-full bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col gap-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">

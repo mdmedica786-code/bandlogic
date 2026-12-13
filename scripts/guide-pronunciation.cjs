@@ -33,7 +33,7 @@ module.exports = [
       ["Word endings", "b, d, g sound like p, t, k"],
       ["Stress", "Usually on the first syllable"],
     ],
-    toc: [["search", "How to hear any word"], ["ch", "The two ch sounds"], ["umlauts", "ä, ö and ü"], ["vowels", "ei, ie, eu and long vowels"], ["consonants", "z, w, v, s, sp, st, qu and pf"], ["r", "The German r"], ["endings", "Word endings and -ig"], ["hard", "Hard words, piece by piece"], ["doctor", "Words for the doctor and hospital"], ["regions", "Germany, Austria and Switzerland"], ["practise", "A 10-minute daily routine"]],
+    toc: [["search", "How to hear any word"], ["ch", "The two ch sounds"], ["umlauts", "ä, ö and ü"], ["vowels", "ei, ie, eu and long vowels"], ["consonants", "z, w, v, s, sp, st, qu and pf"], ["r", "The German r"], ["endings", "Word endings and -ig"], ["hard", "Hard words, piece by piece"], ["doctor", "Words for the doctor and hospital"], ["regions", "Germany, Austria and Switzerland"]],
     body: `
       <h2 id="search">How to hear a German word in real videos</h2>
       <ol>
@@ -97,16 +97,7 @@ module.exports = [
       ])}
 
       <h2 id="regions">Germany, Austria and Switzerland</h2>
-      <p>The same word can sound different in Berlin, Vienna and Zürich. <em>China</em> and <em>Chemie</em>, for example, start with [ç] in the standard language, with “k” in the south and often with “sh” elsewhere. In the <a href="${TOOL}">search</a>, choose Germany, Austria or Switzerland to hear speakers from channels in that country. For an exam, choose one standard and stay with it.</p>
-
-      <h2 id="practise">A 10-minute daily routine</h2>
-      <ol>
-        <li><strong>2 minutes:</strong> choose five words from one table above.</li>
-        <li><strong>3 minutes:</strong> listen to three different speakers for each word.</li>
-        <li><strong>3 minutes:</strong> repeat each word with the speaker, first at 0.75×, then at normal speed.</li>
-        <li><strong>2 minutes:</strong> use every word in a sentence and record yourself on your phone. Listen again and compare.</li>
-      </ol>
-      <p>This also helps in exams. In the Goethe B2 speaking exam, pronunciation counts for 16 of 100 points.</p>`,
+      <p>The same word can sound different in Berlin, Vienna and Zürich. <em>China</em> and <em>Chemie</em>, for example, start with [ç] in the standard language, with “k” in the south and often with “sh” elsewhere. In the <a href="${TOOL}">search</a>, choose Germany, Austria or Switzerland to hear speakers from channels in that country. For an exam, choose one standard and stay with it.</p>`,
     faq: [
       ["How do you pronounce “ich” in German?", "Say [ɪç]: a short i, then a soft ch, like the first sound many people make in English “huge”. It isn't “ick” or “ish” in standard German, although you can hear both in some regions."],
       ["How do you pronounce Eichhörnchen?", "Say [ˈaɪ̯çˌhœʁnçən] in three pieces: Eich, hörn, chen. Both ch sounds are soft, as in “ich”, and the stress is on Eich."],

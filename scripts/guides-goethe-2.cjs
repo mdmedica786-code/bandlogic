@@ -366,7 +366,7 @@ module.exports = [
       ["Played once", "Hören Teil 2 and Teil 3"],
       ["Played twice", "Hören Teil 1 and Teil 4"],
     ],
-    toc: [["lesen", "Lesen: time plan"], ["lesentips", "Lesen: Teil by Teil"], ["hoeren", "Hören: overview"], ["hoerentips", "Hören: Teil by Teil"], ["points", "Points table"], ["week", "A one-week plan"]],
+    toc: [["lesen", "Lesen: time plan"], ["lesentips", "Lesen: Teil by Teil"], ["hoeren", "Hören: overview"], ["hoerentips", "Hören: Teil by Teil"], ["points", "Points table"]],
     body: `
       <h2 id="lesen">Lesen: time plan</h2>${table(["Teil", "Text and task", "Items", "Suggested time"], [
         ["1", "A blog post or e-mail · Richtig/Falsch", "6", "10 min"],
@@ -403,16 +403,7 @@ module.exports = [
       <h2 id="points">Points table</h2>${table(["Correct answers", "30", "27", "24", "21", "18", "15"], [
         ["<strong>Points</strong>", "100", "90", "80", "70", "60 (pass)", "50 (fail)"],
       ])}
-      <p>Wrong answers don't cost points, so never leave a field empty.</p>
-
-      <h2 id="week">A one-week plan</h2>
-      <ol>
-        <li><strong>Day 1:</strong> full Lesen test, timed. Note your points for each Teil.</li>
-        <li><strong>Day 2:</strong> full Hören test, with Teil 2 and 3 played only once.</li>
-        <li><strong>Days 3–4:</strong> two extra exercises for your weakest reading part.</li>
-        <li><strong>Days 5–6:</strong> the same for your weakest listening part. Listen again with the transcript and mark what you didn't catch.</li>
-        <li><strong>Day 7:</strong> repeat both tests with new texts and compare the points.</li>
-      </ol>`,
+      <p>Wrong answers don't cost points, so never leave a field empty.</p>`,
     cta: { title: "Practise B1 Lesen and Hören", text: "BandLogic creates new B1 reading and listening parts, plays Teil 2 and 3 only once, as in the exam, and explains every answer.", button: "Start B1 practice →" },
     faq: [
       ["How many correct answers do I need in Goethe B1 Lesen?", "18 of 30, which is 60 points. The same applies to Hören."],

@@ -1,11 +1,11 @@
 import { BrandLogo, BrandWordmark } from '../common/BrandLogo';
 import {
   Loader2, ArrowRight, BookOpen, Mic, PenTool, Headphones,
-  ChevronDown, Library, GraduationCap, CheckCircle2,
+  ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { lazy, Suspense, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import LanguagePicker from '../common/LanguagePicker';
 import { useTranslation } from 'react-i18next';
 
@@ -36,61 +36,14 @@ const rise = {
 };
 
 const SKILLS = [
-  {
-    icon: Mic, key: 'speaking',
-    accent: 'from-violet-500 to-purple-700',
-    glow: 'hover:shadow-[0_24px_48px_-18px_rgba(139,92,246,0.35)]',
-    title: 'Speaking Coach',
-    blurb: 'Real-time voice interactions simulating actual IELTS examiners with instant pronunciation and grammar feedback.',
-    materials: [
-      '86 examiner-predicted cue cards with 600+ Part-3 follow-up questions',
-      'Live phone-call examiner — real-time corrections as you speak',
-      'Acoustic scoring: phoneme-level pronunciation, pauses & fluency diagnostics',
-    ],
-  },
-  {
-    icon: Headphones, key: 'listening',
-    accent: 'from-amber-500 to-orange-700',
-    glow: 'hover:shadow-[0_24px_48px_-18px_rgba(245,158,11,0.35)]',
-    title: 'Listening Practice',
-    blurb: 'Authentic multi-accent audio. Practice specific sections or take a full 40-question mock exam.',
-    materials: [
-      '80 full listening tests with real exam audio',
-      'Section-by-section practice or full 40-question mocks',
-      'Instant band conversion with answer-variant tolerance (harbour/harbor)',
-    ],
-  },
-  {
-    icon: BookOpen, key: 'reading',
-    accent: 'from-emerald-500 to-teal-700',
-    glow: 'hover:shadow-[0_24px_48px_-18px_rgba(16,185,129,0.35)]',
-    title: 'Reading Tests',
-    blurb: 'Dynamically generated passages with question types matching true IELTS difficulty.',
-    materials: [
-      'AI-generated passages calibrated to real exam difficulty',
-      'Every official question type: T/F/NG, matching headings, completion',
-      'Timed mode with per-question-type accuracy breakdown',
-    ],
-  },
-  {
-    icon: PenTool, key: 'writing',
-    accent: 'from-sky-500 to-blue-700',
-    glow: 'hover:shadow-[0_24px_48px_-18px_rgba(14,165,233,0.35)]',
-    title: 'Writing Evaluation',
-    blurb: 'Upload essays or Task 1 charts. Detailed breakdown on all four scoring criteria.',
-    materials: [
-      'Task 1 & Task 2 evaluation against official band descriptors',
-      'Sentence-level corrections: task response, coherence, lexis, grammar',
-      'Personalised action plan targeting your next half-band',
-    ],
-  },
-];
-
-const GUIDE_STEPS = [
-  { step: '1', title: 'Diagnose', text: 'Take one mock per skill. Your band profile shows exactly where the easy points are.' },
-  { step: '2', title: 'Drill daily', text: 'One cue card + one listening section a day beats a 6-hour Sunday cram — fluency is muscle memory.' },
-  { step: '3', title: 'Review mistakes', text: 'Your error patterns (grammar slips, mispronounced words) are tracked. Re-drill them until they disappear.' },
-  { step: '4', title: 'Simulate', text: 'In the final two weeks, switch to full timed mocks and the live examiner call to build exam stamina.' },
+  { icon: Mic, accent: 'from-violet-500 to-purple-700', glow: 'hover:shadow-[0_24px_48px_-18px_rgba(139,92,246,0.35)]',
+    title: 'Speaking', blurb: 'Talk to an AI examiner.' },
+  { icon: Headphones, accent: 'from-amber-500 to-orange-700', glow: 'hover:shadow-[0_24px_48px_-18px_rgba(245,158,11,0.35)]',
+    title: 'Listening', blurb: 'One section or a full test.' },
+  { icon: BookOpen, accent: 'from-emerald-500 to-teal-700', glow: 'hover:shadow-[0_24px_48px_-18px_rgba(16,185,129,0.35)]',
+    title: 'Reading', blurb: 'New texts, timed.' },
+  { icon: PenTool, accent: 'from-sky-500 to-blue-700', glow: 'hover:shadow-[0_24px_48px_-18px_rgba(14,165,233,0.35)]',
+    title: 'Writing', blurb: 'Your mistakes corrected.' },
 ];
 
 export default function LandingPage({ onSignInClick }) {
@@ -98,8 +51,6 @@ export default function LandingPage({ onSignInClick }) {
   const { signInAnonymously } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [openSkill, setOpenSkill] = useState(null);
 
   const [showScene] = useState(canShowScene);
 
@@ -223,128 +174,6 @@ export default function LandingPage({ onSignInClick }) {
             </motion.div>
           ))}
         </div>
-
-        {/* ===== Materials & Resources (collapsible) ===== */}
-        <motion.section
-          variants={rise}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-80px' }}
-          className="mt-24 w-full max-w-4xl"
-        >
-          <button
-            onClick={() => setResourcesOpen((v) => !v)}
-            aria-expanded={resourcesOpen}
-            className="w-full glass-panel backdrop-blur-xl bg-white/55 border border-white/60 rounded-[22px] px-6 py-5 flex items-center justify-between shadow-card hover:bg-white/70 transition-colors"
-          >
-            <span className="flex items-center gap-3">
-              <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-violet-500 flex items-center justify-center shadow-lg">
-                <Library className="w-5 h-5 text-white" />
-              </span>
-              <span className="text-left">
-                <span className="block text-lg font-bold text-slate-900">Materials & Resources</span>
-                <span className="block text-sm text-slate-500">Everything inside — cue cards, test banks, and your study guide</span>
-              </span>
-            </span>
-            <ChevronDown className={`w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300 ${resourcesOpen ? 'rotate-180' : ''}`} />
-          </button>
-
-          <AnimatePresence initial={false}>
-            {resourcesOpen && (
-              <motion.div
-                key="resources"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden"
-              >
-                <div className="pt-4 space-y-3">
-                  {SKILLS.map((s) => (
-                    <div key={s.key} className="glass-panel backdrop-blur-xl bg-white/55 border border-white/60 rounded-2xl overflow-hidden">
-                      <button
-                        onClick={() => setOpenSkill(openSkill === s.key ? null : s.key)}
-                        aria-expanded={openSkill === s.key}
-                        className="w-full px-5 py-4 flex items-center justify-between hover:bg-white/50 transition-colors"
-                      >
-                        <span className="flex items-center gap-3">
-                          <span className={`w-9 h-9 rounded-xl bg-gradient-to-br ${s.accent} flex items-center justify-center`}>
-                            <s.icon className="w-4 h-4 text-white" />
-                          </span>
-                          <span className="font-semibold text-slate-800">{s.title.split(' ')[0]}</span>
-                        </span>
-                        <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-300 ${openSkill === s.key ? 'rotate-180' : ''}`} />
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {openSkill === s.key && (
-                          <motion.ul
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                            className="overflow-hidden"
-                          >
-                            {s.materials.map((m) => (
-                              <li key={m} className="px-5 py-2.5 flex items-start gap-2.5 text-sm text-slate-600 border-t border-white/50">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                                {m}
-                              </li>
-                            ))}
-                            <li className="px-5 py-3 border-t border-white/50">
-                              <button onClick={onSignInClick}
-                                className="text-sm font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1">
-                                Open in the app <ArrowRight className="w-3.5 h-3.5" />
-                              </button>
-                            </li>
-                          </motion.ul>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  ))}
-
-                  {/* Study guide */}
-                  <div className="glass-panel backdrop-blur-xl bg-white/55 border border-white/60 rounded-2xl p-5">
-                    <div className="flex items-center gap-2.5 mb-4">
-                      <GraduationCap className="w-5 h-5 text-brand-600" />
-                      <h3 className="font-bold text-slate-900">How to use BandLogic — the 4-step method</h3>
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      {GUIDE_STEPS.map((g) => (
-                        <div key={g.step} className="flex gap-3 p-3 rounded-xl bg-white/50">
-                          <span className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-600 to-violet-500 text-white text-sm font-bold flex items-center justify-center flex-shrink-0">{g.step}</span>
-                          <div>
-                            <p className="text-sm font-semibold text-slate-800">{g.title}</p>
-                            <p className="text-xs text-slate-500 leading-relaxed mt-0.5">{g.text}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.section>
-
-        {/* ===== Bottom CTA ===== */}
-        <motion.div
-          variants={rise}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="mt-24 mb-8 text-center glass-panel backdrop-blur-xl bg-white/55 border border-white/60 rounded-[26px] px-8 py-12 w-full max-w-3xl shadow-card"
-        >
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Your band score is a <span className="gradient-text">solvable problem.</span>
-          </h2>
-          <p className="mt-3 text-slate-600 max-w-xl mx-auto">Join students practicing with examiner-calibrated AI across all four skills.</p>
-          <button
-            onClick={onSignInClick}
-            className="mt-8 px-8 py-3.5 text-white rounded-xl font-bold bg-gradient-to-r from-brand-600 to-violet-500 shadow-glow-sm hover:shadow-glow ring-1 ring-white/20 ring-inset transition-all active:scale-[0.98] inline-flex items-center gap-2"
-          >
-            Start Practicing Free <ArrowRight className="w-4 h-4" />
-          </button>
-        </motion.div>
       </main>
 
       <footer className="relative z-10 w-full py-8 text-center text-slate-500 text-sm">

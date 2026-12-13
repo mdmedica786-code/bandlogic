@@ -19,7 +19,7 @@ module.exports = [
     ...base,
     slug: "ielts-exam-guide",
     title: "IELTS Test Explained: Format, Timing, Band Scores, Academic vs General | BandLogic",
-    description: "The whole IELTS test on one page: the four papers, timing, Academic vs General Training, how the overall band is calculated, and an 8-week study plan.",
+    description: "The whole IELTS test on one page: the four papers, timing, Academic vs General Training, and how the overall band is calculated.",
     h1: "The IELTS test explained: format, timing and band scores",
     kicker: "IELTS · Complete guide",
     minutes: 9,
@@ -32,7 +32,7 @@ module.exports = [
       ["Pass mark", "None. Each university, employer or visa office sets its own minimum"],
       ["Two versions", "Academic and General Training. Listening and Speaking are identical"],
     ],
-    toc: [["papers", "The four papers"], ["versions", "Academic or General Training?"], ["overall", "How the overall band is calculated"], ["bands", "What each band means"], ["plan", "An 8-week study plan"]],
+    toc: [["papers", "The four papers"], ["versions", "Academic or General Training?"], ["overall", "How the overall band is calculated"], ["bands", "What each band means"]],
     body: `
       <h2 id="papers">The four papers</h2>${table(["Paper", "Time", "What you do", "Guide"], [
         ["Listening", "About 30 min", "4 recordings, 40 questions, each recording played once", '<a href="/blog/ielts-listening-reading-guide.html">Listening and Reading</a>'],
@@ -66,18 +66,7 @@ module.exports = [
         ["6", "Competent", "Generally effective despite mistakes and misunderstandings"],
         ["5", "Modest", "Copes with overall meaning, makes many mistakes"],
         ["4", "Limited", "Basic competence in familiar situations"],
-      ])}
-
-      <h2 id="plan">An 8-week study plan</h2>
-      <ol>
-        <li><strong>Week 1: measure.</strong> Do one timed test of each paper. Write down your weakest paper and the gap to your target.</li>
-        <li><strong>Weeks 2–3: learn the question types.</strong> In Reading and Listening, marks are lost to the format as often as to the language.</li>
-        <li><strong>Weeks 4–5: write and speak with correction.</strong> Two essays and three recorded speaking answers a week, each checked for repeated mistakes.</li>
-        <li><strong>Week 6: fix your top five mistakes.</strong> Rewrite old answers instead of only producing new ones.</li>
-        <li><strong>Week 7: full timed tests.</strong> Listening, Reading and Writing in a row, without a break.</li>
-        <li><strong>Week 8: light practice.</strong> One section a day, and check your ID and test-day instructions.</li>
-      </ol>
-      <p>Eight weeks of steady work usually sharpens your exam technique. Moving your actual English up a level takes longer, so plan for several months if you need more than half a band.</p>`,
+      ])}`,
     cta: { title: "Find your starting band", text: "Record a speaking answer or paste an essay in BandLogic. You get an estimated band for each criterion and a numbered list of your mistakes. Free to start.", button: "Start practising →" },
     faq: [
       ["How long is the IELTS test?", "About 2 hours 45 minutes: Listening about 30 minutes, Reading 60, Writing 60 and Speaking 11 to 14."],

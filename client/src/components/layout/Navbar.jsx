@@ -19,7 +19,6 @@ const SUBTITLE = {
   hoeren: 'Goethe B1 · Hörverstehen',
   themen: 'Goethe B1 · Themenkatalog C1–C15',
   redemittel: 'Goethe B1 · Redemittel-Bibliothek',
-  plan: 'Goethe B1 · 8-Wochen-Trainingsplan',
   rechner: 'Goethe B1 · Punkte- & Notenrechner',
 };
 
@@ -34,7 +33,6 @@ export default function Navbar() {
       hoeren: `Goethe ${goetheLevel} · Hörverstehen`,
       themen: `Goethe ${goetheLevel} · Themenkatalog`,
       redemittel: `Goethe ${goetheLevel} · Redemittel & Grammatik`,
-      plan: `Goethe ${goetheLevel} · Trainingsplan & Rechner`,
       rechner: `Goethe ${goetheLevel} · Punkte- & Notenrechner`,
     };
     return titles[sec] || `Goethe-Zertifikat ${goetheLevel} · Prüfungstraining`;
