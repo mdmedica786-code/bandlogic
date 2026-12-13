@@ -30,8 +30,13 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if ("bandlogic.online".equals(u.getHost()) || "www.youtube.com".equals(u.getHost()) && u.getPath().startsWith("/embed")) return false;
-                startActivity(new Intent(Intent.ACTION_VIEW, u));  // other sites open in the browser
+                // only page links leave the app; the YouTube player's own frames stay inside
+                if (!r.isForMainFrame() || "bandlogic.online".equals(u.getHost())) return false;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, u));  // other sites open in the browser
+                } catch (android.content.ActivityNotFoundException e) {
+                    return false;
+                }
                 return true;
             }
         });
