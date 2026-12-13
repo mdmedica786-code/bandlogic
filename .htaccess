@@ -10,6 +10,12 @@ Options -Indexes
   # Already inside the build folder: stop rewriting
   RewriteRule ^site/ - [L]
 
+  # Pronunciation search: clean addresses. Files: site/aussprache.html (German) and site/pron/ (English, word pages, app)
+  RewriteRule ^pronounce/?$ /pronounce/german [R=302,L]
+  RewriteRule ^pronounce/german/?$ site/aussprache.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/site/pron/$1.html -f
+  RewriteRule ^pronounce/([a-z]+(?:/[a-z0-9-]+)?)/?$ site/pron/$1.html [L]
+
   # Real file in the build folder (JS, CSS, images, html pages): serve it
   RewriteCond %{DOCUMENT_ROOT}/site/$1 -f
   RewriteRule ^(.*)$ site/$1 [L]

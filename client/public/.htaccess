@@ -2,13 +2,10 @@
   RewriteEngine On
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
-  # pronunciation search: clean addresses. aussprache.html stays reachable with a query (?embed=1 in Anki cards)
+  # old pronunciation address -> /pronounce/german (clean addresses are in the root .htaccess); ?embed=1 (Anki cards) is not redirected
   RewriteCond %{QUERY_STRING} ^$
   RewriteCond %{THE_REQUEST} \s/aussprache\.html[\s?]
   RewriteRule ^aussprache\.html$ /pronounce/german [R=301,L]
-  RewriteRule ^pronounce/?$ /pronounce/german [R=302,L]
-  RewriteRule ^pronounce/german/?$ /aussprache.html [L]
-  RewriteRule ^pronounce/([a-z]+(?:/[a-z0-9-]+)?)/?$ /pron/$1.html [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
