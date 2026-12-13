@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       workbox: {
         // Static pages (blog, founder, privacy, tools) must load from the server, not the app shell
-        navigateFallbackDenylist: [/^\/blog(\/|$)/, /\.html$/],
-        // Desktop-only decoration: precaching would make phones download it too
-        globIgnores: ['**/Scene3D-*.js'],
+        navigateFallbackDenylist: [/^\/(blog|pronounce)(\/|$)/, /\.html$/],
+        // Not precached: the desktop-only 3D scene, and the pronunciation pages (600+ files, 26 MB)
+        globIgnores: ['**/Scene3D-*.js', 'pron/**', 'aussprache.html', 'karte.html', '404.html'],
       },
       includeAssets: ['favicon.svg', 'bandlogic-logo.png'],
       manifest: {
