@@ -12,7 +12,7 @@ export default defineConfig({
         // so index.html got no revision and returning visitors kept the old site.
         dontCacheBustURLsMatching: /-[\w-]{8}\.(js|css)$/,
         // Static pages (blog, founder, privacy, tools) must load from the server, not the app shell
-        navigateFallbackDenylist: [/^\/(blog|pronounce)(\/|$)/, /\.html$/],
+        navigateFallbackDenylist: [/^\/(blog|pronounce)(\/|$)/, /\.html($|\?)/],  // Workbox checks path + query: karte.html?dark=1 too
         // Not precached: the desktop-only 3D scene, and the pronunciation pages (600+ files, 26 MB)
         globIgnores: ['**/Scene3D-*.js', 'pron/**', 'aussprache.html', 'karte.html', '404.html'],
       },
