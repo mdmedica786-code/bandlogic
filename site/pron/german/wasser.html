@@ -264,6 +264,17 @@ async function staticSearch(q, region) {
       for (const p of ps) if (lists.every((l, i) => l.get(vid)?.has(p + i))) rows.push([vid, p]);
     }
   }
+  // a chunk or Redemittel from the Anki decks that no video says word for word: the same clips as the Anki button
+  // (other word order and forms, or the longest part that is said; cards.py), German only
+  let n = toks.length, said = "";
+  if (!rows.length && n > 1 && !toks.some(t => t[1]) && (!window.PRON || PRON.lang === "de")) {
+    const e = await cardEntry(toks.map(t => t[0]).join(" "));
+    if (e && typeof e === "object" && e.c[0]?.length > 7) {
+      const vidOf = new Map(m.videos.map((v, i) => [v[0], i])), broken = new Set(store("aus_broken"));
+      rows = e.c.map(c => [vidOf.get(c[0]), c[7]]).filter(([v]) => v !== undefined && (!region || m.videos[v][3] === region) && !broken.has(m.videos[v][0]));
+      n = e.n; said = e.w || "";
+    }
+  }
   // variety: one clip from each video first; the order is the same every time for the same word
   let seed = 7; for (const c of q.toLowerCase()) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
   const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
@@ -278,7 +289,7 @@ async function staticSearch(q, region) {
     lists.push(lists.shift());  // the turns start with the next accent
     while (lists.some(l => l.length)) for (const l of lists) if (l.length) rows.push(l.shift());
   }
-  const out = {total: rows.length, n: toks.length, hits: rows.slice(0, 400)};
+  const out = {total: rows.length, n, said, hits: rows.slice(0, 400)};
   if (toks.length === 1) {
     const one = toks[0][0], alts = new Set([foldDe(one), foldDe(one.replaceAll("ae", "ä").replaceAll("oe", "ö").replaceAll("ue", "ü"))]);
     const pick = (f, n) => m.norms.flatMap((w, i) => w !== one && f(w) ? [[w, m.n[i]]] : []).sort((a, b) => b[1] - a[1]).slice(0, n);
@@ -286,6 +297,11 @@ async function staticSearch(q, region) {
     if (one.length >= 3) out.forms = pick(w => w.startsWith(one), 14);
   }
   return out;
+}
+async function cardEntry(k) {  // same buckets as karte.html and cards.py
+  let h = 2166136261; for (const b of new TextEncoder().encode(k)) h = Math.imul(h ^ b, 16777619) >>> 0;
+  const m = await meta();
+  return (await getJson(`k/${h % 1024}.json?v=${m.v}`).catch(() => ({})))[k];
 }
 async function staticClip(vid, pos) {
   const m = await meta(), [yt, title, channel, region, dub] = m.videos[vid], d = await getJson(`v/${yt}.json?v=${m.v}`);
@@ -423,6 +439,7 @@ async function search(q) {
   const find = x => api("/api/search?" + new URLSearchParams({q: x, region: $("region").value}));
   try {
     d = await find(q);
+    if (d.said) used = d.said;  // only part of the phrase has a clip
     if (!d.total && !q.includes("*")) for (const x of fallbacks(q)) {
       if (my !== seq) return;
       const f = await find(x); if (f.total) { d = {...f, similar: d.similar, forms: d.forms}; used = x; break; }
