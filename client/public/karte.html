@@ -16,6 +16,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 "Segoe UI",system-ui,s
   grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);-webkit-tap-highlight-color:transparent}
 #video{background:#000;aspect-ratio:16/9;width:100%;max-height:50vh;display:grid;place-items:center;color:#bbb}
 #video iframe{width:100%;height:100%;border:0;display:block}
+#video{position:relative} #video iframe.pre{position:absolute;inset:0;opacity:0;pointer-events:none}
 #text{overflow:auto;scrollbar-width:none;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;font-size:24px}
 #text p{margin:0}
 .w{display:inline-flex;flex-direction:column;align-items:center;margin:0 .14em .2em;cursor:pointer;border-radius:4px;padding:0 .1em}
@@ -57,21 +58,50 @@ if (new URLSearchParams(location.search).has("dark")) document.documentElement.c
 let word = location.hash.slice(1); try { word = decodeURIComponent(word); } catch {}
 const key = (word.normalize("NFC").replaceAll("’", "'").toLowerCase().match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) || []).join(" ");
 let clips = [], n = 1, said = "", at = 0, player = null, ready = false, wanted = false, stopAt = 0, hint = 0, misses = 0;
+let parts = null, pi = 0, alt = 0, pre = {}; // a phrase no video says whole: its pieces, played one after another
 let played = false, rate = +store("aus_rate") || 1, english = store("aus_en") !== "0";
 
 async function entry(k) {
   let h = 2166136261; for (const b of new TextEncoder().encode(k)) h = Math.imul(h ^ b, 16777619) >>> 0;
-  const r = await fetch(`aussprache/k/${h % BUCKETS}.json?v=1573780f78`);
+  const r = await fetch(`aussprache/k/${h % BUCKETS}.json?v=facd9d4f6a`);
   if (!r.ok) throw new Error(r.status);
   return (await r.json())[k];
 }
 const loading = (async () => {
   let e = await entry(key);
   if (typeof e === "string") { said = e; e = await entry(e); }
-  if (e) { clips = e.c; n = e.n; said = e.w || said; show(); }
+  if (e?.j) { parts = e.j; use(0); show(); }
+  else if (e) { clips = e.c; n = e.n; said = e.w || said; show(); }
   return !!e;
 })();
 
+// every piece has its own player: the others load muted and wait hidden, so a switch (or a replay) has no pause
+function preload() {
+  if (parts) for (let i = 0; i < parts.length; i++) if (i !== pi && !pre[i]) load(i);
+}
+function load(i) {
+  const c = parts[i].c[alt % parts[i].c.length], f = document.createElement("iframe"), mine = {f, i, ok: false};
+  const s = Math.max(0, c[1] / 1000 + (c[3] ? c[2][c[3] - 1] : 0) / 1000 - .15);
+  f.className = "pre"; f.allow = "autoplay; encrypted-media"; f.title = "YouTube video";
+  f.src = `https://www.youtube.com/embed/${c[0]}?` + new URLSearchParams({start: Math.floor(s), controls: 0, playsinline: 1, rel: 0, hl: "de", iv_load_policy: 3, fs: 0, enablejsapi: 1, origin: location.origin});
+  $("video").append(f); pre[i] = mine;
+  mine.p = new YT.Player(f, {events: {
+    onReady: () => { mine.p.mute(); mine.p.seekTo(s, true); mine.p.playVideo(); },
+    onStateChange: e => { if (e.data === 1 && !mine.ok) { mine.p.pauseVideo(); mine.p.seekTo(s, true); mine.ok = true; } else if (pre[i] !== mine) changed(e); },
+    onError: e => { if (pre[i] === mine) { f.remove(); delete pre[i]; } else broken(e); }}});
+}
+function drop() { for (const m of Object.values(pre)) m.f.remove(); pre = {}; }
+function jump(i) {  // play piece i: from its hidden player if that is ready, else load it in the one showing
+  const p = pre[i];
+  if (!p?.ok) { if (p) { p.f.remove(); delete pre[i]; } use(i); show(); return play(); }
+  const old = player, f = old.getIframe(); delete pre[i];
+  try { old.pauseVideo(); } catch {}
+  f.className = "pre"; pre[pi] = {f, i: pi, ok: true, p: old};
+  p.f.className = ""; player = p.p;
+  use(i); show(); stopAt = end();
+  player.unMute(); player.setPlaybackRate(rate); player.seekTo(begin(), true); player.playVideo(); retry(begin());
+}
+function use(i) { pi = i; clips = parts[i].c; n = parts[i].n; at = alt % clips.length; }
 function show() {
   const [, , , hit, de, gloss, en] = clips[at], g = gloss.split("\t");
   $("de").replaceChildren(...de.split("\t").map((w, i) => {
@@ -80,7 +110,8 @@ function show() {
     s.onclick = () => from(i); return s;
   }));
   $("en").textContent = en;
-  $("msg").textContent = said ? `No clip of this yet. Here is “${said}”.` : "";
+  $("msg").textContent = parts ? `Whole phrase from ${parts.length} clips (${pi + 1}/${parts.length}): “${parts[pi].w}”`
+    : said ? `No clip of this yet. Here is “${said}”.` : "";
   fit();
 }
 function fit() { // the longest sentence still fits the space there is
@@ -92,8 +123,10 @@ addEventListener("resize", () => clips.length && fit());
 const t0 = () => clips[at][1] / 1000;
 const wordAt = i => t0() + (i ? clips[at][2][i - 1] : 0) / 1000;
 // a long run-up is cut: start at the sentence, but at most 5 seconds before the word
-const begin = () => Math.max(0, Math.max(t0() - .3, wordAt(clips[at][3]) - 5));
+// a piece of a joined phrase starts at its own words and stops after them
+const begin = () => Math.max(0, parts ? wordAt(clips[at][3]) - .15 : Math.max(t0() - .3, wordAt(clips[at][3]) - 5));
 const sentenceEnd = () => t0() + clips[at][2].at(-1) / 1000 + .4;
+const end = () => parts && clips[at][3] + n < clips[at][2].length ? wordAt(clips[at][3] + n) - .05 : sentenceEnd();
 
 // the YouTube player is set up while the answer is read, without playing, so a tap only has to press play
 function prepare() {
@@ -102,12 +135,15 @@ function prepare() {
   f.allow = "autoplay; encrypted-media; picture-in-picture"; f.title = "YouTube video";
   f.src = `https://www.youtube.com/embed/${clips[at][0]}?` + new URLSearchParams({autoplay: wanted ? 1 : 0, start: Math.floor(begin()), controls: 0, playsinline: 1, rel: 0, hl: "de", iv_load_policy: 3, fs: 0, enablejsapi: 1, origin: location.origin});
   $("video").replaceChildren(f); player = {el: f};
-  window.onYouTubeIframeAPIReady = () => { player = new YT.Player(f, {events: {onReady: () => { ready = true; if (wanted && player.getPlayerState() !== 1) player.playVideo(); changed({data: player.getPlayerState()}); }, onStateChange: changed, onError: broken}}); };
+  window.onYouTubeIframeAPIReady = () => { player = new YT.Player(f, {events: {onReady: () => { ready = true; preload(); if (wanted && player.getPlayerState() !== 1) player.playVideo(); changed({data: player.getPlayerState()}); }, onStateChange: changed, onError: broken}}); };
   const a = document.createElement("script"); a.src = "https://www.youtube.com/iframe_api"; a.onerror = () => { $("msg").textContent = "No connection to YouTube."; }; document.head.append(a);
 }
 function play() {
-  const s = begin(), first = !player || !played; stopAt = sentenceEnd(); played = true;
+  const s = begin(), first = !player || !played; stopAt = end(); played = true;
   if (!player) prepare(); else if (ready) first ? player.playVideo() : player.loadVideoById({videoId: clips[at][0], startSeconds: s});
+  retry(s);
+}
+function retry(s) {
   clearInterval(hint); let tries = 0;
   // YouTube sometimes loads a clip and then waits for a click: press play for the user, then load the clip again
   hint = setInterval(() => {
@@ -123,23 +159,36 @@ function play() {
 function changed(e) {
   if (e.data !== 1) return;
   clearInterval(hint); misses = 0; if ($("msg").textContent.startsWith("Tap")) show();
+  if (parts && player.getCurrentTime() < begin() - .25) player.seekTo(begin(), true); // the embed starts on a whole second
   player.setPlaybackRate(rate);
   try { player.unloadModule("captions"); } catch {} // our own sentence is shown instead
+  preload();
 }
 function broken() { if (!wanted) return; if (++misses < clips.length) go(1); else $("msg").textContent = "YouTube could not play these clips."; }
-function from(i) { if (!ready) return; stopAt = sentenceEnd(); player.seekTo(Math.max(0, wordAt(i) - .15), true); player.playVideo(); }
-function go(d) { if (!clips.length || (player && !ready)) return; at = (at + d + clips.length) % clips.length; show(); play(); }
+function from(i) { if (!ready) return; stopAt = end(); player.seekTo(Math.max(0, wordAt(i) - .15), true); player.playVideo(); }
+function go(d) {
+  if (!clips.length || (player && !ready)) return;
+  if (parts) { drop(); alt = Math.max(0, alt + d); use(0); } else at = (at + d + clips.length) % clips.length; // joined: other speakers, from the start
+  show(); play();
+}
 
 setInterval(() => {
   if (!ready || player.getPlayerState() !== 1) return;
   const t = player.getCurrentTime(), w = $("de").children; let k = -1;
   while (k + 1 < w.length && wordAt(k + 1) <= t) k++;
   for (let i = 0; i < w.length; i++) w[i].classList.toggle("now", i === k);
-  if (stopAt && t > stopAt && t < stopAt + 2) { stopAt = 0; player.pauseVideo(); } // the sentence is over: stay quiet
+  if (stopAt && t > stopAt && t < stopAt + 2) { // the sentence (or piece) is over: the next piece, or stay quiet
+    stopAt = 0;
+    if (parts && pi < parts.length - 1) jump(pi + 1); else player.pauseVideo();
+  }
 }, 90);
 
 $("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
-$("again").onclick = () => { if (ready) { stopAt = sentenceEnd(); player.seekTo(begin(), true); player.playVideo(); } };
+$("again").onclick = () => {
+  if (!ready) return;
+  if (parts && pi) return jump(0);
+  stopAt = end(); player.seekTo(begin(), true); player.playVideo();
+};
 const rateText = () => { $("speed").textContent = rate + "×"; $("speed").setAttribute("aria-pressed", rate !== 1); };
 $("speed").onclick = () => { rate = {1: .75, .75: .5}[rate] || 1; store("aus_rate", rate); rateText(); if (ready) player.setPlaybackRate(rate); };
 const engText = () => { document.body.classList.toggle("off", !english); $("eng").setAttribute("aria-pressed", english); if (clips.length) fit(); };
