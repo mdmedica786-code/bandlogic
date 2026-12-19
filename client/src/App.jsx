@@ -33,7 +33,7 @@ const GoetheThemenCatalog = lazy(() => import('./components/goethe/GoetheThemenC
 const GoetheRedemittelGuide = lazy(() => import('./components/goethe/GoetheRedemittelGuide'));
 const GoetheFullMockExam = lazy(() => import('./components/goethe/GoetheFullMockExam'));
 
-import logoImg from './assets/bandlogic-logo-transparent.png';
+import SiteLinks from './components/common/SiteLinks';
 
 export default function App() {
   const { section, currentView, currentEvaluation, setCurrentView, examType } = useApp();
@@ -103,6 +103,7 @@ export default function App() {
                     {section === 'listening' && <ListeningRoom />}
                   </>
                 )}
+                {!section && <SiteLinks />}
               </div>
             )}
 

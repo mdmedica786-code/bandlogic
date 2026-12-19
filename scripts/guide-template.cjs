@@ -92,9 +92,11 @@ ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/bandlogic-logo.png" alt="BandLogic logo" /> BandLogic</a>
+      <a class="brand" href="/"><img src="/bandlogic-logo-96.png" alt="BandLogic logo" /> BandLogic</a>
       <nav class="nav">
         <a href="/blog/">${L.guides}</a>
+        <a href="/about.html">${L.footer[2]}</a>
+        <a class="nav-contact" href="/contact.html">${L.footer[3]}</a>
         <a class="cta-btn" href="/">${L.cta}</a>
       </nav>
     </div>

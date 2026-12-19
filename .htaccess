@@ -25,6 +25,9 @@ ErrorDocument 404 /site/404.html
   # Already inside the build folder: stop rewriting
   RewriteRule ^site/ - [L]
 
+  # /contact, /about ...: the real page, not the app
+  RewriteRule ^(about|contact|privacy|terms|founder)/?$ /$1.html [R=301,L]
+
   # Pronunciation search: clean addresses. Files: site/aussprache.html (German) and site/pron/ (English, word pages, app)
   RewriteRule ^pronounce/?$ /pronounce/german [R=302,L]
   RewriteRule ^pronounce/german/?$ site/aussprache.html [L]

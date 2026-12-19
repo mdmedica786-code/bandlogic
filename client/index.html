@@ -18,9 +18,6 @@
     <meta name="twitter:title" content="BandLogic: AI Practice for IELTS and Goethe-Zertifikat Exams" />
     <meta name="twitter:description" content="Practise IELTS and Goethe-Zertifikat exams with instant AI scores and a full list of your mistakes." />
     <meta name="twitter:image" content="https://bandlogic.online/pwa-512x512.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <meta name="google-site-verification" content="TcFU0k9BM-HutYKXt6R7TpUVC5Jid4raq7noaQf6p90" />
     <meta name="google-adsense-account" content="ca-pub-1697901001823758" />
     <title>BandLogic: IELTS &amp; Goethe-Zertifikat Practice Tests with AI Feedback</title>
@@ -63,28 +60,47 @@
       (function () {
         var host = location.hostname;
         if ((host === "bandlogic.online" || host === "www.bandlogic.online") && !window.Capacitor) {
-          var s = document.createElement("script");
-          s.async = true;
-          s.crossOrigin = "anonymous";
-          s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1697901001823758";
-          document.head.appendChild(s);
+          window.addEventListener("load", function () {
+            var s = document.createElement("script");
+            s.async = true;
+            s.crossOrigin = "anonymous";
+            s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1697901001823758";
+            document.head.appendChild(s);
+          });
         }
       })();
     </script>
   </head>
   <body>
     <div id="root">
-      <main style="max-width:720px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a">
-        <h1>BandLogic: IELTS and Goethe-Zertifikat practice with AI feedback</h1>
-        <p>BandLogic is a free-to-start practice app for two exams: the <strong>IELTS</strong> (Academic and General Training) and the <strong>Goethe-Zertifikat</strong> German exam at levels A2, B1 and B2.</p>
-        <ul>
-          <li><strong>Speaking:</strong> answer real-style questions, or take the Goethe pair exam with an AI examiner and AI partner, and get an estimated score per criterion.</li>
-          <li><strong>Writing:</strong> essays and e-mails marked on the official criteria, with every mistake listed and corrected.</li>
-          <li><strong>Reading and Listening:</strong> new practice tests modelled on the exam, including how many times each recording is played.</li>
-        </ul>
-        <p>Guides: <a href="/blog/ielts-exam-guide.html">IELTS test guide</a> · <a href="/blog/ielts-speaking-test-guide.html">IELTS Speaking test</a> · <a href="/blog/goethe-b2-exam.html">Goethe B2 exam</a> · <a href="/blog/goethe-zertifikat-practice-test.html">Goethe-Zertifikat A2, B1 and B2 format</a> · <a href="/blog/goethe-b1-sprechen-pruefung.html">Goethe B1 Sprechen</a> · <a href="/aussprache.html">German pronunciation search</a> · <a href="/blog/">All guides</a></p>
-        <p><small>Independent practice tool, not affiliated with the IELTS partners or the Goethe-Institut. AI scores are estimates.</small></p>
-      </main>
+      <!-- Start page: the same markup as the top of LandingPage.jsx, so nothing moves when the app takes over -->
+      <div class="min-h-[100dvh] app-canvas flex flex-col font-sans relative">
+        <div class="sticky top-0 z-40 px-4 pt-3">
+          <div class="glass-panel backdrop-blur-xl bg-white/60 rounded-2xl w-full px-4 sm:px-6 py-3 flex justify-between items-center max-w-7xl mx-auto"><span class="h-9 flex items-center font-bold">BandLogic</span></div>
+        </div>
+        <main class="relative z-10 flex-1 flex flex-col items-center px-4 py-12 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+          <div class="text-center max-w-3xl mx-auto min-h-[62vh] flex flex-col items-center justify-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight">Get ready for IELTS or Goethe A2–⁠B2.</h1>
+            <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">Speak or write. Get an estimated score and your mistakes corrected.</p>
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center w-full" aria-hidden="true">
+              <span class="w-full sm:w-auto px-8 py-3.5 text-white rounded-xl font-bold bg-gradient-to-r from-brand-600 to-violet-500 flex items-center justify-center gap-2">Start Practicing Free <span class="w-4 h-4"></span></span>
+              <span class="w-full sm:w-auto px-8 py-3.5 bg-white/50 text-slate-700 border border-white/60 rounded-xl font-semibold flex items-center justify-center gap-2">Try as Guest</span>
+            </div>
+            <div class="mt-16 h-6"></div>
+          </div>
+          <div class="mt-16 max-w-2xl leading-relaxed">
+<p>BandLogic is a free-to-start practice app for two exams: the <strong>IELTS</strong> (Academic and General Training) and the <strong>Goethe-Zertifikat</strong> German exam at levels A2, B1 and B2.</p>
+            <ul class="my-4 list-disc pl-5">
+              <li><strong>Speaking:</strong> answer real-style questions, or take the Goethe pair exam with an AI examiner and AI partner, and get an estimated score per criterion.</li>
+              <li><strong>Writing:</strong> essays and e-mails marked on the official criteria, with every mistake listed and corrected.</li>
+              <li><strong>Reading and Listening:</strong> new practice tests modelled on the exam, including how many times each recording is played.</li>
+            </ul>
+            <p>Guides: <a href="/blog/ielts-exam-guide.html">IELTS test guide</a> · <a href="/blog/ielts-speaking-test-guide.html">IELTS Speaking test</a> · <a href="/blog/goethe-b2-exam.html">Goethe B2 exam</a> · <a href="/blog/goethe-zertifikat-practice-test.html">Goethe-Zertifikat A2, B1 and B2 format</a> · <a href="/blog/goethe-b1-sprechen-pruefung.html">Goethe B1 Sprechen</a> · <a href="/pronounce/german">German pronunciation search</a> · <a href="/blog/">All guides</a></p>
+            <p class="mt-4"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+            <p><small>Independent practice tool, not affiliated with the IELTS partners or the Goethe-Institut. AI scores are estimates.</small></p>
+          </div>
+        </main>
+      </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
