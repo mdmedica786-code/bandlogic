@@ -29,16 +29,16 @@ export default function StreakBar() {
       </div>
 
       {/* XP */}
-      <div className="flex items-center gap-1 px-2 py-1 rounded-lg bg-violet-50 text-violet-600 font-bold" title={`${stats.xp} XP`}>
+      <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg bg-violet-50 text-violet-600 font-bold" title={`${stats.xp} XP`}>
         <Star className="w-3.5 h-3.5" />
         <span>{stats.xp} XP</span>
       </div>
 
       {/* Latest Badge */}
       {latestBadge && (
-        <div className="flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 text-amber-700 font-semibold" title={latestBadge.desc}>
+        <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 text-amber-700 font-semibold" title={latestBadge.desc}>
           <span>{latestBadge.icon}</span>
-          <span className="hidden sm:inline">{latestBadge.name}</span>
+          <span>{latestBadge.name}</span>
         </div>
       )}
     </div>
