@@ -55,7 +55,11 @@ code{background:var(--soft);padding:.1em .4em;border-radius:6px;font-size:.92em}
 @media (max-width:560px){
   body{font-size:17px}
   h1{font-size:28px}
-  .nav a:not(.cta-btn){display:none}
+  .nav a:not(.cta-btn):not(.nav-contact){display:none}
+  .site-header .wrap{padding:14px}
+  .nav{display:flex;align-items:center}
+  .nav a{margin-left:12px;font-size:14px;white-space:nowrap}
+  .nav .cta-btn{padding:8px 11px}
 }
 
 /* Tables, FAQ and notes for exam guides */
