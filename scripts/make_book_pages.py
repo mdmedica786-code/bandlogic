@@ -58,6 +58,30 @@ BOOKS = [
         "note": "Independent study book. Not affiliated with or endorsed by any official exam body.",
         "keywords": "Multilevel CEFR speaking, CEFR speaking book, Uzbekistan Multilevel exam, B2 speaking model answers, free English speaking book PDF",
     },
+    {
+        "slug": "wort-fuer-wort-wortschatz-a1-c1",
+        "title": "Wort für Wort: Wortschatz A1–C1",
+        "short": "Wort für Wort (Wortschatz A1–C1)",
+        "cover": "/founder/wort-fuer-wort-wortschatz-a1-c1-cover.jpg",
+        "doi": "10.5281/zenodo.25397996",
+        "zenodo": "https://zenodo.org/records/25397996",
+        "wikidata": "",
+        "date": "2026-12-18",
+        "pages": 684,
+        "langs": ["de", "en"],
+        "lang_names": "German and English",
+        "subject": "German vocabulary A1–C1 · chunks, phrases and Redemittel",
+        "meta": "Free German vocabulary book by Ilyas Muhammad: 11,208 words A1–C1 with chunks and examples, 1,016 phrases and 1,176 Redemittel, including medical German (FSP). Free PDF.",
+        "lead": "A free German vocabulary book from A1 to C1, English → German, with the most common words of each level first. Words come with their article, plural and chunks, so you learn how they are really used.",
+        "points": [
+            "11,208 words: 9,284 with chunks, 9,027 with an example sentence",
+            "1,016 everyday phrases, by level",
+            "1,176 Redemittel for speaking and writing, including the medical Fachsprachprüfung (FSP)",
+            "German A–Z index; 684 pages, A5",
+        ],
+        "note": "Independent study book. Not affiliated with or endorsed by the Goethe-Institut or any publisher. Example sentences were written with the help of AI tools.",
+        "keywords": "German vocabulary A1-C1, Deutsch Wortschatz, Redemittel, German chunks, Fachsprachprüfung, free German book PDF, Wort für Wort",
+    },
 ]
 
 CSS = """
@@ -83,7 +107,8 @@ CSS = """
 """
 
 
-def page(b, other):
+def page(b, others):
+    date = b.get("date", "2026-11-28")
     url = f"{SITE}/books/{b['slug']}.html"
     doi_url = f"https://doi.org/{b['doi']}"
     e = html.escape
@@ -103,7 +128,7 @@ def page(b, other):
                     "url": f"{SITE}/founder.html",
                 },
                 "publisher": {"@type": "Organization", "name": "NERD_MEDICA"},
-                "datePublished": "2026-11-28",
+                "datePublished": date,
                 "inLanguage": b["langs"],
                 "numberOfPages": b["pages"],
                 "bookFormat": "https://schema.org/EBook",
@@ -115,7 +140,7 @@ def page(b, other):
                 "isAccessibleForFree": True,
                 "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
                 "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": b["doi"]},
-                "sameAs": [doi_url, b["zenodo"], b["wikidata"]],
+                "sameAs": [u for u in (doi_url, b["zenodo"], b["wikidata"]) if u],
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
                            "availability": "https://schema.org/InStock", "url": doi_url},
             },
@@ -129,7 +154,9 @@ def page(b, other):
         ],
     }
     points = "".join(f"<li>{e(p)}</li>" for p in b["points"])
-    other_url = f"/books/{other['slug']}.html"
+    also = " · ".join(f'<a href="/books/{o["slug"]}.html">{e(o["title"])}</a>' for o in others)
+    wd = f' · <a href="{b["wikidata"]}">Wikidata</a>' if b["wikidata"] else ""
+    pub = f"{int(date[8:])} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(date[5:7]) - 1]} {date[:4]}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -145,10 +172,10 @@ def page(b, other):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{b['cover']}">
 <meta property="book:author" content="{SITE}/founder.html">
-<meta property="book:release_date" content="2026-11-28">
+<meta property="book:release_date" content="{date}">
 <meta name="citation_title" content="{e(b['title'])}">
 <meta name="citation_author" content="Ilyas, Muhammad">
-<meta name="citation_publication_date" content="2026/11/28">
+<meta name="citation_publication_date" content="{date.replace('-', '/')}">
 <meta name="citation_doi" content="{b['doi']}">
 <meta name="citation_publisher" content="NERD_MEDICA">
 <script type="application/ld+json">
@@ -177,19 +204,19 @@ def page(b, other):
   <section><table>
     <tr><td>Author</td><td><a href="/founder.html">Ilyas Muhammad</a> (Muhammad Ilyas), Bukhara State Medical Institute</td></tr>
     <tr><td>Publisher</td><td>NERD_MEDICA, Bukhara, Uzbekistan</td></tr>
-    <tr><td>Published</td><td>28 November 2026 · first edition</td></tr>
+    <tr><td>Published</td><td>{pub} · first edition</td></tr>
     <tr><td>Pages</td><td>{b['pages']:,}</td></tr>
     <tr><td>Language</td><td>{e(b['lang_names'])}</td></tr>
     <tr><td>Subject</td><td>{e(b['subject'])}</td></tr>
     <tr><td>DOI</td><td><a href="{doi_url}">{b['doi']}</a></td></tr>
     <tr><td>Licence</td><td><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: free to read, print and share, non-commercial, unchanged, with credit</td></tr>
-    <tr><td>Also on</td><td><a href="{b['zenodo']}">Zenodo</a> · <a href="{b['wikidata']}">Wikidata</a></td></tr>
+    <tr><td>Also on</td><td><a href="{b['zenodo']}">Zenodo</a>{wd}</td></tr>
   </table></section>
 
   <h2>About the author</h2>
   <section>
-    <p>Ilyas Muhammad (also Muhammad Ilyas) is a final-year medical student at Bukhara State Medical Institute named after Abu Ali ibn Sino, Uzbekistan. He is the founder of <a href="/">BandLogic</a>, an AI coach for IELTS and Goethe exams, and co-founder of MediVance AI. <a href="/founder.html">More about the author</a>.</p>
-    <p>Also by Ilyas Muhammad: <a href="{other_url}">{e(other['title'])}</a></p>
+    <p>Ilyas Muhammad (also Muhammad Ilyas) is a final-year medical student at Bukhara State Medical Institute named after Abu Ali ibn Sino, Uzbekistan, founder of <a href="/">BandLogic</a>, an AI coach for IELTS and Goethe exams, and co-founder of MediVance AI. <a href="/founder.html">More about the author</a>.</p>
+    <p>Also by Ilyas Muhammad: {also}</p>
   </section>
 
   <p class="note">{e(b['note'])}</p>
@@ -201,6 +228,6 @@ def page(b, other):
 
 OUT.mkdir(parents=True, exist_ok=True)
 for i, b in enumerate(BOOKS):
-    other = BOOKS[1 - i]
-    (OUT / f"{b['slug']}.html").write_text(page(b, other), encoding="utf-8", newline="\n")
+    others = [x for x in BOOKS if x is not b]
+    (OUT / f"{b['slug']}.html").write_text(page(b, others), encoding="utf-8", newline="\n")
     print("wrote", OUT / f"{b['slug']}.html")
