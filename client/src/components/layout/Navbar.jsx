@@ -55,14 +55,14 @@ export default function Navbar() {
           <Menu className="w-5 h-5" />
         </button>
 
-        <div className="hidden sm:flex flex-shrink-0">
+        <div className="hidden md:flex flex-shrink-0">
           <BrandLogo size={36} />
         </div>
-        <div className="min-w-0">
+        <div className="hidden lg:block min-w-0">
           <h1 className="text-sm md:text-base font-bold text-slate-900 leading-tight truncate">
             BandLogic
           </h1>
-          <p className="hidden sm:block text-[10px] uppercase tracking-widest text-slate-400 font-medium">
+          <p className="text-[10px] truncate uppercase tracking-widest text-slate-400 font-medium">
             {subtitle}
           </p>
         </div>
