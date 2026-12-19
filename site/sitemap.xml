@@ -70,6 +70,13 @@
     <image:image><image:loc>https://bandlogic.online/founder/speak-with-confidence-cover.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://bandlogic.online/books/wort-fuer-wort-wortschatz-a1-c1.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://bandlogic.online/founder/wort-fuer-wort-wortschatz-a1-c1-cover.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://bandlogic.online/blog/ielts-speaking-test-guide.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
