@@ -65,7 +65,7 @@ BOOKS = [
         "cover": "/founder/wort-fuer-wort-wortschatz-a1-c1-cover.jpg",
         "doi": "10.5281/zenodo.25397996",
         "zenodo": "https://zenodo.org/records/25397996",
-        "wikidata": "",
+        "wikidata": "https://www.wikidata.org/wiki/Q142825580",
         "date": "2026-12-18",
         "pages": 684,
         "langs": ["de", "en"],
