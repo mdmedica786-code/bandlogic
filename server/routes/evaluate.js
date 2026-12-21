@@ -8,7 +8,7 @@ const { evalModel } = require("../utils/models");
 const router = express.Router();
 
 // Per-step timeout to prevent a single hung API call from stalling the entire pipeline.
-const STEP_TIMEOUT_MS = 30_000; // 30 seconds per AI call
+const STEP_TIMEOUT_MS = 90_000; // 5 minutes of speech already takes over 20 seconds
 
 function withTimeout(promise, ms, label) {
   let timer;

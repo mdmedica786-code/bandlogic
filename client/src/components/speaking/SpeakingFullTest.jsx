@@ -196,7 +196,7 @@ export default function SpeakingFullTest() {
       setEvaluations([combinedEvaluation]); // Just to trigger result view
       setPhase('result');
     } catch (err) {
-      setError(err.message || "Something went wrong during evaluation.");
+      setError(err.response?.data?.error || err.message || "Something went wrong during evaluation.");
       setPhase('intro'); // reset
     }
   };
@@ -250,7 +250,16 @@ export default function SpeakingFullTest() {
       maxW="max-w-3xl xl:max-w-4xl"
     >
       <div className="flex-1 min-h-0 flex flex-col overflow-y-auto">
-        {error && <div className="bg-rose-50 text-rose-700 px-4 py-2.5 text-sm font-medium text-center shrink-0">{error}</div>}
+        {error && (
+          <div className="bg-rose-50 text-rose-700 px-4 py-2.5 text-sm font-medium text-center shrink-0">
+            {error}
+            {phase === 'intro' && blobsRef.current.part3 && (
+              <button onClick={evaluateAll} className="ml-3 underline font-bold">
+                Your answers are saved. Send them again
+              </button>
+            )}
+          </div>
+        )}
 
         {phase === 'intro' ? (
           <div className="h-full flex flex-col items-center justify-center text-center space-y-6 max-w-lg mx-auto">

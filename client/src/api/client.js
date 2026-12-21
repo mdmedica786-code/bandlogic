@@ -26,9 +26,22 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
+// The free server sleeps when idle. While it wakes up, its host answers with a bare 502/503/504 or drops the
+// connection. Our own errors are JSON with `success`, so those are never repeated.
+function serverIsWaking(error) {
+  if (!error.response) return error.code === 'ERR_NETWORK' && navigator.onLine;
+  return [502, 503, 504].includes(error.response.status) && error.response.data?.success === undefined;
+}
+
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
+    // shortcut: a connection lost mid-answer may count one evaluation twice, add request ids if users notice
+    if (error.config && serverIsWaking(error) && (error.config.wakeTries || 0) < 6) {
+      error.config.wakeTries = (error.config.wakeTries || 0) + 1;
+      await new Promise((r) => setTimeout(r, 5000));
+      return api(error.config);
+    }
     if (error.response && error.response.status === 402) {
       window.dispatchEvent(
         new CustomEvent('show-paywall', { detail: error.response.data })
