@@ -110,13 +110,14 @@ export default function ExamRoom({
       }
     >
       <div className={strict ? 'flex-1 min-h-0 flex flex-col lg:flex-row' : 'flex flex-col lg:flex-row lg:h-[min(560px,56vh)]'}>
-        <div className={`relative overflow-hidden ${strict ? `${children ? 'h-[44%]' : 'flex-1'} lg:h-auto lg:flex-[1.8]` : 'h-64 sm:h-80 lg:h-auto lg:flex-[1.8]'}`}>
+        <div className={`relative overflow-hidden ${strict ? `${children ? 'h-[44%]' : 'flex-1 max-lg:portrait:flex-none max-lg:portrait:h-[44%]'} lg:h-auto lg:flex-[1.8]` : 'h-64 sm:h-80 lg:h-auto lg:flex-[1.8]'}`}>
           <ExamRoomScene level={level} partnerName={partnerName} speaking={speaking || (recording || busy ? 'candidate' : null)} />
           {caption && (
             <p className="absolute inset-x-3 bottom-3 max-h-[70%] overflow-y-auto rounded-lg bg-black/80 text-white text-sm leading-relaxed p-3">{caption}</p>
           )}
         </div>
-        {/* the candidate's side of the table */}
+        {/* the candidate's side of the table; empty on upright phones too, so the picture is never cropped to one person */}
+        {!children && strict && <div className="hidden max-lg:portrait:block flex-1 bg-gradient-to-b from-[#b98f5f] to-[#9d7548]" />}
         {children && (
           <div className="flex-1 min-h-0 lg:max-w-[480px] overflow-y-auto p-3 sm:p-5 bg-gradient-to-b from-[#b98f5f] to-[#9d7548]">{children}</div>
         )}
