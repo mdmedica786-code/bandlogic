@@ -32,6 +32,7 @@ const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const GENERATION_MODEL = "gpt-4o-mini";
 const { synthesizeGerman } = require("./germanTts");
+const { drawTopics } = require("../data/goetheSpeakingTopics");
 
 function normalizeAnswer(s) {
   return (s ?? "")
@@ -804,6 +805,25 @@ const PARTNERS = {
   Sarah: { gender: "female", voice: "nova" },
 };
 
+/** The five slides are the same for every B1 presentation topic. */
+const PRESENTATION_SLIDES = [
+  { title: "Thema und Struktur", prompt: "Stellen Sie Ihr Thema vor und erklären Sie, wie Ihre Präsentation aufgebaut ist." },
+  { title: "Meine persönlichen Erfahrungen", prompt: "Erzählen Sie von sich: Was haben Sie mit diesem Thema schon erlebt?" },
+  { title: "In meinem Heimatland", prompt: "Wie ist die Situation in Ihrem Heimatland? Nennen Sie Beispiele." },
+  { title: "Vor- und Nachteile, meine Meinung", prompt: "Was spricht dafür, was dagegen? Sagen Sie Ihre Meinung und geben Sie Beispiele." },
+  { title: "Abschluss und Dank", prompt: "Beenden Sie Ihre Präsentation und danken Sie den Zuhörern." },
+];
+
+/** Guarantees at least one full hour (9–19) in which both diaries are free. */
+function ensureSharedSlot(calendar) {
+  const hours = Array.from({ length: 11 }, (_, i) => `${String(i + 9).padStart(2, "0")}:00`);
+  const busy = (who, h) => calendar[who].some((e) => e.time === h);
+  if (hours.some((h) => !busy("candidate", h) && !busy("partner", h))) return calendar;
+  const slot = hours.find((h) => !busy("candidate", h)) || "15:00";
+  const without = (list) => list.filter((e) => e.time !== slot);
+  return { ...calendar, candidate: without(calendar.candidate), partner: without(calendar.partner) };
+}
+
 const asStringList = (v) => (Array.isArray(v) ? v.map((x) => String(x ?? "").trim()).filter(Boolean) : []);
 
 function validateTaskSheet(parsed, level, teil) {
@@ -821,6 +841,13 @@ function validateTaskSheet(parsed, level, teil) {
     partnerTopic: String(parsed.partnerTopic || "").trim(),
     partnerSummary: String(parsed.partnerSummary || "").trim(),
     partnerNotes: String(parsed.partnerNotes || "").trim(),
+    partnerQuestions: asStringList(parsed.partnerQuestions).slice(0, 4),
+    partnerQuestion: String(parsed.partnerQuestion || "").trim(),
+    partnerAnswer: String(parsed.partnerAnswer || "").trim(),
+    topics: (Array.isArray(parsed.topics) ? parsed.topics : [])
+      .map((tp) => ({ title: String(tp?.title || "").trim(), leitpunkte: asStringList(tp?.leitpunkte) }))
+      .filter((tp) => tp.title)
+      .slice(0, 2),
   };
   const need = (cond, msg) => {
     if (!cond) throw invalid(`Aufgabenblatt Teil ${teil.teil}: ${msg}`);
@@ -829,10 +856,12 @@ function validateTaskSheet(parsed, level, teil) {
   switch (kind) {
     case "fragen_zur_person":
       need(sheet.cards.length >= 4, "4 Karten erwartet");
+      need(sheet.partnerQuestions.length === 4, "4 Fragen des Partners erwartet");
       sheet.cards = sheet.cards.slice(0, 4);
       break;
     case "von_sich_erzaehlen":
       need(sheet.question && sheet.leitpunkte.length >= 4, "Frage und 4 Stichpunkte erwartet");
+      need(sheet.partnerTopic && sheet.partnerSummary && sheet.partnerQuestion && sheet.partnerAnswer, "Beitrag des Partners erwartet");
       break;
     case "gemeinsam_planen":
       need(sheet.situation && sheet.leitpunkte.length >= 3, "Situation und Planungspunkte erwartet");
@@ -844,30 +873,40 @@ function validateTaskSheet(parsed, level, teil) {
           .filter((e) => /^\d{1,2}:\d{2}$/.test(String(e?.time || "").trim()) && String(e?.entry || "").trim())
           .map((e) => ({ time: String(e.time).trim().padStart(5, "0"), entry: String(e.entry).trim() }));
       sheet.calendar = { candidate: clean(cal.candidate), partner: clean(cal.partner) };
+      sheet.calendar = { day: String(cal.day || "").trim(), ...ensureSharedSlot(sheet.calendar) };
       need(sheet.calendar.candidate.length >= 4 && sheet.calendar.partner.length >= 4, "zwei Terminkalender erwartet");
       break;
     }
     case "praesentation":
-      need(sheet.question && sheet.slides.length >= 5, "Thema und 5 Folien erwartet");
-      sheet.slides = sheet.slides.slice(0, 5);
+      need(sheet.topics.length === 2, "2 Themen erwartet");
+      sheet.slides = PRESENTATION_SLIDES;
       break;
     case "feedback_fragen":
-      need(sheet.partnerTopic && sheet.partnerSummary, "Thema und Zusammenfassung des Partners erwartet");
+      need(sheet.partnerTopic && sheet.partnerSummary && sheet.partnerQuestion && sheet.partnerAnswer, "Präsentation des Partners erwartet");
+      break;
+    case "vortrag_wahl":
+      need(sheet.topics.length === 2 && sheet.topics.every((tp) => tp.leitpunkte.length >= 3), "2 Themen mit je 3 Punkten erwartet");
+      need(sheet.partnerTopic && sheet.partnerSummary && sheet.partnerQuestion && sheet.partnerAnswer, "Vortrag des Partners erwartet");
       break;
     default:
       need(sheet.question && sheet.leitpunkte.length >= 3, "Thema und Leitpunkte erwartet");
+  }
+  // The chosen topic is mirrored into question/leitpunkte; topic 1 is the default until the candidate picks.
+  if (sheet.topics.length) {
+    sheet.question = sheet.topics[0].title;
+    sheet.leitpunkte = sheet.topics[0].leitpunkte;
   }
   return sheet;
 }
 
 /** Generates the candidate's Aufgabenblatt for one Sprechen Teil. */
-async function generateSpeakingTaskSheet({ level = "B1", teil = 1, topic = "" }) {
+async function generateSpeakingTaskSheet({ level = "B1", teil = 1, topic = "", themes = null }) {
   const lvl = sanitizeLevel(level);
   const speakingTeil = getSpeakingTeil(lvl, teil);
 
   const sheet = await chatJson({
     system: buildSpeakingTaskSheetPrompt(lvl, speakingTeil.teil),
-    user: `${topic ? `THEMA: ${topic}` : "THEMA: frei wählbar, passend zum Niveau"}\n\nErstelle jetzt das Aufgabenblatt. Gib NUR valides JSON zurück.`,
+    user: `${themes || (topic ? `THEMA: ${topic}` : "THEMA: frei wählbar, passend zum Niveau")}\n\nErstelle jetzt das Aufgabenblatt. Gib NUR valides JSON zurück.`,
     temperature: 0.7,
     label: `Goethe Sprechen ${lvl} Teil ${speakingTeil.teil} Aufgabenblatt`,
     validate: (parsed) => validateTaskSheet(parsed, lvl, speakingTeil),
@@ -884,6 +923,36 @@ async function generateSpeakingTaskSheet({ level = "B1", teil = 1, topic = "" })
     topic,
     ...sheet,
   };
+}
+
+/**
+ * All Aufgabenblätter of one exam in one request. Themes are drawn here so that
+ * the two topics on offer and the partner's own topic are always different.
+ */
+async function generateSpeakingTaskSheets({ level = "B1", teile = null, topic = "" }) {
+  const lvl = sanitizeLevel(level);
+  const wanted = String(topic || "").trim();
+  const all = getLevelFormat(lvl).sprechen.teile;
+  const list = all.filter((t) => !teile || teile.includes(t.teil));
+  const talk = drawTopics(lvl, lvl === "B1" ? 2 : 1, 3);
+
+  const themesFor = (t) => {
+    const kind = taskSheetKind(lvl, t);
+    if (kind === "praesentation" || kind === "vortrag_wahl") {
+      const own = wanted ? [`${wanted}`, `${wanted} (ein deutlich anderer Aspekt)`] : talk.slice(0, 2);
+      return [`THEMA 1: ${own[0]}`, `THEMA 2: ${own[1]}`, kind === "vortrag_wahl" ? `THEMA DES PARTNERS: ${talk[2]}` : ""].filter(Boolean).join("\n");
+    }
+    if (kind === "feedback_fragen") return `THEMA DES PARTNERS: ${talk[2]}`;
+    if (kind === "von_sich_erzaehlen") {
+      const [own, other] = drawTopics(lvl, t.teil, 2);
+      return `THEMA: ${wanted || own}\nTHEMA DES PARTNERS: ${other}`;
+    }
+    const theme = wanted || drawTopics(lvl, t.teil, 1)[0];
+    return theme ? `THEMA: ${theme}` : null;
+  };
+
+  const sheets = await Promise.all(list.map((t) => generateSpeakingTaskSheet({ level: lvl, teil: t.teil, topic: wanted, themes: themesFor(t) })));
+  return Object.fromEntries(sheets.map((s) => [s.teil, s]));
 }
 
 const EXAM_EVENTS = { start: "start", candidate: "kandidat", time_up: "zeit_um", end: "ende" };
@@ -1065,6 +1134,9 @@ module.exports = {
   interactGoetheSpeakingPartner,
   evaluateGoetheSpeakingDialogue,
   generateSpeakingTaskSheet,
+  generateSpeakingTaskSheets,
+  ensureSharedSlot,
+  chatJson,
   interactGoetheExamTurn,
   resolveSpeakingTeil,
   sanitizeLevel,

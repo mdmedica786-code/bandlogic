@@ -174,7 +174,7 @@ async function evaluateGoetheSpeaking({
   const lvl = sanitizeLevel(level);
   const fmt = getLevelFormat(lvl);
   const teil = getSpeakingTeil(lvl, part);
-  const aussprache = { key: "aussprache", label: "Aussprache", max: fmt.sprechen.ausspracheMax };
+  const aussprache = { key: "aussprache", label: "Aussprache", max: fmt.sprechen.ausspracheMax, steps: fmt.sprechen.ausspracheSteps };
   const allCriteria = [...teil.criteria, aussprache];
   const teilMax = teil.criteria.reduce((s, c) => s + c.max, 0);
   const isDialogue = Array.isArray(history) && history.length > 0;
@@ -185,7 +185,7 @@ async function evaluateGoetheSpeaking({
           const label =
             turn.speaker === "candidate" || turn.role === "user"
               ? "KANDIDAT"
-              : turn.speaker === "examiner"
+              : String(turn.speaker).startsWith("examiner")
               ? "PRÜFER"
               : "PARTNER";
           return `${i + 1}. [${label}]: ${turn.text}`;
@@ -219,7 +219,7 @@ Bewerte diese mündliche Leistung jetzt streng nach den Kriterien für Teil ${te
 
   // Knock-out applies to the Teil criteria; Aussprache is rated for the whole exam.
   const teilResult = scoreFromBands(teil.criteria, bands);
-  const ausspracheScore = bandToPoints(bands.aussprache, aussprache.max);
+  const ausspracheScore = bandToPoints(bands.aussprache, aussprache.max, aussprache.steps);
   const scores = { ...teilResult.scores, aussprache: ausspracheScore };
   const maxPoints = teilMax + aussprache.max;
   const totalPoints = round2(teilResult.totalPoints + ausspracheScore);
