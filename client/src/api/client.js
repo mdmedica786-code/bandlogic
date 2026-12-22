@@ -127,7 +127,7 @@ export async function evaluateWriting({ module, taskType, prompt, essay, student
 
 /**
  * Start a pre-paid test session to reserve usage quota.
- * @param {string} section 'writing' | 'speaking' | 'reading' | 'listening'
+ * @param {string} section 'writing' | 'speaking' | 'reading' | 'listening' | 'goethe-speaking'
  */
 export async function startTestSession(section) {
   const { data } = await api.post('/test-session/start', { section });

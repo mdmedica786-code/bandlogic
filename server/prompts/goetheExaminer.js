@@ -91,6 +91,22 @@ const CRITERION_BANDS = {
     D: `Kaum adressatengerecht; Mitteilung nur mit Mühe verständlich.`,
     E: `Keine erkennbare kommunikative Absicht.`,
   }),
+  // A2 Sprechen marks vocabulary and grammar together as one criterion.
+  sprache: (ctx) => ({
+    A: `Wortschatz und Strukturen angemessen und differenziert für ${ctx.level} (${ctx.exp.strukturen}); vereinzelte Fehlgriffe beeinträchtigen das Verständnis nicht.`,
+    B: `Überwiegend angemessen; mehrere Fehlgriffe beeinträchtigen das Verständnis nicht.`,
+    C: `Teilweise angemessen; mehrere Fehlgriffe beeinträchtigen das Verständnis teilweise.`,
+    D: `Kaum angemessen; mehrere Fehlgriffe beeinträchtigen das Verständnis erheblich.`,
+    E: `Äußerung durchgängig unangemessen.`,
+  }),
+  // B2 Teil 1: the talk's question round, in both directions.
+  fragen: () => ({
+    A: `Beantwortet die Fragen zum eigenen Vortrag und stellt zum Vortrag der Partnerin / des Partners eine passende Frage; inhaltlich und sprachlich angemessen.`,
+    B: `Überwiegend angemessen; eine Antwort oder die eigene Frage bleibt knapp oder ungenau.`,
+    C: `Teilweise angemessen; eine Antwort oder die eigene Frage fehlt oder passt kaum.`,
+    D: `Kaum angemessen; die Fragen werden kaum verstanden oder nur mit einzelnen Wörtern beantwortet.`,
+    E: `Nicht angemessen; keine verwertbare Antwort und keine Frage.`,
+  }),
   korrektheit: (ctx) => ({
     A: `Wortschatz und Strukturen der Stufe ${ctx.level} weitgehend korrekt (${ctx.exp.strukturen}); Fehler stören nicht.`,
     B: `Einige Fehler, die das Verständnis aber kaum beeinträchtigen.`,
@@ -137,35 +153,35 @@ const SPEAKING_TASK_NOTES = {
   Folie 5: Abschluss, Dank an das Publikum
 Erfüllung: A = alle 5 Folien angemessen behandelt, B = 3–4, C = 2, D = 1, E = nicht bewertbar. Kohärenz: klare Folienübergänge („Damit komme ich zum nächsten Punkt …“). Gib zusätzlich "slideBreakdown" aus.`,
   feedback_fragen: `Der Kandidat gibt eine kurze, konkrete Rückmeldung zur Präsentation des Partners, stellt eine passende Frage und beantwortet Fragen zur eigenen Präsentation in 2–3 zusammenhängenden, begründeten Sätzen.`,
-  vortrag: `Zusammenhängender Vortrag: Einleitung mit Themennennung, Darstellung des Sachverhalts (ggf. Grafik/Beispiele), Abwägung von Vor- und Nachteilen bzw. Pro und Contra, begründeter eigener Standpunkt, Schluss. Freies Sprechen mit klarer Gliederung und Signalwörtern.`,
-  diskussion: `Der Kandidat vertritt einen begründeten Standpunkt, geht auf die Argumente des Partners ein (widerspricht, relativiert, stimmt teilweise zu), fragt nach, verteidigt die eigene Position und trägt zu einem Fazit/Kompromiss bei.`,
+  vortrag: `Zusammenhängender Vortrag: Einleitung mit Themennennung, Darstellung des Sachverhalts mit Beispielen, Abwägung von Vor- und Nachteilen bzw. Pro und Contra, begründeter eigener Standpunkt, Schluss. Freies Sprechen mit klarer Gliederung und Signalwörtern.`,
+  diskussion: `Der Kandidat vertritt einen begründeten Standpunkt, geht auf die Argumente des Partners ein (widerspricht, relativiert, stimmt teilweise zu), fragt nach, verteidigt die eigene Position und fasst am Ende den eigenen Standpunkt (dafür oder dagegen) zusammen.`,
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────
 
-function bandPointsLine(max) {
-  return BANDS.map((b) => `${b}=${bandToPoints(b, max)}`).join(" | ");
+function bandPointsLine(c) {
+  return BANDS.map((b) => `${b}=${bandToPoints(b, c.max, c.steps)}`).join(" | ");
 }
 
 function rubricBlock(criteria, ctx) {
   return criteria
     .map((c, idx) => {
       const bands = (CRITERION_BANDS[c.key] || CRITERION_BANDS.wortschatz)(ctx);
-      const lines = BANDS.map((b) => `  * Band ${b} (${bandToPoints(b, c.max)} Pkt): ${bands[b]}`).join("\n");
-      return `${idx + 1}. ${c.label} ("${c.key}", max. ${c.max} Punkte — ${bandPointsLine(c.max)})\n${lines}`;
+      const lines = BANDS.map((b) => `  * Band ${b} (${bandToPoints(b, c.max, c.steps)} Pkt): ${bands[b]}`).join("\n");
+      return `${idx + 1}. ${c.label} ("${c.key}", max. ${c.max} Punkte — ${bandPointsLine(c)})\n${lines}`;
     })
     .join("\n\n");
 }
 
 function exampleCriteriaJson(criteria, { analysis = true } = {}) {
   const bands = criteria.map((c) => `    "${c.key}": "B"`).join(",\n");
-  const scores = criteria.map((c) => `    "${c.key}": ${bandToPoints("B", c.max)}`).join(",\n");
+  const scores = criteria.map((c) => `    "${c.key}": ${bandToPoints("B", c.max, c.steps)}`).join(",\n");
   const maxScores = criteria.map((c) => `    "${c.key}": ${c.max}`).join(",\n");
   const detail = criteria
     .map(
       (c) => `    "${c.key}": {
       "band": "B",
-      "points": ${bandToPoints("B", c.max)},
+      "points": ${bandToPoints("B", c.max, c.steps)},
       "strengths": ["Konkrete Stärke mit Beispiel aus dem Text"],
       "improvements": ["Konkreter Verbesserungshinweis"],
       "examinerComment": "Begründung der Bandvergabe zu ${c.label}."
@@ -300,8 +316,9 @@ function buildSpeakingExaminerPrompt(level, teil, { dialogue = false } = {}) {
   const fmt = getLevelFormat(lvl);
   const t = getSpeakingTeil(lvl, teil);
   const ctx = { level: lvl, exp: LEVEL_EXPECTATIONS[lvl], task: { ...t, leitpunkte: 0 } };
-  const aussprache = { key: "aussprache", label: "Aussprache", max: fmt.sprechen.ausspracheMax };
+  const aussprache = { key: "aussprache", label: "Aussprache", max: fmt.sprechen.ausspracheMax, steps: fmt.sprechen.ausspracheSteps };
   const allCriteria = [...t.criteria, aussprache];
+  const moduleMax = fmt.sprechen.teile.flatMap((x) => x.criteria).reduce((s, c) => s + c.max, aussprache.max);
   const teilMax = t.criteria.reduce((s, c) => s + c.max, 0);
   const ex = exampleCriteriaJson(allCriteria, { analysis: false });
   const overview = fmt.sprechen.teile
@@ -315,7 +332,7 @@ Du bewertest ${dialogue ? "das Transkript eines Prüfungsgesprächs zwischen KAN
 ═══ PRÜFUNGSTEIL ═══
 Goethe-Zertifikat ${lvl} · Sprechen · Teil ${t.teil}: ${t.title} (${t.mode === "dialogue" ? "Dialog" : "Monolog"}, ca. ${Math.round(t.durationSeconds / 60)} Minuten)
 Aufgabenstellung: "${t.instruction}"
-Modulübersicht: ${overview} · Aussprache (gesamte Prüfung): ${aussprache.max} Punkte (Summe 100).
+Modulübersicht: ${overview} · Aussprache (gesamte Prüfung): ${aussprache.max} Punkte (Summe ${moduleMax}).
 
 Aufgabenspezifische Erwartungen:
 ${SPEAKING_TASK_NOTES[t.type] || ""}

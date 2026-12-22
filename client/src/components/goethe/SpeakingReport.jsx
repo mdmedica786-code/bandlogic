@@ -4,6 +4,8 @@ import { summarizeSpeaking } from './speakingScore';
 
 const LABELS = {
   erfuellung: 'Erfüllung',
+  sprache: 'Sprache',
+  fragen: 'Fragen und Antworten',
   interaktion: 'Interaktion',
   kohaerenz: 'Kohärenz',
   wortschatz: 'Wortschatz',
@@ -48,10 +50,10 @@ export default function SpeakingReport({ level, sprechen, evaluations, histories
             Prüfungsbericht · Sprechen {level} {summary.complete ? '' : '(Teilprüfung)'}
           </p>
           <p className="text-4xl font-extrabold tabular-nums">
-            {summary.points100} <span className="text-base text-slate-300">/ 100 Punkte</span>
+            {summary.total} <span className="text-base text-slate-300">/ {summary.max} Punkte</span>
           </p>
           <p className="text-sm text-slate-400">
-            {summary.total} von {summary.max} Rohpunkten · Aussprache {Math.round(summary.aussprache * 10) / 10} / {sprechen.ausspracheMax}
+            {summary.max === 100 ? '' : `${summary.points100} % · `}zum Bestehen: {Math.ceil(summary.max * 0.6)} Punkte · Aussprache {Math.round(summary.aussprache * 10) / 10} / {sprechen.ausspracheMax}
           </p>
         </div>
         <span className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold ${summary.passed ? 'bg-emerald-500/20 text-emerald-200' : 'bg-rose-500/20 text-rose-200'}`}>
@@ -185,6 +187,19 @@ export default function SpeakingReport({ level, sprechen, evaluations, histories
                     })}
                   </ol>
                 </div>
+              )}
+
+              {(histories[t.teil] || []).length > candidateTurns.length && (
+                <details className="px-5 pb-5">
+                  <summary className="cursor-pointer text-sm font-bold text-slate-700">Ganzes Gespräch nachlesen</summary>
+                  <ol className="mt-3 space-y-2 text-sm text-slate-800 leading-relaxed">
+                    {histories[t.teil].map((h) => (
+                      <li key={h.id}>
+                        <span className="font-bold">{h.speaker === 'candidate' ? 'Sie' : h.name}:</span> {h.text}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
               )}
 
               {/* Complete error log — every mistake, also those not matched to one utterance above. */}

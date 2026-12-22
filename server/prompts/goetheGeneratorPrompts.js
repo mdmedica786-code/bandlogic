@@ -382,44 +382,54 @@ ${outputBlock}`;
 
 // ─── 5. SPEAKING TASK SHEET (Aufgabenblatt) ───────────────────────────
 
-/** What the candidate's Aufgabenblatt contains for each speaking task type. */
+const PARTNER_TALK_QA = `"partnerQuestion": EINE Frage der Prüfer zum Beitrag des Partners. "partnerAnswer": seine Antwort darauf (1–3 Sätze, Ich-Form).`;
+
+/** What the Aufgabenblatt contains for each speaking task type. "partner…" fields are never shown to the candidate. */
 const TASK_SHEET_SPEC = {
   fragen_zur_person: {
-    rule: `"cards": GENAU 4 Stichwortkarten zum Thema (je ein Wort mit Fragezeichen, z. B. "Geburtstag?", "Wohnort?"). "leitpunkte" ist [].`,
-    fields: ["cards"],
+    rule: `"cards": GENAU 4 Stichwortkarten zum Thema (je ein Wort mit Fragezeichen, z. B. "Geburtstag?", "Wohnort?"). "partnerQuestions": GENAU 4 kurze, vollständige Fragen mit "du" zu vier ANDEREN Stichwörtern aus dem Leben (z. B. "Wo wohnst du?").`,
+    fields: ["cards", "partnerQuestions"],
   },
   von_sich_erzaehlen: {
-    rule: `"question": die Frage auf der Karte (z. B. "Was machen Sie gern in Ihrer Freizeit?"). "leitpunkte": GENAU 4 Stichpunkte zur Frage (z. B. "Wo?", "Mit wem?").`,
-    fields: ["question", "leitpunkte"],
+    rule: `"question": die Frage auf der Karte (z. B. "Was machen Sie gern in Ihrer Freizeit?"). "leitpunkte": GENAU 4 Stichpunkte zur Frage (z. B. "Wo?", "Mit wem?"). "partnerTopic": die Frage auf der Karte des Partners, zu einem ANDEREN Thema. "partnerSummary": was der Partner dazu erzählt (6–8 kurze Sätze, Ich-Form, Niveau A2). ${PARTNER_TALK_QA}`,
+    fields: ["question", "leitpunkte", "partnerTopic", "partnerSummary", "partnerQuestion", "partnerAnswer"],
   },
   gemeinsam_planen: {
     rule: `"situation": die Planungssituation (2–3 Sätze, z. B. eine Freundin hat Geburtstag, Sie möchten ein Fest organisieren). "leitpunkte": GENAU 4 Planungspunkte als kurze Fragen (z. B. "Wann?", "Wo?", "Wer kauft was ein?", "Wie kommt man hin?"). "partnerNotes": 2–3 Sätze mit eigenen Vorlieben und Einschränkungen des Prüfungspartners (nur für den Partner sichtbar).`,
     fields: ["situation", "leitpunkte", "partnerNotes"],
   },
   gemeinsam_planen_kalender: {
-    rule: `"situation": was gemeinsam unternommen werden soll (1–2 Sätze). "leitpunkte": []. "calendar": { "candidate": [...], "partner": [...] } — zwei Terminkalender für denselben Tag, jeweils 6–8 Einträge { "time": "08:00", "entry": "Arzttermin" } zwischen 08:00 und 20:00 Uhr in vollen Stunden. Es gibt GENAU EINE Stunde, in der beide frei sind.`,
+    rule: `"situation": was gemeinsam unternommen werden soll (1–2 Sätze) und die Aufforderung, einen Termin zu finden. "leitpunkte": []. "calendar": { "day": "Samstag, 17. Mai", "candidate": [...], "partner": [...] } — zwei VERSCHIEDENE Terminkalender für denselben Tag, jeweils 6–8 Einträge { "time": "08:00", "entry": "Arzttermin" } zwischen 08:00 und 20:00 Uhr in vollen Stunden, passend zur Tageszeit. Es gibt nur eine oder zwei Stunden, in denen beide frei sind.`,
     fields: ["situation", "calendar"],
   },
   praesentation: {
-    rule: `"question": das Präsentationsthema als Frage (z. B. "Sollten Kinder ein eigenes Smartphone haben?"). "slides": GENAU 5 Folien { "title", "prompt" } in dieser Reihenfolge: 1. Thema vorstellen (Inhalt und Struktur), 2. Persönliche Erfahrungen, 3. Situation im Heimatland, 4. Vor- und Nachteile & Meinung, 5. Abschluss & Dank. "prompt" ist die Anweisung auf der Folie, bezogen auf das Thema.`,
-    fields: ["question", "slides"],
+    rule: `"topics": GENAU 2 Präsentationsthemen zur Auswahl, { "title": "das Thema als Frage oder Titel, der zur Meinung auffordert" } (z. B. "Sollten Kinder ein eigenes Smartphone haben?").`,
+    fields: ["topics"],
   },
   feedback_fragen: {
-    rule: `"situation": kurze Beschreibung der Aufgabe. "partnerTopic": das Präsentationsthema des Prüfungspartners (eine Frage). "partnerSummary": 3–4 Sätze, mit denen der Partner seine Präsentation zusammenfasst (Ich-Form).`,
-    fields: ["situation", "partnerTopic", "partnerSummary"],
+    rule: `"situation": "". "partnerTopic": das Präsentationsthema des Prüfungspartners (eine Frage). "partnerSummary": seine vollständige Präsentation zum Vorlesen (180–220 Wörter, Ich-Form): Thema und Struktur, eigene Erfahrung, Situation im Heimatland, Vor- und Nachteile mit Meinung, Schluss mit Dank. ${PARTNER_TALK_QA}`,
+    fields: ["partnerTopic", "partnerSummary", "partnerQuestion", "partnerAnswer"],
   },
   vortrag: {
     rule: `"question": das Vortragsthema als Frage oder These. "situation": 1–2 Sätze Kontext. "leitpunkte": GENAU 4 Punkte, die der Vortrag behandeln soll (z. B. Situation beschreiben, Vor- und Nachteile, Beispiele, eigene Meinung).`,
     fields: ["question", "leitpunkte"],
   },
+  vortrag_wahl: {
+    rule: `"topics": GENAU 2 Vortragsthemen zur Auswahl, je { "title": "kurzer Titel (1–5 Wörter)", "leitpunkte": [GENAU 3 Arbeitsaufträge] }. Die drei Arbeitsaufträge sind immer: mehrere Formen, Möglichkeiten oder Bereiche beschreiben (gern mit einem Beispiel in Klammern) · eine davon genauer beschreiben · Vor- und Nachteile nennen und bewerten.
+"partnerTopic": der Titel des Vortrags, den der Prüfungspartner hält. "partnerSummary": sein vollständiger Vortrag zum Vorlesen (240–300 Wörter, Ich-Form) mit Einleitung, Hauptteil und Schluss. ${PARTNER_TALK_QA}`,
+    fields: ["topics", "partnerTopic", "partnerSummary", "partnerQuestion", "partnerAnswer"],
+  },
   diskussion: {
-    rule: `"question": die kontroverse Diskussionsfrage. "leitpunkte": GENAU 4 Aspekte, die in der Diskussion vorkommen sollen. "partnerNotes": die Gegenposition des Partners mit 2–3 Argumenten (nur für den Partner sichtbar).`,
+    rule: `"question": die kontroverse Diskussionsfrage, auf die man mit "dafür" oder "dagegen" antworten kann (z. B. "Sollen …?"). "leitpunkte": GENAU 4 kurze Stichpunkte als Hilfe (2–4 Wörter mit Fragezeichen). "partnerNotes": 3–4 Argumente des Partners dafür und 3–4 dagegen, jeweils mit Beispiel (nur für den Partner sichtbar).`,
     fields: ["question", "leitpunkte", "partnerNotes"],
   },
 };
 
 function taskSheetKind(level, t) {
-  return t.type === "gemeinsam_planen" && sanitizeLevel(level) === "A2" ? "gemeinsam_planen_kalender" : t.type;
+  const lvl = sanitizeLevel(level);
+  if (t.type === "gemeinsam_planen" && lvl === "A2") return "gemeinsam_planen_kalender";
+  if (t.type === "vortrag" && lvl === "B2") return "vortrag_wahl";
+  return t.type;
 }
 
 function buildSpeakingTaskSheetPrompt(level, teil) {
@@ -437,6 +447,7 @@ Offizielle Aufgabenstellung: "${t.instruction}"
 ═══ INHALT DES AUFGABENBLATTS ═══
 ${spec.rule}
 - "title": kurzer Titel des Themas.
+- Schreibe eigene, neue Texte; übernimm nichts aus veröffentlichten Modellsätzen.
 - Sprachniveau: ${LEVEL_LANGUAGE[lvl]}
 - Fehlerfreies Deutsch, realistische Alltags- bzw. Gesellschaftsthemen aus dem D-A-CH-Raum.
 - Felder, die für diesen Teil nicht vorgesehen sind, bleiben leer ("" oder []).
@@ -450,8 +461,12 @@ ${spec.rule}
   "cards": [],
   "slides": [],
   "calendar": null,
+  "topics": [],
+  "partnerQuestions": [],
   "partnerTopic": "",
   "partnerSummary": "",
+  "partnerQuestion": "",
+  "partnerAnswer": "",
   "partnerNotes": ""
 }`;
 }

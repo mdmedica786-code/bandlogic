@@ -55,7 +55,7 @@ export const GOETHE_INSTRUCTIONS_EN = {
     tip: 'Say two sentences per keyword and give an example from your own life.',
   },
   'A2.sprechen.3': {
-    en: 'You want to do something together. You both have a diary. Find a time when you are both free.',
+    en: 'You want to do something together. You both have a diary for the same day. Find a time when you are both free, and agree on it.',
     tip: 'Suggest times actively ("Hast du um 15 Uhr Zeit?") and explain why a time does not work for you ("Da gehe ich zum Arzt.").',
   },
 
@@ -167,11 +167,11 @@ export const GOETHE_INSTRUCTIONS_EN = {
     tip: 'State your reason for writing in the first sentence and end with a clear, polite request.',
   },
   'B2.sprechen.1': {
-    en: 'Give a talk of about four minutes. Describe the topic (using the chart, if provided), name advantages and disadvantages, and state and justify your own opinion.',
+    en: 'Choose one of two topics and give a talk of about four minutes: describe several options, go into one of them in detail, then name and weigh up the pros and cons. Afterwards you answer questions, and you ask your partner a question about their talk.',
     tip: 'Structure: introduction → situation → pros and cons → your opinion → conclusion. Signpost every step.',
   },
   'B2.sprechen.2': {
-    en: 'Discuss the question on the card with your partner. Exchange arguments, react to what your partner says and reach a conclusion at the end.',
+    en: 'You are in a debating club. Discuss the question with your partner: exchange arguments, react to what your partner says, and say at the end whether you are for or against.',
     tip: 'React before you argue ("Da hast du recht, aber …") and ask your partner questions.',
   },
 

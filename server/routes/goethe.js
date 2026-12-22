@@ -14,9 +14,11 @@ const {
   interactGoetheSpeakingPartner,
   evaluateGoetheSpeakingDialogue,
   generateSpeakingTaskSheet,
+  generateSpeakingTaskSheets,
   interactGoetheExamTurn,
   resolveSpeakingTeil,
 } = require("../services/goetheGeneratorService");
+const { runSpeakingExamTurn } = require("../services/goetheSpeakingExam");
 const { transcribeAudio } = require("../services/openaiService");
 const { getMimeType } = require("../utils/audioUtils");
 const { getIsPremium } = require("../services/planService");
@@ -272,6 +274,7 @@ router.post("/speaking/partner-turn", async (req, res, next) => {
       filename = req.file.originalname;
     }
 
+    // Kept for app versions installed before the step-by-step exam (/speaking/exam-turn).
     // Paarprüfung: AI plays examiner + partner candidate (separate voices).
     if (mode === "exam") {
       const examResult = await interactGoetheExamTurn({
@@ -316,12 +319,47 @@ router.post("/speaking/partner-turn", async (req, res, next) => {
  * POST /api/goethe/speaking/task
  * Body: { level, teil, topic } → Aufgabenblatt for one Sprechen Teil
  * (Leitpunkte, Folien, Karten, Terminkalender …).
+ * Body: { level, teile: [1, 2], topic } → all sheets of one exam, keyed by Teil.
  */
 router.post("/speaking/task", async (req, res, next) => {
   try {
-    const { level = "B1", teil = 1, topic = "" } = req.body || {};
+    const { level = "B1", teil = 1, teile = null, topic = "" } = req.body || {};
+    if (Array.isArray(teile)) {
+      return res.json({ success: true, data: await generateSpeakingTaskSheets({ level, teile: teile.map(Number), topic }) });
+    }
     const sheet = await generateSpeakingTaskSheet({ level, teil: parseInt(teil, 10) || 1, topic });
     res.json({ success: true, data: sheet });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * POST /api/goethe/speaking/exam-turn
+ * One step of the full Paarprüfung (see services/goetheSpeakingExam.js).
+ * Body (JSON, or multipart with `audio`): { level, teile, stepId, stepTurns,
+ * event: 'start'|'candidate'|'end', text, sheets, history: { [teil]: turns },
+ * partnerName, elapsed, strict }
+ */
+router.post("/speaking/exam-turn", async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const history = parseJsonField(b.history, {}) || {};
+    const data = await runSpeakingExamTurn({
+      level: b.level,
+      teile: (parseJsonField(b.teile, null) || []).map(Number),
+      stepId: b.stepId || null,
+      stepTurns: Number(b.stepTurns) || 0,
+      event: ["start", "candidate", "end"].includes(b.event) ? b.event : "candidate",
+      text: b.text || "",
+      sheets: parseJsonField(b.sheets, {}) || {},
+      history,
+      partnerName: b.partnerName,
+      elapsed: Number(b.elapsed) || 0,
+      strict: String(b.strict) === "true",
+      ...(req.file ? { audioBuffer: req.file.buffer, mimeType: getMimeType(req.file.originalname), filename: req.file.originalname } : {}),
+    });
+    res.json({ success: true, data });
   } catch (err) {
     next(err);
   }

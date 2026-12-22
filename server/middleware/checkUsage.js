@@ -27,6 +27,8 @@ async function checkUsage(req, res, next) {
         const expiresAt = data.expiresAt ? data.expiresAt.toDate() : new Date(0); // Fallback if missing
         
         if (data.uid !== req.uid || now >= expiresAt || data.callsUsed >= data.maxCalls) return false;
+        // A speaking exam pays for many calls at once, so its session opens the speaking routes only.
+        if (data.section === 'goethe-speaking' && !req.originalUrl.startsWith('/api/goethe/speaking/')) return false;
         
         transaction.update(sessionRef, {
           callsUsed: (data.callsUsed || 0) + 1

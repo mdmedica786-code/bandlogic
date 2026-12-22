@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Presentation, CalendarDays, StickyNote } from 'lucide-react';
 
+const DIARY_HOURS = Array.from({ length: 15 }, (_, i) => `${String(i + 7).padStart(2, '0')}:00`);
+
 /**
  * The candidate's Aufgabenblatt for one Sprechen Teil (never shows the
  * partner-only fields). With `notes` + `onNotesChange` it doubles as the
  * Notizblock of the Vorbereitungsraum; slides get one note field each.
  */
-export default function SpeakingTaskSheet({ sheet, partnerName, notes = {}, onNotesChange, readOnly = false }) {
+export default function SpeakingTaskSheet({ sheet, notes = {}, onNotesChange, onChooseTopic, readOnly = false }) {
   if (!sheet) return null;
+  const choosing = onChooseTopic && sheet.topics?.length > 1;
+  const hasTask = sheet.situation || sheet.question || sheet.cards?.length || sheet.leitpunkte?.length;
   const setNote = (key, value) => onNotesChange?.({ ...notes, [key]: value });
   const noteField = (key, rows = 3, placeholder = 'Notizen …') =>
     onNotesChange && !readOnly ? (
@@ -29,7 +33,25 @@ export default function SpeakingTaskSheet({ sheet, partnerName, notes = {}, onNo
       </p>
 
       {sheet.situation && <p className="text-[15px] text-slate-900 leading-relaxed">{sheet.situation}</p>}
-      {sheet.question && <p className="text-lg font-extrabold text-slate-900 leading-snug">{sheet.question}</p>}
+      {!hasTask && <p className="text-[15px] text-slate-900 leading-relaxed">{sheet.instruction}</p>}
+      {choosing && (
+        <fieldset className="grid gap-3 sm:grid-cols-2">
+          <legend className="mb-2 text-sm font-bold text-slate-900">Wählen Sie ein Thema:</legend>
+          {sheet.topics.map((tp, i) => (
+            <label
+              key={tp.title}
+              className={`flex gap-3 p-3 rounded-xl border-2 bg-white cursor-pointer ${sheet.question === tp.title ? 'border-slate-900' : 'border-slate-200 hover:border-slate-400'}`}
+            >
+              <input type="radio" name="vortragsthema" checked={sheet.question === tp.title} onChange={() => onChooseTopic(tp)} className="mt-1 accent-slate-900" />
+              <span>
+                <span className="block text-xs font-bold text-slate-500">Thema {i + 1}</span>
+                <span className="block text-[15px] font-extrabold text-slate-900 leading-snug">{tp.title}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {sheet.question && !(choosing && !sheet.leitpunkte?.length) && <p className="text-lg font-extrabold text-slate-900 leading-snug">{sheet.question}</p>}
 
       {sheet.cards?.length > 0 && (
         <div className="grid grid-cols-2 gap-3">
@@ -74,25 +96,24 @@ export default function SpeakingTaskSheet({ sheet, partnerName, notes = {}, onNo
       {sheet.calendar?.candidate?.length > 0 && (
         <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
           <p className="px-3 py-2 bg-slate-100 text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
-            <CalendarDays className="w-4 h-4" /> Ihr Terminkalender
+            <CalendarDays className="w-4 h-4" /> Ihr Terminkalender{sheet.calendar.day ? ` · ${sheet.calendar.day}` : ''}
           </p>
           <table className="w-full text-sm">
             <tbody>
-              {sheet.calendar.candidate.map((e) => (
-                <tr key={e.time} className="border-t border-slate-100">
-                  <td className="px-3 py-1.5 font-mono font-bold text-slate-600 w-20">{e.time}</td>
-                  <td className="px-3 py-1.5 text-slate-800">{e.entry}</td>
+              {DIARY_HOURS.map((h) => (
+                <tr key={h} className="border-t border-slate-100">
+                  <td className="px-3 py-1 font-mono font-bold text-slate-600 w-20">{h}</td>
+                  <td className="px-3 py-1 text-slate-800">
+                    {sheet.calendar.candidate
+                      .filter((e) => e.time.slice(0, 2) === h.slice(0, 2))
+                      .map((e) => e.entry)
+                      .join(', ') || <span className="sr-only">frei</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      )}
-
-      {sheet.partnerTopic && (
-        <p className="text-sm text-slate-700 bg-white border border-slate-200 rounded-xl p-3">
-          <span className="font-bold">Präsentation von {partnerName}:</span> {sheet.partnerTopic}
-        </p>
       )}
 
       {onNotesChange && !readOnly && !sheet.slides?.length && (

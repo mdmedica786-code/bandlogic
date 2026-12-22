@@ -41,6 +41,9 @@ router.post('/start', verifyAuth, async (req, res, next) => {
     } else if (section === 'speaking') {
       maxCalls = 15;
       expiresAt = new Date(now.getTime() + 30 * 60 * 1000);
+    } else if (section === 'goethe-speaking') {
+      // One Paarprüfung: up to 15 min preparation, about 25 turns, 2–3 markings.
+      maxCalls = 60;
     } else if (section === 'listening' || section === 'reading') {
       maxCalls = 5;
       expiresAt = new Date(now.getTime() + 90 * 60 * 1000);

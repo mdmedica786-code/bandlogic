@@ -169,7 +169,10 @@ const FORMAT = {
     },
     sprechen: {
       timeMinutes: 15,
-      ausspracheMax: 16,
+      // Official A2 Bewertungsbogen: 25 points, two criteria per Teil, uneven steps for Aussprache.
+      ausspracheMax: 5,
+      ausspracheSteps: [5, 3.5, 2, 0.5, 0],
+      practice: [[1], [2], [3]],
       // Vorbereitungszeit in Minuten vor dem Prüfungsgespräch (0 = Karten werden erst in der Prüfung ausgeteilt).
       prepMinutes: 0,
       teile: [
@@ -180,9 +183,8 @@ const FORMAT = {
           title: "Fragen zur Person",
           durationSeconds: 180,
           criteria: [
-            { key: "erfuellung", label: "Aufgabenerfüllung", max: 8 },
-            { key: "wortschatz", label: "Wortschatz", max: 6 },
-            { key: "strukturen", label: "Strukturen", max: 6 },
+            { key: "erfuellung", label: "Aufgabenerfüllung", max: 2 },
+            { key: "sprache", label: "Sprache", max: 2 },
           ],
           instruction: "Sie bekommen vier Karten. Stellen Sie Ihrer Partnerin / Ihrem Partner zu jeder Karte eine Frage. Ihre Partnerin / Ihr Partner antwortet. Danach stellt Ihre Partnerin / Ihr Partner Ihnen Fragen.",
         },
@@ -191,11 +193,10 @@ const FORMAT = {
           type: "von_sich_erzaehlen",
           mode: "monologue",
           title: "Von sich erzählen",
-          durationSeconds: 120,
+          durationSeconds: 180,
           criteria: [
-            { key: "erfuellung", label: "Aufgabenerfüllung", max: 12 },
-            { key: "wortschatz", label: "Wortschatz", max: 8 },
-            { key: "strukturen", label: "Strukturen", max: 8 },
+            { key: "erfuellung", label: "Aufgabenerfüllung", max: 4 },
+            { key: "sprache", label: "Sprache", max: 4 },
           ],
           instruction: "Sie bekommen eine Karte mit einer Frage und vier Stichpunkten. Erzählen Sie etwas über Ihr Leben. Sprechen Sie zu allen Stichpunkten.",
         },
@@ -204,12 +205,10 @@ const FORMAT = {
           type: "gemeinsam_planen",
           mode: "dialogue",
           title: "Gemeinsam etwas planen (Terminkalender)",
-          durationSeconds: 180,
+          durationSeconds: 300,
           criteria: [
-            { key: "erfuellung", label: "Aufgabenerfüllung", max: 12 },
-            { key: "interaktion", label: "Interaktion", max: 8 },
-            { key: "wortschatz", label: "Wortschatz", max: 8 },
-            { key: "strukturen", label: "Strukturen", max: 8 },
+            { key: "erfuellung", label: "Aufgabenerfüllung", max: 4 },
+            { key: "sprache", label: "Sprache", max: 4 },
           ],
           instruction: "Sie möchten zusammen etwas unternehmen. Sie haben beide einen Terminkalender. Finden Sie einen Termin, an dem Sie beide Zeit haben.",
         },
@@ -381,6 +380,7 @@ const FORMAT = {
     sprechen: {
       timeMinutes: 15,
       ausspracheMax: 16,
+      practice: [[1], [2, 3]], // Teil 3 is about the talk held in Teil 2
       // Vorbereitungszeit in Minuten vor dem Prüfungsgespräch (0 = Karten werden erst in der Prüfung ausgeteilt).
       prepMinutes: 15,
       teile: [
@@ -586,6 +586,7 @@ const FORMAT = {
     sprechen: {
       timeMinutes: 15,
       ausspracheMax: 16,
+      practice: [[1], [2]],
       // Vorbereitungszeit in Minuten vor dem Prüfungsgespräch (0 = Karten werden erst in der Prüfung ausgeteilt).
       prepMinutes: 15,
       teile: [
@@ -596,12 +597,13 @@ const FORMAT = {
           title: "Vortrag halten",
           durationSeconds: 240,
           criteria: [
-            { key: "erfuellung", label: "Erfüllung", max: 12 },
-            { key: "kohaerenz", label: "Kohärenz", max: 10 },
-            { key: "wortschatz", label: "Wortschatz", max: 10 },
-            { key: "strukturen", label: "Strukturen", max: 10 },
+            { key: "erfuellung", label: "Erfüllung", max: 8 },
+            { key: "kohaerenz", label: "Kohärenz", max: 8 },
+            { key: "wortschatz", label: "Wortschatz", max: 8 },
+            { key: "strukturen", label: "Strukturen", max: 8 },
+            { key: "fragen", label: "Fragen/Antworten", max: 12 },
           ],
-          instruction: "Halten Sie einen Vortrag von circa vier Minuten. Beschreiben Sie das Thema (ggf. anhand der Grafik), nennen Sie Vor- und Nachteile, äußern Sie Ihre eigene Meinung und begründen Sie sie.",
+          instruction: "Wählen Sie eines der zwei Themen und halten Sie einen kurzen Vortrag (circa 4 Minuten) mit Einleitung, Hauptteil und Schluss. Danach beantworten Sie Fragen dazu. Zum Vortrag Ihrer Partnerin / Ihres Partners stellen Sie selbst eine Frage.",
         },
         {
           teil: 2,
@@ -610,12 +612,12 @@ const FORMAT = {
           title: "Diskussion führen",
           durationSeconds: 300,
           criteria: [
-            { key: "erfuellung", label: "Erfüllung", max: 12 },
+            { key: "erfuellung", label: "Erfüllung", max: 10 },
             { key: "interaktion", label: "Interaktion", max: 10 },
             { key: "wortschatz", label: "Wortschatz", max: 10 },
             { key: "strukturen", label: "Strukturen", max: 10 },
           ],
-          instruction: "Diskutieren Sie mit Ihrer Partnerin / Ihrem Partner über die Frage auf der Karte. Tauschen Sie Argumente aus, reagieren Sie auf die Äußerungen Ihres Gegenübers und kommen Sie am Ende zu einem Fazit.",
+          instruction: "Sie sind in einem Debattierclub und diskutieren über die Frage. Tauschen Sie Ihren Standpunkt und Ihre Argumente aus, reagieren Sie auf die Argumente Ihrer Partnerin / Ihres Partners und fassen Sie am Ende zusammen, ob Sie dafür oder dagegen sind.",
         },
       ],
     },
@@ -726,6 +728,7 @@ const FORMAT = {
     sprechen: {
       timeMinutes: 15,
       ausspracheMax: 16,
+      practice: [[1], [2]],
       // Vorbereitungszeit in Minuten vor dem Prüfungsgespräch (0 = Karten werden erst in der Prüfung ausgeteilt).
       prepMinutes: 15,
       teile: [
@@ -826,8 +829,11 @@ function scaleReceptive(level, module, raw, maxRaw) {
   };
 }
 
-function bandToPoints(band, max) {
-  const factor = BAND_FACTORS[String(band || "").trim().toUpperCase()];
+/** `steps` = [A, B, C, D, E] for criteria whose official steps are not linear. */
+function bandToPoints(band, max, steps = null) {
+  const key = String(band || "").trim().toUpperCase();
+  if (steps && key in BAND_FACTORS) return steps["ABCDE".indexOf(key)];
+  const factor = BAND_FACTORS[key];
   return factor === undefined ? null : Math.round(factor * max * 100) / 100;
 }
 

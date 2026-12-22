@@ -64,7 +64,7 @@ app.use(cors({
     }
   },
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-test-session-id"],
 }));
 
 // Apply global rate limiting before body parsers, except for the payments webhook
@@ -279,6 +279,7 @@ app.get("/", (req, res) => {
       "POST /api/goethe/evaluate-writing — Goethe: grade writing",
       "POST /api/goethe/speaking/task — Goethe: speaking task",
       "POST /api/goethe/speaking/partner-turn — Goethe: speaking AI reply",
+      "POST /api/goethe/speaking/exam-turn — Goethe: one step of the speaking exam",
       "POST /api/goethe/speaking/finish-dialogue — Goethe: end speaking",
       "POST /api/goethe/evaluate-speaking — Goethe: grade speaking",
       "POST /api/goethe/realtime-token — Goethe: realtime voice token",
