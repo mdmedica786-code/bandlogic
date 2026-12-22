@@ -1,0 +1,1 @@
+function e({noiseSuppression:e=!0,echoCancellation:t=!0}={}){return{channelCount:1,echoCancellation:t,noiseSuppression:e,autoGainControl:!1,voiceIsolation:!0}}export{e as t};
