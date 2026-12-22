@@ -192,6 +192,9 @@ DEIN VORTRAG:\n"""${s.partnerSummary}"""`,
   };
 }
 
+// Also without a time limit (Lernmodus) an exam must stay within its paid session of 60 requests.
+const MAX_DIALOG_TURNS = 16;
+
 /** Free dialogue with the partner until the task is solved or time is up. */
 function dialogStep(id, teil, seconds, { open, task, minTurns, close, fallback }) {
   return {
@@ -202,7 +205,7 @@ function dialogStep(id, teil, seconds, { open, task, minTurns, close, fallback }
     reply: async (ctx) => {
       const late = ctx.elapsed > seconds * 0.7;
       const r = await line(ctx, "partner", task(late), { teil, sheet: ctx.sheets[teil], fallback });
-      return { items: [P(r.text)], done: r.done && ctx.stepTurns >= minTurns, tips: r.tips };
+      return { items: [P(r.text)], done: (r.done && ctx.stepTurns >= minTurns) || ctx.stepTurns >= MAX_DIALOG_TURNS, tips: r.tips };
     },
     close,
   };
@@ -256,7 +259,7 @@ const STEPS = {
         );
         // A question nobody understood does not use up a card.
         const turns = r.unclear ? ctx.stepTurns - 1 : ctx.stepTurns;
-        return { items: [P(r.text)], done: turns >= 4, stepTurns: turns, tips: r.tips };
+        return { items: [P(r.text)], done: turns >= 4 || spoken(ctx, 1).length >= 7, stepTurns: turns, tips: r.tips };
       },
     },
     {

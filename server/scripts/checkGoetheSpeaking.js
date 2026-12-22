@@ -7,7 +7,8 @@ const assert = require("assert");
 const generator = require("../services/goetheGeneratorService");
 
 let done = false;
-generator.chatJson = async ({ validate }) => validate({ text: "Und was meinst du?", done, unclear: false });
+let never = false;
+generator.chatJson = async ({ validate }) => validate({ text: "Und was meinst du?", done: done && !never, unclear: never });
 const { advanceExam, STEPS } = require("../services/goetheSpeakingExam");
 const { getLevelFormat } = require("../config/goetheExamFormat");
 const { drawTopics } = require("../data/goetheSpeakingTopics");
@@ -23,7 +24,8 @@ async function run(level, opts = {}) {
   const history = {};
   const order = [];
   let r = await advanceExam({ level, sheets, history, event: "start", ...opts });
-  for (let i = 0; !r.finished; i += 1) {
+  let i = 0;
+  for (; !r.finished; i += 1) {
     assert(i < 60, `${level}: exam does not end`);
     if (order.at(-1) !== r.stepId) order.push(r.stepId);
     assert(r.items.length || r.stepTurns, `${level} ${r.stepId}: silent opening`);
@@ -34,7 +36,7 @@ async function run(level, opts = {}) {
     if (!opts.event2) (history[prev.teil] ||= []).push({ speaker: "candidate", text });
     r.items.forEach((it) => it.role && (assert(it.text && !/undefined|\[object/.test(it.text), it.text), (history[it.teil] ||= []).push({ speaker: it.role, text: it.text })));
   }
-  return { order, last: r };
+  return { order, last: r, turns: i };
 }
 
 (async () => {
@@ -49,6 +51,10 @@ async function run(level, opts = {}) {
     const silent = await run(level, { event2: "end" });
     assert(!silent.order.some((id) => /b._fragen|c1_fragen/.test(id)), `${level} silent`);
   }
+  // The model never says "done", never understands: every exam still ends well inside 60 requests.
+  never = true;
+  for (const level of ["A2", "B1", "B2", "C1"]) assert((await run(level)).turns <= 45, `${level} too long`);
+  never = false;
   const part = await run("B2", { teile: [2] });
   assert.deepEqual(part.order, ["b2_diskussion"]);
   await assert.rejects(advanceExam({ level: "B1", sheets: {}, event: "start" }), /Aufgabenblatt fehlt/);

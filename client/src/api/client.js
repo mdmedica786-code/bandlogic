@@ -42,7 +42,8 @@ api.interceptors.response.use(
       await new Promise((r) => setTimeout(r, 5000));
       return api(error.config);
     }
-    if (error.response && error.response.status === 402) {
+    // upgradeRequired: false = only this test session is used up; the room itself says so.
+    if (error.response && error.response.status === 402 && error.response.data?.upgradeRequired !== false) {
       window.dispatchEvent(
         new CustomEvent('show-paywall', { detail: error.response.data })
       );

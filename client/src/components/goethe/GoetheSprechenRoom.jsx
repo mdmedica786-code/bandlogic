@@ -32,7 +32,7 @@ const nextId = (prefix) => `${prefix}_${Date.now()}_${turnSeq++}`;
 
 // Hands-free: how long a pause must be before an answer counts as finished.
 const PAUSE_MS = { A2: 4000, B1: 3500, B2: 3000, C1: 3000 };
-const TALK_PAUSE_MS = 8000;
+const TALK_PAUSE_MS = 12000;
 // The examiners let a sentence finish, but not much more.
 const GRACE_SECONDS = 30;
 
@@ -100,6 +100,7 @@ export function SprechenExam({ level, onLevelChange, mock = null }) {
   const lastLinesRef = useRef([]);
   const runRef = useRef(0); // changes when the exam is left, so late answers are ignored
   const submitRef = useRef(null);
+  const missesRef = useRef(0);
 
   const teilOf = (nr) => sprechen?.teile.find((t) => t.teil === nr);
 
@@ -154,11 +155,37 @@ export function SprechenExam({ level, onLevelChange, mock = null }) {
     return run === runRef.current;
   };
 
-  const headers = sessionId ? { 'x-test-session-id': sessionId } : {};
+  /**
+   * One exam counts as one use, however many requests it takes. A session whose
+   * exam never started is used again; a new one is only bought when it ran out.
+   */
+  const sessionHeaders = async () => {
+    let id = sessionId;
+    if (!id) {
+      id = (await startTestSession('goethe-speaking')).sessionId;
+      setSessionId(id);
+    }
+    return { 'x-test-session-id': id };
+  };
+  const errorText = (err, fallback) => {
+    if (err.response?.status !== 402) return err.response?.data?.error || fallback;
+    setSessionId(null);
+    return err.response.data?.upgradeRequired === false
+      ? 'Diese Prüfungssitzung ist abgelaufen. Ihre Antworten sind noch da. Wenn Sie weitermachen, zählt das als neue Prüfung.'
+      : err.response.data?.error;
+  };
 
   const markTeile = async (teile) => {
     setPhase('evaluating');
     setError(null);
+    let headers;
+    try {
+      headers = await sessionHeaders();
+    } catch (err) {
+      setError(errorText(err, 'Die Verbindung zum Server ist abgebrochen.'));
+      setPhase('report');
+      return;
+    }
     const results = await Promise.all(
       teile.map((teil) => {
         if (!(historiesRef.current[teil] || []).some((h) => h.speaker === 'candidate')) return [teil, silentTeil(teilOf(teil))];
@@ -177,7 +204,7 @@ export function SprechenExam({ level, onLevelChange, mock = null }) {
           )
           .then((res) => [teil, res.data?.data])
           .catch((err) => {
-            setError(err.response?.data?.error || 'Die Verbindung zum Server ist abgebrochen.');
+            setError(errorText(err, 'Die Verbindung zum Server ist abgebrochen.'));
             return [teil, null];
           });
       })
@@ -251,20 +278,25 @@ export function SprechenExam({ level, onLevelChange, mock = null }) {
         Object.entries(fields).forEach(([k, v]) => body.append(k, typeof v === 'object' ? JSON.stringify(v) : String(v)));
       }
       const res = await api.post('/goethe/speaking/exam-turn', body, {
-        headers: { ...headers, ...(recording ? { 'Content-Type': 'multipart/form-data' } : {}) },
+        headers: { ...(await sessionHeaders()), ...(recording ? { 'Content-Type': 'multipart/form-data' } : {}) },
       });
       data = res.data?.data;
       if (!data) throw new Error(res.data?.error);
     } catch (err) {
       if (run !== runRef.current) return;
       setAiBusy(false);
-      setError(err.response?.data?.error || 'Die Verbindung zum Server ist abgebrochen. Ihre Antwort ist noch da.');
-      if (err.response?.status === 422) listen(step);
-      else setFailed({ event, recording, text });
+      setError(errorText(err, 'Die Verbindung zum Server ist abgebrochen. Ihre Antwort ist noch da.'));
+      if (err.response?.status === 422) {
+        // Twice nothing heard: something is wrong with the microphone, so wait for a tap.
+        missesRef.current += 1;
+        if (missesRef.current < 2) listen(step);
+        else setYourTurn(true);
+      } else setFailed({ event, recording, text });
       return;
     }
     if (run !== runRef.current) return;
 
+    missesRef.current = 0;
     if (event === 'candidate') {
       pushTurns(step.teil, [{ id: nextId('cand'), speaker: 'candidate', text: data.studentTranscript, audioUrl: recording?.url || null }]);
     }
@@ -380,22 +412,13 @@ export function SprechenExam({ level, onLevelChange, mock = null }) {
       .then((stream) => stream.getTracks().forEach((t) => t.stop()))
       .catch(() => {}); // the exam room then offers a text field
     try {
-      // One exam counts as one use, however many turns it takes.
-      const id = await startTestSession('goethe-speaking').then(
-        (res) => res.sessionId,
-        (err) => {
-          if (err.response?.status === 402) throw err;
-          return null;
-        }
-      );
-      setSessionId(id);
-      const res = await api.post('/goethe/speaking/task', { level, teile, topic }, { headers: id ? { 'x-test-session-id': id } : {} });
+      const res = await api.post('/goethe/speaking/task', { level, teile, topic }, { headers: await sessionHeaders() });
       setSheets(res.data.data);
       setPrepTeil(teile[0]);
       prepTimer.reset((sprechen.prepMinutes || 0) * 60);
       setPhase('prep');
     } catch (err) {
-      setError(err.response?.data?.error || 'Die Aufgabenblätter konnten nicht erstellt werden. Bitte versuchen Sie es noch einmal.');
+      setError(errorText(err, 'Die Aufgabenblätter konnten nicht erstellt werden. Bitte versuchen Sie es noch einmal.'));
       setPhase('setup');
     }
   };
@@ -410,6 +433,7 @@ export function SprechenExam({ level, onLevelChange, mock = null }) {
     setNotes({});
     setEvaluations({});
     setStep(null);
+    setSessionId(null);
     setHandedOut(0);
     setTips([]);
     setError(null);
