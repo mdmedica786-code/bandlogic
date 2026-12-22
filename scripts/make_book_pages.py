@@ -17,9 +17,11 @@ BOOKS = [
         "title": "Wort für Wort: Goethe-Zertifikat A2",
         "short": "Wort für Wort (Goethe A2)",
         "cover": "/founder/wort-fuer-wort-goethe-a2-cover.jpg",
-        "doi": "10.5281/zenodo.24618668",
-        "zenodo": "https://zenodo.org/records/24618668",
+        "doi": "10.5281/zenodo.25525036",
+        "zenodo": "https://zenodo.org/records/25525036",
         "wikidata": "https://www.wikidata.org/wiki/Q142318181",
+        "date": "2026-12-22",
+        "edition": "Second edition",
         "pages": 1035,
         "langs": ["de", "en"],
         "lang_names": "German and English",
@@ -31,8 +33,9 @@ BOOKS = [
             "Exam-format practice for Lesen, Schreiben and Sprechen, plus a guide to the Hören part",
             "Vocabulary and grammar explained in plain English",
             "Two full mock exams at exact exam length, with keys and model answers",
+            "New in the second edition: “Jetzt Sie!” speaking tasks and a “Step to B1” section in all 22 units",
         ],
-        "note": "Independent study book. Not affiliated with or endorsed by the Goethe-Institut; “Goethe-Zertifikat” is used only to name the exam.",
+        "note": "Independent study book. Not affiliated with or endorsed by the Goethe-Institut; “Goethe-Zertifikat” is used only to name the exam. The texts were written with the help of AI tools.",
         "keywords": "Goethe-Zertifikat A2, German A2, Deutsch A2, Goethe A2 book, free German book PDF, Wort für Wort",
     },
     {
@@ -132,7 +135,7 @@ def page(b, others):
                 "inLanguage": b["langs"],
                 "numberOfPages": b["pages"],
                 "bookFormat": "https://schema.org/EBook",
-                "bookEdition": "First edition",
+                "bookEdition": b.get("edition", "First edition"),
                 "image": SITE + b["cover"],
                 "description": b["lead"],
                 "about": b["subject"],
@@ -204,7 +207,7 @@ def page(b, others):
   <section><table>
     <tr><td>Author</td><td><a href="/founder.html">Ilyas Muhammad</a> (Muhammad Ilyas), Bukhara State Medical Institute</td></tr>
     <tr><td>Publisher</td><td>NERD_MEDICA, Bukhara, Uzbekistan</td></tr>
-    <tr><td>Published</td><td>{pub} · first edition</td></tr>
+    <tr><td>Published</td><td>{pub} · {b.get("edition", "First edition").lower()}</td></tr>
     <tr><td>Pages</td><td>{b['pages']:,}</td></tr>
     <tr><td>Language</td><td>{e(b['lang_names'])}</td></tr>
     <tr><td>Subject</td><td>{e(b['subject'])}</td></tr>
@@ -220,6 +223,7 @@ def page(b, others):
   </section>
 
   <p class="note">{e(b['note'])}</p>
+  <p class="note"><a href="/">BandLogic</a> · <a href="/blog/">Guides</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
 </main>
 </body>
 </html>
