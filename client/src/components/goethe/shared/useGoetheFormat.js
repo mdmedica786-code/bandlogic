@@ -7,7 +7,7 @@ const pending = new Map();
 
 // The last known format is also kept in localStorage, so a room opens at once
 // even while the server is waking up; the fresh copy replaces it in the background.
-const STORAGE_PREFIX = 'goethe:format:v1:';
+const STORAGE_PREFIX = 'goethe:format:v2:';
 
 function readStored(level) {
   try {

@@ -42,7 +42,8 @@ api.interceptors.response.use(
       await new Promise((r) => setTimeout(r, 5000));
       return api(error.config);
     }
-    if (error.response && error.response.status === 402) {
+    // upgradeRequired: false = only this test session is used up; the room itself says so.
+    if (error.response && error.response.status === 402 && error.response.data?.upgradeRequired !== false) {
       window.dispatchEvent(
         new CustomEvent('show-paywall', { detail: error.response.data })
       );
@@ -127,7 +128,7 @@ export async function evaluateWriting({ module, taskType, prompt, essay, student
 
 /**
  * Start a pre-paid test session to reserve usage quota.
- * @param {string} section 'writing' | 'speaking' | 'reading' | 'listening'
+ * @param {string} section 'writing' | 'speaking' | 'reading' | 'listening' | 'goethe-speaking'
  */
 export async function startTestSession(section) {
   const { data } = await api.post('/test-session/start', { section });
